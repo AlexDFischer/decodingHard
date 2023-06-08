@@ -1,0 +1,46 @@
+% all my macros I like using for typing up stuff related to quantum mechanics/quantum information
+
+\newcommand{\bra}[1]{\left\langle #1\right|}
+\newcommand{\ket}[1]{\left| #1\right\rangle}
+\newcommand{\braket}[2]{\left\langle #1 \,\right| \!\left. #2\right\rangle}
+\newcommand{\brakett}[2]{\left\langle #1 \!\right. \left|\, #2\right\rangle}
+\newcommand{\brakettt}[3]{\left\langle #1 \right| #2 \left| #3 \right\rangle}
+\newcommand{\ketbra}[1]{\ket{#1}\bra{#1}}
+
+\newcommand{\colvec}[3]{\begin{bmatrix}#1 \\ #2 \\ #3\end{bmatrix}}
+\newcommand{\colvecc}[2]{\begin{bmatrix}#1 \\ #2 \end{bmatrix}}
+\newcommand{\rowvec}[3]{\begin{bmatrix}#1 & #2 & #3\end{bmatrix}}
+\newcommand{\rowvecc}[2]{\begin{bmatrix}#1 & #2\end{bmatrix}}
+\newcommand{\mat}[4]{\begin{bmatrix}#1&#2\\#3&#4\end{bmatrix}}
+\newcommand{\matd}[4]{\begin{vmatrix}#1&#2\\#3&#4\end{vmatrix}}
+\newcommand{\diagg}[2]{\mat{#1}{0}{0}{#2}}
+\newcommand{\opnorm}[1]{\left|\left|#1\right|\right|_{\infty}}
+
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\tr}[1]{\operatorname{Tr}\left(#1\right)}
+
+\newcommand{\sigx}{\mat{0}{1}{1}{0}}
+\newcommand{\sigy}{\mat{0}{-i}{i}{0}}
+\newcommand{\sigz}{\mat{1}{0}{0}{-1}}
+\newcommand{\hmat}{\frac{1}{\sqrt{2}}\mat{1}{1}{1}{-1}}
+
+\newcommand{\expect}[1]{\left\langle#1\right\rangle}
+\newcommand{\var}[1]{\operatorname{var}\left(#1\right)}
+\newcommand{\infint}{\int_{-\infty}^{\infty}}
+\newcommand{\gen}[1]{\left\langle#1\right\rangle}
+
+\newcommand{\expp}[1]{\exp\left(#1\right)}
+
+\newcommand{\even}{\operatorname{even}}
+\newcommand{\odd}{\operatorname{odd}}
+\newcommand{\purity}{\operatorname{purity}}
+\newcommand{\vect}[1]{\operatorname{Vec}\left(#1\right)}
+\newcommand{\vc}[1]{\boldsymbol{\mathbf{#1}}}
+\newcommand{\ketbar}[1]{\ket{\overline{#1}}}
+\newcommand{\cnot}{\mathrm{CNOT}}
+\newcommand{\lcnot}{\overline{\mathrm{CNOT}}}
+\newcommand{\lx}{\bar{X}}
+\newcommand{\lz}{\bar{Z}}
+\newcommand{\lh}{\bar{H}}
+\newcommand{\ls}{\bar{S}}

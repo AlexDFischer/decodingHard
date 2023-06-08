@@ -1,0 +1,163 @@
+\documentclass{article}
+
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage[margin=0.5in]{geometry}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{bm}
+\usepackage{tikz}
+\usepackage{subcaption}
+\usepackage{ifthen}
+
+\usepackage{amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+
+\include{qmMacros}
+
+\definecolor{zStabColor}{rgb}{0.8, 0.8, 0.8}
+\definecolor{xStabColor}{rgb}{1, 1, 1}
+
+%%%%%
+% 1st argument: width (integer)
+% 2nd argument: height (integer)
+% 3rd argument: whether to draw black lines (boolean)
+% 4th argument: whether to draw boundary operators (boolean)
+\newcommand{\surfaceCodeCheckerboard}[4]{
+	% draw 
+	\foreach \x in {2,...,#1} {
+		\foreach \y in {2,...,#2} {
+			\pgfmathsetmacro\stabColor{iseven(\x+\y) ? "zStabColor" : "xStabColor"}
+			\pgfmathsetmacro\lineColor{#3 ? "black" : "\stabColor"}
+			\draw[fill=\stabColor, draw=\lineColor] (\x-2, \y-2) rectangle ++(1,1);
+		}
+	}
+	
+	\pgfmathsetmacro{\bool}{#4 ? 1 : 0};
+	\ifthenelse{\bool=1}{
+		%% draw X boundary stabilizers
+		\pgfmathsetmacro\lineColor{#3 ? "black" : "xStabColor"}
+		
+		% bottom arcs
+		\pgfmathsetmacro{\endLoop}{#1-2};
+		\foreach \x in {0,2,...,\endLoop} {
+			\filldraw[draw=\lineColor,fill=xStabColor]
+				(\x, 0) arc (-180:0:0.5) -- cycle;
+		}
+		
+		% top arcs
+		\pgfmathsetmacro{\startLoop}{iseven(#2) ? 0 : 1};
+		\pgfmathsetmacro{\startLoopPlusTwo}{\startLoop+2};
+		\foreach \x in {\startLoop,\startLoopPlusTwo,...,\endLoop} {
+			\filldraw[draw=\lineColor,fill=xStabColor]
+			(\x, #2-1) arc (180:0:0.5) -- cycle; % top arcs
+		}
+		
+		%% draw Z boundary stabilizers
+		\pgfmathsetmacro\lineColor{#3 ? "black" : "zStabColor"}
+		
+		% left arcs
+		\pgfmathsetmacro{\endLoop}{#2-2};
+		\foreach \y in {1,3,...,\endLoop} {
+			\filldraw[draw=\lineColor,fill=zStabColor]
+			(0, \y) arc (90:-90:-0.5) -- cycle;
+		}
+		% right arcs
+		\pgfmathsetmacro{\startLoop}{iseven(#1) ? 1 : 0};
+		\pgfmathsetmacro{\startLoopPlusTwo}{\startLoop+2};
+		\foreach \y in {\startLoop,\startLoopPlusTwo,...,\endLoop} {
+			\filldraw[draw=\lineColor,fill=zStabColor]
+			(#1-1, \y) arc (-90:90:0.5) -- cycle;
+		}
+	}{}
+}
+
+\newcommand{\figref}[1]{Fig.~\ref{#1}}
+
+%% make sections/subsections numbered like 1.a
+%\renewcommand{\thesubsection}{\thesection.\alph{subsection}}
+
+\title{Most likely error decoding of the surface code with biased noise is NP hard}
+\author{Alex Fischer}
+
+\begin{document}
+	\maketitle
+	
+	\begin{figure}
+		\begin{subfigure}{0.4\textwidth}
+			\centering\begin{tikzpicture}
+				\surfaceCodeCheckerboard{5}{5}{true}{true}
+				
+%				%% draw X boundary stabilizers
+%				% bottom arcs
+%				\foreach \x in {0, 2} {
+%					\filldraw[draw=black,fill=xStabColor]
+%						(\x, 0) arc (-180:0:0.5) -- cycle;
+%				}
+%			
+%				% top arcs
+%				\foreach \x in {1, 3} {
+%					\filldraw[draw=black,fill=xStabColor]
+%						(\x, 4) arc (180:0:0.5) -- cycle; % top arcs
+%				}
+%			
+%				%% draw Z boundary stabilizers
+%				% left arcs
+%				\foreach \y in {1, 3} {
+%					\filldraw[draw=black,fill=zStabColor]
+%					(0, \y) arc (90:-90:-0.5) -- cycle;
+%				}
+%				% right arcs
+%				\foreach \y in {0, 2} {
+%					\filldraw[draw=black,fill=zStabColor]
+%					(4, \y) arc (-90:90:0.5) -- cycle;
+%				}
+			\end{tikzpicture}
+			\caption{The surface code boundary conditions we use. Qubits are at the intersections of lines. The shaded faces are $Z$ stabilizers and the unshaded faces are $X$ stabilizers. The boundary consists of 2-qubit stabilizers: $X$ stabilizers on the bottom and top boundaries and $Z$ stabilizers on the left and right boundaries.}
+		\end{subfigure}\hspace{0.1\textwidth}
+		\begin{subfigure}{0.4\textwidth}
+			\centering\begin{tikzpicture}
+				\surfaceCodeCheckerboard{5}{5}{true}{true}
+				
+%				%% draw X boundary stabilizers
+%				% bottom arcs
+%				\foreach \x in {0, 2} {
+%					\filldraw[draw=black,fill=xStabColor]
+%					(\x, 0) arc (-180:0:0.5) -- cycle;
+%				}
+%				
+%				% top arcs
+%				\foreach \x in {1, 3} {
+%					\filldraw[draw=black,fill=xStabColor]
+%					(\x, 4) arc (180:0:0.5) -- cycle; % top arcs
+%				}
+%				
+%				%% draw Z boundary stabilizers
+%				% left arcs
+%				\foreach \y in {1, 3} {
+%					\filldraw[draw=black,fill=zStabColor]
+%					(0, \y) arc (90:-90:-0.5) -- cycle;
+%				}
+%				% right arcs
+%				\foreach \y in {0, 2} {
+%					\filldraw[draw=black,fill=zStabColor]
+%					(4, \y) arc (-90:90:0.5) -- cycle;
+%				}
+			
+			%% draw syndrome measurements
+			\node at (3.5, 3.5) {$-1$};
+			\node at (1.5, 2.5) {$-1$};
+			
+			%% X errors
+			\foreach \y in {0,...,3}
+			\node [text=red] at (3, \y) {$X$};
+			
+			%% Z errors
+			\foreach \x in {0,1}
+			\node [text=red] at (\x, 3) {$Z$};
+			\end{tikzpicture}
+			\caption{This choice of boundary conditions has an important consequence. Strings of $X$ errors can run to the top or bottom boundary without having a $-1$ syndrome measurement at the end of the string. Likewise, strings of $Z$ errors can run to the left or right boundary without having a $-1$ syndrome measurement at the end of the string. Red labels are a possible error consistent with these 2 syndromes.}
+		\end{subfigure}
+	\end{figure}
+\end{document}
