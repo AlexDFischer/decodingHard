@@ -2,7 +2,7 @@
 
 \usepackage{amsmath}
 \usepackage{amsfonts}
-\usepackage[margin=0.5in]{geometry}
+\usepackage[margin=1in]{geometry}
 \usepackage{graphicx}
 \usepackage{hyperref}
 \usepackage{bm}
@@ -16,16 +16,17 @@
 
 \include{qmMacros}
 
-\definecolor{zStabColor}{rgb}{0.8, 0.8, 0.8}
-\definecolor{xStabColor}{rgb}{1, 1, 1}
+\definecolor{zStabColor}{rgb}{0.6, 0.6, 0.8} % blue
+\definecolor{xStabColor}{rgb}{0.7, 0.9, 0.7} % light green
+\definecolor{noiseColor}{rgb}{0.7, 0, 0.7} % purple
 
 %%%%%
 % 1st argument: width (integer)
 % 2nd argument: height (integer)
 % 3rd argument: whether to draw black lines (boolean)
 % 4th argument: whether to draw boundary operators (boolean)
-\newcommand{\surfaceCodeCheckerboard}[4]{
-	% draw 
+\newcommand{\surfaceCodeCheckerboard}[5]{
+	%% draw square stabilizers
 	\foreach \x in {2,...,#1} {
 		\foreach \y in {2,...,#2} {
 			\pgfmathsetmacro\stabColor{iseven(\x+\y) ? "zStabColor" : "xStabColor"}
@@ -34,7 +35,8 @@
 		}
 	}
 	
-	\pgfmathsetmacro{\bool}{#4 ? 1 : 0};
+	%% draw boundary stabilizers
+	\pgfmathsetmacro{\bool}{#5 ? 1 : 0};
 	\ifthenelse{\bool=1}{
 		%% draw X boundary stabilizers
 		\pgfmathsetmacro\lineColor{#3 ? "black" : "xStabColor"}
@@ -71,6 +73,16 @@
 			(#1-1, \y) arc (-90:90:0.5) -- cycle;
 		}
 	}{}
+	
+	%% draw qubits
+	\pgfmathsetmacro{\bool}{#4 ? 1 : 0};
+	\ifthenelse{\bool=1}{
+		\foreach \x in {1,...,#1} {
+			\foreach \y in {1,...,#2} {
+				\node at (\x-1,\y-1) [circle,fill=black, inner sep=2pt] {};
+			}
+		}
+	}{}
 }
 
 \newcommand{\figref}[1]{Fig.~\ref{#1}}
@@ -86,78 +98,171 @@
 	
 	\begin{figure}
 		\begin{subfigure}{0.4\textwidth}
-			\centering\begin{tikzpicture}
-				\surfaceCodeCheckerboard{5}{5}{true}{true}
+			\begin{center}
+				\begin{tikzpicture}
+					%% X stabilizer
+					\draw[fill=xStabColor, draw=black] (0, 6.5) rectangle ++(1,1);
+					\foreach \x in {0,1} \foreach \y in {6.5,7.5} {
+						\node at (\x,\y) [circle,fill=black, inner sep=2pt] {};
+					}
+					\node at (2.5, 7) {$= X$ stabilizer};
+					
+					
+					%% Z stabilizer
+					\draw[fill=zStabColor, draw=black] (0, 5) rectangle ++(1,1);
+					\foreach \x in {0,1} \foreach \y in {5,6} {
+						\node at (\x,\y) [circle,fill=black, inner sep=2pt] {};
+					}
+					\node at (2.5, 5.5) {$= Z$ stabilizer};
 				
-%				%% draw X boundary stabilizers
-%				% bottom arcs
-%				\foreach \x in {0, 2} {
-%					\filldraw[draw=black,fill=xStabColor]
-%						(\x, 0) arc (-180:0:0.5) -- cycle;
-%				}
-%			
-%				% top arcs
-%				\foreach \x in {1, 3} {
-%					\filldraw[draw=black,fill=xStabColor]
-%						(\x, 4) arc (180:0:0.5) -- cycle; % top arcs
-%				}
-%			
-%				%% draw Z boundary stabilizers
-%				% left arcs
-%				\foreach \y in {1, 3} {
-%					\filldraw[draw=black,fill=zStabColor]
-%					(0, \y) arc (90:-90:-0.5) -- cycle;
-%				}
-%				% right arcs
-%				\foreach \y in {0, 2} {
-%					\filldraw[draw=black,fill=zStabColor]
-%					(4, \y) arc (-90:90:0.5) -- cycle;
-%				}
-			\end{tikzpicture}
-			\caption{The surface code boundary conditions we use. Qubits are at the intersections of lines. The shaded faces are $Z$ stabilizers and the unshaded faces are $X$ stabilizers. The boundary consists of 2-qubit stabilizers: $X$ stabilizers on the bottom and top boundaries and $Z$ stabilizers on the left and right boundaries.}
+					\surfaceCodeCheckerboard{5}{5}{true}{true}{true}
+				\end{tikzpicture}
+			\end{center}
+			\caption{The surface code boundary conditions we use. Qubits are at the intersections of lines. The blue (darker) faces are $Z$ stabilizers and the green (lighter) faces are $X$ stabilizers. The boundary consists of 2-qubit stabilizers: $X$ stabilizers on the bottom and top boundaries, and $Z$ stabilizers on the left and right boundaries.}
 		\end{subfigure}\hspace{0.1\textwidth}
 		\begin{subfigure}{0.4\textwidth}
 			\centering\begin{tikzpicture}
-				\surfaceCodeCheckerboard{5}{5}{true}{true}
+				\surfaceCodeCheckerboard{5}{5}{true}{false}{true}
+				\node at (3.5, 3.5) {$-1$};
+				\node at (1.5, 2.5) {$-1$};
 				
-%				%% draw X boundary stabilizers
-%				% bottom arcs
-%				\foreach \x in {0, 2} {
-%					\filldraw[draw=black,fill=xStabColor]
-%					(\x, 0) arc (-180:0:0.5) -- cycle;
-%				}
-%				
-%				% top arcs
-%				\foreach \x in {1, 3} {
-%					\filldraw[draw=black,fill=xStabColor]
-%					(\x, 4) arc (180:0:0.5) -- cycle; % top arcs
-%				}
-%				
-%				%% draw Z boundary stabilizers
-%				% left arcs
-%				\foreach \y in {1, 3} {
-%					\filldraw[draw=black,fill=zStabColor]
-%					(0, \y) arc (90:-90:-0.5) -- cycle;
-%				}
-%				% right arcs
-%				\foreach \y in {0, 2} {
-%					\filldraw[draw=black,fill=zStabColor]
-%					(4, \y) arc (-90:90:0.5) -- cycle;
-%				}
-			
-			%% draw syndrome measurements
-			\node at (3.5, 3.5) {$-1$};
-			\node at (1.5, 2.5) {$-1$};
-			
-			%% X errors
-			\foreach \y in {0,...,3}
-			\node [text=red] at (3, \y) {$X$};
-			
-			%% Z errors
-			\foreach \x in {0,1}
-			\node [text=red] at (\x, 3) {$Z$};
+				%% X errors
+				\foreach \y in {0,...,3}
+				\node [text=red] at (3, \y) {$X$};
+				
+				%% Z errors
+				\foreach \x in {0,1}
+				\node [text=red] at (\x, 3) {$Z$};
 			\end{tikzpicture}
 			\caption{This choice of boundary conditions has an important consequence. Strings of $X$ errors can run to the top or bottom boundary without having a $-1$ syndrome measurement at the end of the string. Likewise, strings of $Z$ errors can run to the left or right boundary without having a $-1$ syndrome measurement at the end of the string. Red labels are a possible error consistent with these 2 syndromes.}
 		\end{subfigure}
+	\end{figure}
+
+	Now we describe our notation for writing down noise models and errors. We consider noise models where every qubit has specific probabilities $p_x$, $p_y$, $p_z$ of $X$, $Y$, and $Z$ errors respectively. In all the figures in this paper, drawing red operators on a qubit means we are referring to a specific error. Drawing purple operators on a qubit means we are referring to a noise model---that is, the list of probabilities $p_x$, $p_y$, $p_z$ for each qubit. If we draw a single operator (eg $X$) on a qubit when describing a noise model, that means that that error occurs with the fixed probability $p$, and no error occurs with probability $1-p$. The exact value of $p$ isn't important for this reduction, but for concreteness we set $p=0.1$ for the remainder of this paper. If we draw multiple operators on a qubit (eg if we draw $X,Z$, or if we draw $X,Y,Z$), that means that each of those operators can occur as an error, each with probability $p$, and no error occurs with probability $1-2p$ or $1-3p$. If we a noise model on a surface code without a boundary, it is to be understood that this is only a segment of our construction and will be stitched together with the other gadgets.
+
+	\begin{figure}
+		\centering\begin{tikzpicture}
+			\surfaceCodeCheckerboard{5}{5}{false}{false}{false}
+			
+			%% bottom 2 boundary stabilizers
+			\foreach \x in {0,2} {
+				\filldraw[draw=xStabColor,fill=xStabColor]
+				(\x, 0) arc (-180:0:0.5) -- cycle;
+			}
+		
+			\node at (2.5, 0.5) {$-1$};
+			\foreach \y in {0,...,4} \node at (2, \y) [text=noiseColor] {$X$};
+			
+		\end{tikzpicture}
+		\caption{The variable gadget. The $-1$ $X$ syndrome measurement means that there has to be a string of $X$ errors starting at that syndrome. The error model given means that string can either go down to the boundary (which corresponds to the variable being false), or up to the rest of the construction (which corresponds to the variable being true).}\label{variableGadget}
+	\end{figure}
+
+	\begin{figure}
+		\centering\begin{tikzpicture}
+			\surfaceCodeCheckerboard{14}{10}{false}{false}{true}
+			
+			% variables
+			\foreach \x in {2, 4, 6, 11} {
+				\node at (\x+0.5, 0.5) {$-1$};
+				\foreach \y in {0,...,3} {
+					\node at (\x, \y) [text=noiseColor] {$X$};
+				}
+			}
+			\foreach \x in {1,2,3} {
+				\node at (2*\x, -0.75) {$v_\x$};
+			}
+		
+			\node at (8, -0.75) {$\cdots$};
+			\node at (11, -0.75) {$v_m$};
+			
+			%% gadets that simulate the circuit
+			\draw[draw=black,line width=2pt] (1.5,3.25) rectangle ++(10,2.5);
+			\node at (7, 4.5) {\Large{Gadgets that simulate the circuit}};
+			
+			%% output wire
+			\foreach \y in {6,...,9} \node at (5, \y) [text=noiseColor] {$X$};
+			\node at (6.5, 7.5) {$\leftarrow$ output wire};
+			\node at (6.5, 10) {this $X$ error occurs with probability $1-p^{\ell}$, where $\ell=$ \# of qubits in the code};
+			\node at (5.5, 9.5) {$\swarrow$};
+		\end{tikzpicture}
+		\caption{Overview of the reduction. In general there will be larger spacing between the variable gadgets than the finite spacing shown here.}\label{reductionOverview}
+	\end{figure}
+
+	\begin{figure}
+		\centering\begin{tikzpicture}
+			\surfaceCodeCheckerboard{7}{9}{false}{false}{false}
+			
+			%% input X string
+			\foreach \y in {0,...,3} \node at (5, \y) [text=noiseColor] {$X$};
+			
+			\node at (5, 4) [text=noiseColor] {$Y$};
+			
+			%% output Z string
+			\foreach \y in {5,...,8} \node at (5, \y) [text=noiseColor] {$Z$};
+			
+			\node at (4, 4) [text=noiseColor] {$X$};
+			\node at (4, 3) [text=noiseColor] {$Z$};
+			\node at (3, 3) [text=noiseColor] {$Y$};
+			
+			%% X string to boundary
+			\foreach \y in {1,2}  \node at (3, \y) [text=noiseColor] {$X$};
+			
+			%% Z string to boundary
+			\foreach \x in {1,2}  \node at (\x, 3) [text=noiseColor] {$Z$};
+			
+			%% string labels
+			\node at (5, -0.5) {input $X$ string};
+			\node at (5, 8.5) {output $Z$ string};
+			\node at (-0.5, 0.5) {this string goes to bottom $X$ boundary $\nearrow$};
+			\node at (-2.5, 3) {this string goes to left $Z$ boundary $\longrightarrow$};
+		\end{tikzpicture}
+		\caption{The gadget to convert between $X$ and $Z$ strings. This gadget results in 2 other strings that will have to be routed to the appropriate boundary when stitching all the gadgets together. Note that this gadget contains \emph{non-independent $X$ and $Z$ error probabilities} for some qubits: those qubits where a $Y$ error is possible but not an $X$ nor $Z$ error. This non-independence of $X$ and $Z$ errors means that known decoders are not guaranteed to find the most likely error.}\label{xzConvertGadget}
+	\end{figure}
+
+	\begin{figure}
+		\centering\begin{tikzpicture}
+			\surfaceCodeCheckerboard{11}{7}{false}{false}{false}
+			
+			%% input wire
+			\foreach \y in {0,1,2} \node at (3, \y) [text=noiseColor] {$X$};
+			
+			%% Y's
+			\node at (3,3) [text=noiseColor] {$Y$};
+			\node at (7, 3) [text=noiseColor] {$Y$};
+			
+			%% output wire 1
+			\foreach \y in {4,5,6} \node at (3, \y) [text=noiseColor] {$X$};
+			
+			%% output wire 2
+			\foreach \y in {4,5,6} \node at (7, \y) [text=noiseColor] {$X$};
+			
+			%% other Z strings to boundary
+			\foreach \x in {1,2,4,5,6,8,9} \node at (\x, 3) [text=noiseColor] {$Z$};
+			
+			%% other X string to boundary
+			
+			\foreach \y in {1,2} \node at (7,\y) [text=noiseColor] {$X$};
+			
+			%% string labels
+			
+			\node at (-1, 3) {to $Z$ boundary $\longleftarrow$};
+			\node at (11, 3) {$\longrightarrow$ to $Z$ boundary};
+			\node at (7,0.6) {$\downarrow$};
+			\node at (7,0.2) {to $X$ boundary};
+			\node at (3,-0.5) {input wire};
+			\node at (3,6.5) {output wire 1};
+			\node at (7,6.5) {output wire 2};
+		\end{tikzpicture}
+		\caption{The fan-out gadget.}\label{fanoutGadget}
+	\end{figure}
+
+	\begin{figure}
+		\centering\begin{tikzpicture}
+			\surfaceCodeCheckerboard{7}{7}{false}{false}{false}
+			\foreach \y in {0,1,2,4,5,6}  \node at (3, \y) [text=noiseColor] {$X$};
+			\foreach \x in {0,1,2,4,5,6}  \node at (\x, 3) [text=noiseColor] {$Z$};
+			\node at (3,3) [text=noiseColor] {$Y$};
+		\end{tikzpicture}
+		\caption{Gadget that lets $X$ strings cross $Z$ strings.}\label{xzCrossGadget}
 	\end{figure}
 \end{document}
