@@ -24,11 +24,11 @@
 \definecolor{errorColor}{rgb}{1.0, 0, 0} % red
 
 \tikzset{
-	noiseStyle/.style={text=noiseColor,font=\sffamily, node font=\bfseries}
+	noiseStyle/.style={text=noiseColor,font=\sffamily}
 }
 
 \tikzset{
-	errorStyle/.style={text=errorColor,font=\sffamily, node font=\bfseries}
+	errorStyle/.style={text=errorColor,font=\LARGE\sffamily, node font=\bfseries}
 }
 
 %%%%%
@@ -443,7 +443,63 @@
 		\centering\begin{tikzpicture}
 			\andGadget
 		\end{tikzpicture}
-		\caption{the AND gadget.}\label{andGadget}
+		\caption{The AND gadget.}\label{andGadget}
+	\end{figure}
+
+	\begin{figure}
+		\centering\begin{tikzpicture}
+			\andGadget
+			\node at (12, 20) [errorStyle] {Z};
+			\node at (11, 21) [errorStyle] {Z};
+			\node at (10, 22) [errorStyle] {Z};
+			\foreach \x in {9,...,6} \node at (\x, 23) [errorStyle] {Z};
+		\end{tikzpicture}
+		\caption{The error on the AND gadget when both inputs are false. Recall that purple operators drawn on qubits denote the noise model, whereas red operators drawn on qubits denote the actual error that happened.}\label{andGadgetFF}
+	\end{figure}
+
+	
+	
+	\begin{figure}
+		\centering\begin{tikzpicture}
+			\andGadget
+			\foreach \y in {0,...,4} \node at (3, \y) [errorStyle] {X};
+			\node at (3, 5) [errorStyle] {Y};
+			\node at (3, 6) [errorStyle] {X};
+			\node at (3, 7) [errorStyle] {Y};
+			\node at (3, 8) [errorStyle] {X};
+			
+			\foreach \x in {3,...,9} \node at (\x, 9) [errorStyle] {X};
+			\foreach \y in {10,11,12} \node at (10, \y) [errorStyle] {X};
+			\node at (10, 13) [errorStyle] {Y};
+			\node at (10, 14) [errorStyle] {Z};
+			\node at (10, 15) [errorStyle] {Z};
+			\node at (10, 16) [errorStyle] {Y};
+			\node at (10, 17) [errorStyle] {Z};
+			\node at (11, 18) [errorStyle] {Z};
+			\node at (12, 19) [errorStyle] {Z};
+			
+			\foreach \x in {9,8} \node at (\x, 13) [errorStyle] {X};
+			\foreach \y in {14,15} \node at (7, \y) [errorStyle] {X};
+			\foreach \x in {8,9} \node at (\x, 16) [errorStyle] {X};
+			\node at (11, 16) [errorStyle] {X};
+			\foreach \y in {15,...,8} \node at (12, \y) [errorStyle] {X};
+			\node at (12, 7) [errorStyle] {Y};
+			\node at (12, 6) [errorStyle] {X};
+			\node at (12, 5) [errorStyle] {Y};
+			\foreach \y in {4,...,1} \node at (12, \y) [errorStyle] {X};
+			
+			\foreach \x in {9,...,1} \node at (\x, 12) [errorStyle] {Z};
+			\foreach \y in {11,...,7} \node at (1, \y) [errorStyle] {Z};
+			\node at (2, 7) [errorStyle] {Z};
+			\foreach \x in {4,...,11} \node at (\x, 7) [errorStyle] {Z};
+			\foreach \x in {13,...,25} \node at (\x, 7) [errorStyle] {Z};
+			\node at (26, 6) [errorStyle] {Z};
+			\foreach \x in {26,...,13} \node at (\x, 5) [errorStyle] {Z};
+			\foreach \x in {11,...,4} \node at (\x, 5) [errorStyle] {Z};
+			\foreach \x in {2,1} \node at (\x, 5) [errorStyle] {Z};
+			
+		\end{tikzpicture}
+		\caption{The error on the AND gadget when input 1 is true and input 2 is false.}\label{andGadgetTF}
 	\end{figure}
 
 	% back to old page dimensions
