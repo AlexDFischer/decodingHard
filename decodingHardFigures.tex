@@ -502,6 +502,40 @@
 		\caption{The error on the AND gadget when input 1 is true and input 2 is false.}\label{andGadgetTF}
 	\end{figure}
 
+	\begin{figure}
+		\centering\begin{tikzpicture}
+			\andGadget
+			\foreach \y in {0,1,2} \node at (24, \y) [errorStyle] {X};
+			\node at (24, 3) [errorStyle] {Y};
+			\foreach \y in {4,...,8} \node at (24, \y) [errorStyle] {X};
+			
+			\foreach \x in {24,...,16} \node at (\x, 9) [errorStyle] {X};
+			\foreach \y in {10,...,13} \node at (16, \y) [errorStyle] {X};
+			\node at (16, 14) [errorStyle] {Y};
+			\node at (16, 15) [errorStyle] {Z};
+			\node at (16, 16) [errorStyle] {Z};
+			\node at (16, 17) [errorStyle] {Y};
+			\foreach \y in {18,19,20} \node at (16, \y) [errorStyle] {Z};
+			\foreach \x in {15,14,13} \node at (\x, 20) [errorStyle] {Z};
+			
+			\foreach \x in {17,18} \node at (\x, 14) [errorStyle] {X};
+			\foreach \y in {15,16} \node at (19, \y) [errorStyle] {X};
+			\foreach \x in {18,17} \node at (\x, 17) [errorStyle] {X};
+			\node at (15, 17) [errorStyle] {X};
+			\foreach \y in {16,...,4} \node at (14, \y) [errorStyle] {X};
+			\node at (14, 3) [errorStyle] {Y};
+			\foreach \y in {2,1} \node at (14, \y) [errorStyle] {X};
+			
+			\foreach \x in {17,...,27} \node at (\x, 13) [errorStyle] {Z};
+			\foreach \y in {12,...,3} \node at (28, \y) [errorStyle] {Z};
+			\foreach \x in {27,26,25} \node at (\x, 3) [errorStyle] {Z};
+			\foreach \x in {23,...,15} \node at (\x, 3) [errorStyle] {Z};
+			\foreach \x in {13,...,1} \node at (\x, 3) [errorStyle] {Z};
+			
+		\end{tikzpicture}
+		\caption{The error on the AND gadget when input 1 is false and input 2 is true.}\label{andGadgetFT}
+	\end{figure}
+
 	% back to old page dimensions
 	\eject \pdfpagewidth=\oldpagewidth \pdfpageheight=\oldpageheight
 	
