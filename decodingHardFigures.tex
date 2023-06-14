@@ -536,6 +536,24 @@
 		\caption{The error on the AND gadget when input 1 is false and input 2 is true.}\label{andGadgetFT}
 	\end{figure}
 
+	\begin{figure}
+		\centering\begin{tikzpicture}
+			\andGadget
+			\foreach \y in {0,...,21} \node at (3, \y) [errorStyle] {X};
+			\foreach \x in {4,...,11} \node at (\x, 21) [errorStyle] {X};
+			
+			\foreach \y in {0,...,21} \node at (24, \y) [errorStyle] {X};
+			\foreach \x in {23,...,13} \node at (\x, 21) [errorStyle] {X};
+			
+			\node at (12, 20) [errorStyle] {Z};
+			\node at (12, 21) [errorStyle] {Y};
+			\foreach \y in {22,23} \node at (12, \y) [errorStyle] {Z};
+			\foreach \y in {25,26} \node at (12, \y) [errorStyle] {X};
+			
+		\end{tikzpicture}
+		\caption{The error on the AND gadget when both inputs are true.}\label{andGadgetTT}
+	\end{figure}
+
 	% back to old page dimensions
 	\eject \pdfpagewidth=\oldpagewidth \pdfpageheight=\oldpageheight
 	
