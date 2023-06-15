@@ -22,6 +22,7 @@
 \definecolor{xStabColor}{rgb}{0.7, 0.9, 0.7} % light green
 \definecolor{noiseColor}{rgb}{0.8, 0, 0.8} % purple
 \definecolor{errorColor}{rgb}{1.0, 0, 0} % red
+\definecolor{labelColor}{rgb}{1.0, 0.3, 0} % orange
 
 \tikzset{
 	noiseStyle/.style={text=noiseColor,font=\sffamily}
@@ -29,6 +30,10 @@
 
 \tikzset{
 	errorStyle/.style={text=errorColor,font=\LARGE\sffamily, node font=\bfseries}
+}
+
+\tikzset{
+labelStyle/.style={text=labelColor}
 }
 
 %%%%%
@@ -236,330 +241,409 @@
 \author{Alex Fischer}
 
 \begin{document}
-	\maketitle
-	
-	\begin{figure}
-		\begin{subfigure}{0.4\textwidth}
-			\begin{center}
-				\begin{tikzpicture}
-					%% X stabilizer
-					\draw[fill=xStabColor, draw=black] (0, 6.5) rectangle ++(1,1);
-					\foreach \x in {0,1} \foreach \y in {6.5,7.5} {
-						\node at (\x,\y) [circle,fill=black, inner sep=2pt] {};
-					}
-					\node at (2.5, 7) {$= X$ stabilizer};
-					
-					
-					%% Z stabilizer
-					\draw[fill=zStabColor, draw=black] (0, 5) rectangle ++(1,1);
-					\foreach \x in {0,1} \foreach \y in {5,6} {
-						\node at (\x,\y) [circle,fill=black, inner sep=2pt] {};
-					}
-					\node at (2.5, 5.5) {$= Z$ stabilizer};
-				
-					\surfaceCodeCheckerboard{5}{5}{true}{true}{true}
-				\end{tikzpicture}
-			\end{center}
-			\caption{The surface code boundary conditions we use. Qubits are at the intersections of lines. The blue (darker) faces are $Z$ stabilizers and the green (lighter) faces are $X$ stabilizers. The boundary consists of 2-qubit stabilizers: $X$ stabilizers on the bottom and top boundaries, and $Z$ stabilizers on the left and right boundaries.}
-		\end{subfigure}\hspace{0.1\textwidth}
-		\begin{subfigure}{0.4\textwidth}
-			\centering\begin{tikzpicture}
-				\surfaceCodeCheckerboard{5}{5}{false}{false}{true}
-				\node at (3.5, 3.5) {$-1$};
-				\node at (1.5, 2.5) {$-1$};
-				
-				%% X errors
-				\foreach \y in {0,...,3}
-				\node [errorStyle] at (3, \y) {X};
-				
-				%% Z errors
-				\foreach \x in {0,1}
-				\node [errorStyle] at (\x, 3) {Z};
-			\end{tikzpicture}
-			\caption{This choice of boundary conditions has an important consequence. Strings of $X$ errors can run to the top or bottom boundary without having a $-1$ syndrome measurement at the end of the string. Likewise, strings of $Z$ errors can run to the left or right boundary without having a $-1$ syndrome measurement at the end of the string. Red labels are a possible error consistent with these 2 syndromes.}
-		\end{subfigure}
-	\end{figure}
+\maketitle
 
-	First I describe my notation for writing down noise models and errors. I consider noise models where every qubit has specific probabilities $p_x$, $p_y$, $p_z$ of $X$, $Y$, and $Z$ errors respectively. In all the figures in this paper, drawing red operators on a qubit means we are referring to a specific error. Drawing purple operators on a qubit means we are referring to a noise model---that is, the list of probabilities $p_x$, $p_y$, $p_z$ for each qubit. If we draw a single operator (eg $X$) on a qubit when describing a noise model, that means that that error occurs with the fixed probability $p$, and no error occurs with probability $1-p$. The exact value of $p$ isn't important for this reduction, but for concreteness we set $p=0.1$ for the remainder of this paper. If we draw multiple operators on a qubit (eg if we draw $X,Z$, or if we draw $X,Y,Z$), that means that each of those operators can occur as an error, each with probability $p$, and no error occurs with probability $1-2p$ or $1-3p$. If we draw a noise model on a surface code without a boundary, it is to be understood that this is only a segment of our construction and will be stitched together with the other gadgets.
-
-	\begin{figure}
-		\centering\begin{tikzpicture}
-			\surfaceCodeCheckerboard{5}{5}{false}{false}{false}
-			
-			%% bottom 2 boundary stabilizers
-			\foreach \x in {0,2} {
-				\filldraw[draw=xStabColor,fill=xStabColor]
-				(\x, 0) arc (-180:0:0.5) -- cycle;
-			}
-		
-			\node at (2.5, 0.5) {$-1$};
-			\foreach \y in {0,...,4} \node at (2, \y) [noiseStyle] {X};
-			
-		\end{tikzpicture}
-		\caption{The variable gadget. The $-1$ $X$ syndrome measurement means that there has to be a string of $X$ errors starting at that syndrome. The error model given means that string can either go down to the boundary (which corresponds to the variable being false), or up to the rest of the construction (which corresponds to the variable being true).}\label{variableGadget}
-	\end{figure}
-
-	\begin{figure}
-		\centering\begin{tikzpicture}
-			\surfaceCodeCheckerboard{13}{10}{false}{false}{true}
-			
-			% variables
-			\foreach \x in {2, 4, 6, 10} {
-				\node at (\x+0.5, 0.5) {$-1$};
-				\foreach \y in {0,...,3} {
-					\node at (\x, \y) [noiseStyle] {X};
+\begin{figure}
+	\begin{subfigure}{0.4\textwidth}
+		\begin{center}
+			\begin{tikzpicture}
+				%% X stabilizer
+				\draw[fill=xStabColor, draw=black] (0, 6.5) rectangle ++(1,1);
+				\foreach \x in {0,1} \foreach \y in {6.5,7.5} {
+					\node at (\x,\y) [circle,fill=black, inner sep=2pt] {};
 				}
-			}
-			\foreach \x in {1,2,3} {
-				\node at (2*\x, -0.75) {$v_\x$};
-			}
+				\node at (2.5, 7) {$= X$ stabilizer};
+				
+				
+				%% Z stabilizer
+				\draw[fill=zStabColor, draw=black] (0, 5) rectangle ++(1,1);
+				\foreach \x in {0,1} \foreach \y in {5,6} {
+					\node at (\x,\y) [circle,fill=black, inner sep=2pt] {};
+				}
+				\node at (2.5, 5.5) {$= Z$ stabilizer};
+			
+				\surfaceCodeCheckerboard{5}{5}{true}{true}{true}
+			\end{tikzpicture}
+		\end{center}
+		\caption{The surface code boundary conditions we use. Qubits are at the intersections of lines. The blue (darker) faces are $Z$ stabilizers and the green (lighter) faces are $X$ stabilizers. The boundary consists of 2-qubit stabilizers: $X$ stabilizers on the bottom and top boundaries, and $Z$ stabilizers on the left and right boundaries.}
+	\end{subfigure}\hspace{0.1\textwidth}
+	\begin{subfigure}{0.4\textwidth}
+		\centering\begin{tikzpicture}
+			\surfaceCodeCheckerboard{5}{5}{false}{false}{true}
+			\node at (3.5, 3.5) {$-1$};
+			\node at (1.5, 2.5) {$-1$};
+			
+			%% X errors
+			\foreach \y in {0,...,3}
+			\node [errorStyle] at (3, \y) {X};
+			
+			%% Z errors
+			\foreach \x in {0,1}
+			\node [errorStyle] at (\x, 3) {Z};
+		\end{tikzpicture}
+		\caption{This choice of boundary conditions has an important consequence. Strings of $X$ errors can run to the top or bottom boundary without having a $-1$ syndrome measurement at the end of the string. Likewise, strings of $Z$ errors can run to the left or right boundary without having a $-1$ syndrome measurement at the end of the string. Red labels are a possible error consistent with these 2 syndromes.}
+	\end{subfigure}
+\end{figure}
+
+First I describe my notation for writing down noise models and errors. I consider noise models where every qubit has specific probabilities $p_x$, $p_y$, $p_z$ of $X$, $Y$, and $Z$ errors respectively. In all the figures in this paper, drawing red operators on a qubit means we are referring to a specific error. Drawing purple operators on a qubit means we are referring to a noise model---that is, the list of probabilities $p_x$, $p_y$, $p_z$ for each qubit. If we draw a single operator (eg $X$) on a qubit when describing a noise model, that means that that error occurs with the fixed probability $p$, and no error occurs with probability $1-p$. The exact value of $p$ isn't important for this reduction, but for concreteness we set $p=0.1$ for the remainder of this paper. If we draw multiple operators on a qubit (eg if we draw $X,Z$, or if we draw $X,Y,Z$), that means that each of those operators can occur as an error, each with probability $p$, and no error occurs with probability $1-2p$ or $1-3p$. If we draw a noise model on a surface code without a boundary, it is to be understood that this is only a segment of our construction and will be stitched together with the other gadgets.
+
+\begin{figure}
+	\centering\begin{tikzpicture}
+		\surfaceCodeCheckerboard{5}{5}{false}{false}{false}
 		
-			\node at (8, -0.75) {$\cdots$};
-			\node at (10, -0.75) {$v_m$};
-			
-			%% gadets that simulate the circuit
-			\draw[draw=black,line width=2pt] (1.5,3.25) rectangle ++(9,2.5);
-			\node at (6, 4.5) {\Large{Gadgets that simulate the circuit}};
-			
-			%% output wire
-			\foreach \y in {6,...,9} \node at (5, \y) [noiseStyle] {X};
-			\node at (6.5, 7.5) {$\leftarrow$ output wire};
-			\node at (4.5, 8.5) {$-1$};
-			\node at (6.5, 10) {this $X$ error occurs with probability $p^{\ell}$, where $\ell=$ \# of qubits in the code};
-			\node at (5.5, 9.5) {$\swarrow$};
-		\end{tikzpicture}
-		\caption{Overview of the reduction. In general there will be larger spacing between the variable gadgets than the finite spacing shown here.}\label{reductionOverview}
-	\end{figure}
-
-	\begin{figure}
-		\centering\begin{tikzpicture}
-			\surfaceCodeCheckerboard{7}{9}{false}{false}{false}
-			
-			%% input X string
-			\foreach \y in {0,...,3} \node at (5, \y) [noiseStyle] {X};
-			
-			\node at (5, 4) [noiseStyle] {Y};
-			
-			%% output Z string
-			\foreach \y in {5,...,8} \node at (5, \y) [noiseStyle] {Z};
-			
-			\node at (4, 4) [noiseStyle] {X};
-			\node at (4, 3) [noiseStyle] {Z};
-			\node at (3, 3) [noiseStyle] {Y};
-			
-			%% X string to boundary
-			\foreach \y in {1,2}  \node at (3, \y) [noiseStyle] {X};
-			
-			%% Z string to boundary
-			\foreach \x in {1,2}  \node at (\x, 3) [noiseStyle] {Z};
-			
-			%% string labels
-			\node at (5, -0.5) {input $X$ string};
-			\node at (5, 8.5) {output $Z$ string};
-			\node at (-0.5, 0.5) {this string goes to bottom $X$ boundary $\nearrow$};
-			\node at (-2.5, 3) {this string goes to left $Z$ boundary $\longrightarrow$};
-		\end{tikzpicture}
-		\caption{The gadget to convert between $X$ and $Z$ strings. This gadget results in 2 other strings that will have to be routed to the appropriate boundary when stitching all the gadgets together. Note that this gadget contains \emph{non-independent $X$ and $Z$ error probabilities} for some qubits: those qubits where a $Y$ error is possible but not an $X$ nor $Z$ error. This non-independence of $X$ and $Z$ errors means that known decoders are not guaranteed to find the most likely error.}\label{xzConvertGadget}
-	\end{figure}
-
-	\begin{figure}
-		\centering\begin{tikzpicture}
-			\surfaceCodeCheckerboard{11}{9}{false}{false}{false}
-			
-			%% input wire
-			\foreach \y in {0,1,2} \node at (3, \y) [noiseStyle] {X};
-			
-			%% Y's
-			\node at (3,3) [noiseStyle] {Y};
-			\node at (7,3) [noiseStyle] {Y};
-			\node at (3,5) [noiseStyle] {Y};
-			\node at (7,5) [noiseStyle] {Y};
-			
-			%% output wire 1
-			\foreach \y in {4,6,7,8} \node at (3, \y) [noiseStyle] {X};
-			
-			%% output wire 2
-			\foreach \y in {4,6,7,8} \node at (7, \y) [noiseStyle] {X};
-			
-			%% other Z strings to boundary
-			\foreach \x in {1,2,4,5,6,8} \node at (\x, 3) [noiseStyle] {Z};
-			\node at (9,4) [noiseStyle] {Z};
-			\foreach \x in {9,8,6,5,4,2,1} \node at (\x, 5) [noiseStyle] {Z};
-			
-			%% other X string to boundary
-			
-			\foreach \y in {1,2} \node at (7,\y) [noiseStyle] {X};
-			
-			%% string labels
-			
-			\node at (-1, 3) {to $Z$ boundary $\longleftarrow$};
-			\node at (-1, 5) {to $Z$ boundary $\longleftarrow$};
-			\node at (7,0.6) {$\downarrow$};
-			\node at (7,0.2) {to $X$ boundary};
-			\node at (3,-0.5) {input wire};
-			\node at (3,8.5) {output wire 1};
-			\node at (7,8.5) {output wire 2};
-		\end{tikzpicture}
-		\caption{The fan-out gadget.}\label{fanoutGadget}
-	\end{figure}
-
-	\begin{figure}
-		\centering\begin{tikzpicture}
-			\surfaceCodeCheckerboard{7}{7}{false}{false}{false}
-			\foreach \y in {0,1,2,4,5,6}  \node at (3, \y) [noiseStyle] {X};
-			\foreach \x in {0,1,2,4,5,6}  \node at (\x, 3) [noiseStyle] {Z};
-			\node at (3,3) [noiseStyle] {X,Y,Z};
-		\end{tikzpicture}
-		\caption{Gadget that lets $X$ strings cross $Z$ strings.}\label{xzCrossGadget}
-	\end{figure}
-
-	\begin{figure}
-		\centering\begin{tikzpicture}
-			\surfaceCodeCheckerboard{3}{6}{false}{false}{false}
-			\foreach \y in {0,...,5}  \node at (1, \y) [noiseStyle] {X};
-			\node at (0.5, 2.5) {$-1$};
-			\node at (1, -0.5) {input wire};
-			\node at (1, 5.5) {output wire};
-		\end{tikzpicture}
-		\caption{The NOT gadget. If there is a string of $X$ errors coming up the input wire from below, that string will end at the $-1$ syndrome measurement. If there is no string of $X$ errors coming up from below, then a string of $X$ errors will propagate upwards from the $-1$ syndrome measurement, up the output wire.}\label{notGadget}
-	\end{figure}
-
-	%%%%% make a big page
+		%% bottom 2 boundary stabilizers
+		\foreach \x in {0,2} {
+			\filldraw[draw=xStabColor,fill=xStabColor]
+			(\x, 0) arc (-180:0:0.5) -- cycle;
+		}
 	
-	% save old page dimensions
-	\newlength{\oldpageheight}
-	\setlength{\oldpageheight}{\pdfpageheight}
-	\newlength{\oldpagewidth}
-	\setlength{\oldpagewidth}{\pdfpagewidth}
-	
-	\eject \pdfpagewidth=14in \pdfpageheight=18in
-	
-	% no page number on this page
-	\pagenumbering{gobble}
-	
-	test large page
+		\node at (2.5, 0.5) {$-1$};
+		\foreach \y in {0,...,4} \node at (2, \y) [noiseStyle] {X};
+		
+	\end{tikzpicture}
+	\caption{The variable gadget. The $-1$ $X$ syndrome measurement means that there has to be a string of $X$ errors starting at that syndrome. The error model given means that string can either go down to the boundary (which corresponds to the variable being false), or up to the rest of the construction (which corresponds to the variable being true).}\label{variableGadget}
+\end{figure}
 
-	\begin{figure}
-		\centering\begin{tikzpicture}
-			\andGadget
-		\end{tikzpicture}
-		\caption{The AND gadget.}\label{andGadget}
-	\end{figure}
-
-	\begin{figure}
-		\centering\begin{tikzpicture}
-			\andGadget
-			\node at (12, 20) [errorStyle] {Z};
-			\node at (11, 21) [errorStyle] {Z};
-			\node at (10, 22) [errorStyle] {Z};
-			\foreach \x in {9,...,6} \node at (\x, 23) [errorStyle] {Z};
-		\end{tikzpicture}
-		\caption{The error on the AND gadget when both inputs are false. Recall that purple operators drawn on qubits denote the noise model, whereas red operators drawn on qubits denote the actual error that happened.}\label{andGadgetFF}
-	\end{figure}
-
+\begin{figure}
+	\centering\begin{tikzpicture}
+		\surfaceCodeCheckerboard{13}{10}{false}{false}{true}
+		
+		% variables
+		\foreach \x in {2, 4, 6, 10} {
+			\node at (\x+0.5, 0.5) {$-1$};
+			\foreach \y in {0,...,3} {
+				\node at (\x, \y) [noiseStyle] {X};
+			}
+		}
+		\foreach \x in {1,2,3} {
+			\node at (2*\x, -0.75) {$v_\x$};
+		}
 	
-	
-	\begin{figure}
-		\centering\begin{tikzpicture}
-			\andGadget
-			\foreach \y in {0,...,4} \node at (3, \y) [errorStyle] {X};
-			\node at (3, 5) [errorStyle] {Y};
-			\node at (3, 6) [errorStyle] {X};
-			\node at (3, 7) [errorStyle] {Y};
-			\node at (3, 8) [errorStyle] {X};
-			
-			\foreach \x in {3,...,9} \node at (\x, 9) [errorStyle] {X};
-			\foreach \y in {10,11,12} \node at (10, \y) [errorStyle] {X};
-			\node at (10, 13) [errorStyle] {Y};
-			\node at (10, 14) [errorStyle] {Z};
-			\node at (10, 15) [errorStyle] {Z};
-			\node at (10, 16) [errorStyle] {Y};
-			\node at (10, 17) [errorStyle] {Z};
-			\node at (11, 18) [errorStyle] {Z};
-			\node at (12, 19) [errorStyle] {Z};
-			
-			\foreach \x in {9,8} \node at (\x, 13) [errorStyle] {X};
-			\foreach \y in {14,15} \node at (7, \y) [errorStyle] {X};
-			\foreach \x in {8,9} \node at (\x, 16) [errorStyle] {X};
-			\node at (11, 16) [errorStyle] {X};
-			\foreach \y in {15,...,8} \node at (12, \y) [errorStyle] {X};
-			\node at (12, 7) [errorStyle] {Y};
-			\node at (12, 6) [errorStyle] {X};
-			\node at (12, 5) [errorStyle] {Y};
-			\foreach \y in {4,...,1} \node at (12, \y) [errorStyle] {X};
-			
-			\foreach \x in {9,...,1} \node at (\x, 12) [errorStyle] {Z};
-			\foreach \y in {11,...,7} \node at (1, \y) [errorStyle] {Z};
-			\node at (2, 7) [errorStyle] {Z};
-			\foreach \x in {4,...,11} \node at (\x, 7) [errorStyle] {Z};
-			\foreach \x in {13,...,25} \node at (\x, 7) [errorStyle] {Z};
-			\node at (26, 6) [errorStyle] {Z};
-			\foreach \x in {26,...,13} \node at (\x, 5) [errorStyle] {Z};
-			\foreach \x in {11,...,4} \node at (\x, 5) [errorStyle] {Z};
-			\foreach \x in {2,1} \node at (\x, 5) [errorStyle] {Z};
-			
-		\end{tikzpicture}
-		\caption{The error on the AND gadget when input 1 is true and input 2 is false.}\label{andGadgetTF}
-	\end{figure}
+		\node at (8, -0.75) {$\cdots$};
+		\node at (10, -0.75) {$v_m$};
+		
+		%% gadets that simulate the circuit
+		\draw[draw=black,line width=2pt] (1.5,3.25) rectangle ++(9,2.5);
+		\node at (6, 4.5) {\Large{Gadgets that simulate the circuit}};
+		
+		%% output wire
+		\foreach \y in {6,...,9} \node at (5, \y) [noiseStyle] {X};
+		\node at (6.5, 7.5) {$\leftarrow$ output wire};
+		\node at (4.5, 8.5) {$-1$};
+		\node at (6.5, 10) {this $X$ error occurs with probability $p^{\ell}$, where $\ell=$ \# of qubits in the code};
+		\node at (5.5, 9.5) {$\swarrow$};
+	\end{tikzpicture}
+	\caption{Overview of the reduction. In general there will be larger spacing between the variable gadgets than the finite spacing shown here.}\label{reductionOverview}
+\end{figure}
 
-	\begin{figure}
-		\centering\begin{tikzpicture}
-			\andGadget
-			\foreach \y in {0,1,2} \node at (24, \y) [errorStyle] {X};
-			\node at (24, 3) [errorStyle] {Y};
-			\foreach \y in {4,...,8} \node at (24, \y) [errorStyle] {X};
-			
-			\foreach \x in {24,...,16} \node at (\x, 9) [errorStyle] {X};
-			\foreach \y in {10,...,13} \node at (16, \y) [errorStyle] {X};
-			\node at (16, 14) [errorStyle] {Y};
-			\node at (16, 15) [errorStyle] {Z};
-			\node at (16, 16) [errorStyle] {Z};
-			\node at (16, 17) [errorStyle] {Y};
-			\foreach \y in {18,19,20} \node at (16, \y) [errorStyle] {Z};
-			\foreach \x in {15,14,13} \node at (\x, 20) [errorStyle] {Z};
-			
-			\foreach \x in {17,18} \node at (\x, 14) [errorStyle] {X};
-			\foreach \y in {15,16} \node at (19, \y) [errorStyle] {X};
-			\foreach \x in {18,17} \node at (\x, 17) [errorStyle] {X};
-			\node at (15, 17) [errorStyle] {X};
-			\foreach \y in {16,...,4} \node at (14, \y) [errorStyle] {X};
-			\node at (14, 3) [errorStyle] {Y};
-			\foreach \y in {2,1} \node at (14, \y) [errorStyle] {X};
-			
-			\foreach \x in {17,...,27} \node at (\x, 13) [errorStyle] {Z};
-			\foreach \y in {12,...,3} \node at (28, \y) [errorStyle] {Z};
-			\foreach \x in {27,26,25} \node at (\x, 3) [errorStyle] {Z};
-			\foreach \x in {23,...,15} \node at (\x, 3) [errorStyle] {Z};
-			\foreach \x in {13,...,1} \node at (\x, 3) [errorStyle] {Z};
-			
-		\end{tikzpicture}
-		\caption{The error on the AND gadget when input 1 is false and input 2 is true.}\label{andGadgetFT}
-	\end{figure}
+\begin{figure}
+	\centering\begin{tikzpicture}
+		\surfaceCodeCheckerboard{7}{9}{false}{false}{false}
+		
+		%% input X string
+		\foreach \y in {0,...,3} \node at (5, \y) [noiseStyle] {X};
+		
+		\node at (5, 4) [noiseStyle] {Y};
+		
+		%% output Z string
+		\foreach \y in {5,...,8} \node at (5, \y) [noiseStyle] {Z};
+		
+		\node at (4, 4) [noiseStyle] {X};
+		\node at (4, 3) [noiseStyle] {Z};
+		\node at (3, 3) [noiseStyle] {Y};
+		
+		%% X string to boundary
+		\foreach \y in {1,2}  \node at (3, \y) [noiseStyle] {X};
+		
+		%% Z string to boundary
+		\foreach \x in {1,2}  \node at (\x, 3) [noiseStyle] {Z};
+		
+		%% string labels
+		\node at (5, -0.5) {input $X$ string};
+		\node at (5, 8.5) {output $Z$ string};
+		\node at (-0.5, 0.5) {this string goes to bottom $X$ boundary $\nearrow$};
+		\node at (-2.5, 3) {this string goes to left $Z$ boundary $\longrightarrow$};
+	\end{tikzpicture}
+	\caption{The gadget to convert between $X$ and $Z$ strings. This gadget results in 2 other strings that will have to be routed to the appropriate boundary when stitching all the gadgets together. Note that this gadget contains \emph{non-independent $X$ and $Z$ error probabilities} for some qubits: those qubits where a $Y$ error is possible but not an $X$ nor $Z$ error. This non-independence of $X$ and $Z$ errors means that known decoders are not guaranteed to find the most likely error.}\label{xzConvertGadget}
+\end{figure}
 
-	\begin{figure}
-		\centering\begin{tikzpicture}
-			\andGadget
-			\foreach \y in {0,...,21} \node at (3, \y) [errorStyle] {X};
-			\foreach \x in {4,...,11} \node at (\x, 21) [errorStyle] {X};
-			
-			\foreach \y in {0,...,21} \node at (24, \y) [errorStyle] {X};
-			\foreach \x in {23,...,13} \node at (\x, 21) [errorStyle] {X};
-			
-			\node at (12, 20) [errorStyle] {Z};
-			\node at (12, 21) [errorStyle] {Y};
-			\foreach \y in {22,23} \node at (12, \y) [errorStyle] {Z};
-			\foreach \y in {25,26} \node at (12, \y) [errorStyle] {X};
-			
-		\end{tikzpicture}
-		\caption{The error on the AND gadget when both inputs are true.}\label{andGadgetTT}
-	\end{figure}
+\begin{figure}
+	\centering\begin{tikzpicture}
+		\surfaceCodeCheckerboard{11}{9}{false}{false}{false}
+		
+		%% input wire
+		\foreach \y in {0,1,2} \node at (3, \y) [noiseStyle] {X};
+		
+		%% Y's
+		\node at (3,3) [noiseStyle] {Y};
+		\node at (7,3) [noiseStyle] {Y};
+		\node at (3,5) [noiseStyle] {Y};
+		\node at (7,5) [noiseStyle] {Y};
+		
+		%% output wire 1
+		\foreach \y in {4,6,7,8} \node at (3, \y) [noiseStyle] {X};
+		
+		%% output wire 2
+		\foreach \y in {4,6,7,8} \node at (7, \y) [noiseStyle] {X};
+		
+		%% other Z strings to boundary
+		\foreach \x in {1,2,4,5,6,8} \node at (\x, 3) [noiseStyle] {Z};
+		\node at (9,4) [noiseStyle] {Z};
+		\foreach \x in {9,8,6,5,4,2,1} \node at (\x, 5) [noiseStyle] {Z};
+		
+		%% other X string to boundary
+		
+		\foreach \y in {1,2} \node at (7,\y) [noiseStyle] {X};
+		
+		%% string labels
+		
+		\node at (-1, 3) {to $Z$ boundary $\longleftarrow$};
+		\node at (-1, 5) {to $Z$ boundary $\longleftarrow$};
+		\node at (7,0.6) {$\downarrow$};
+		\node at (7,0.2) {to $X$ boundary};
+		\node at (3,-0.5) {input wire};
+		\node at (3,8.5) {output wire 1};
+		\node at (7,8.5) {output wire 2};
+	\end{tikzpicture}
+	\caption{The fan-out gadget.}\label{fanoutGadget}
+\end{figure}
 
-	% back to old page dimensions
-	\eject \pdfpagewidth=\oldpagewidth \pdfpageheight=\oldpageheight
-	
-	% back to page numbering
-	\pagenumbering{arabic}
-	\setcounter{page}{8}
-	
-	test normal page size
+\begin{figure}
+	\centering\begin{tikzpicture}
+		\surfaceCodeCheckerboard{7}{7}{false}{false}{false}
+		\foreach \y in {0,1,2,4,5,6}  \node at (3, \y) [noiseStyle] {X};
+		\foreach \x in {0,1,2,4,5,6}  \node at (\x, 3) [noiseStyle] {Z};
+		\node at (3,3) [noiseStyle] {X,Y,Z};
+	\end{tikzpicture}
+	\caption{Gadget that lets $X$ strings cross $Z$ strings.}\label{xzCrossGadget}
+\end{figure}
+
+\begin{figure}
+	\centering\begin{tikzpicture}
+		\surfaceCodeCheckerboard{3}{6}{false}{false}{false}
+		\foreach \y in {0,...,5}  \node at (1, \y) [noiseStyle] {X};
+		\node at (0.5, 2.5) {$-1$};
+		\node at (1, -0.5) {input wire};
+		\node at (1, 5.5) {output wire};
+	\end{tikzpicture}
+	\caption{The NOT gadget. If there is a string of $X$ errors coming up the input wire from below, that string will end at the $-1$ syndrome measurement. If there is no string of $X$ errors coming up from below, then a string of $X$ errors will propagate upwards from the $-1$ syndrome measurement, up the output wire.}\label{notGadget}
+\end{figure}
+
+%%%%% make a big page
+
+% save old page dimensions
+\newlength{\oldpageheight}
+\setlength{\oldpageheight}{\pdfpageheight}
+\newlength{\oldpagewidth}
+\setlength{\oldpagewidth}{\pdfpagewidth}
+
+\eject \pdfpagewidth=14in \pdfpageheight=18in
+
+% no page number on this page
+\pagenumbering{gobble}
+
+test large page
+
+\begin{figure}
+	\centering\begin{tikzpicture}
+		\andGadget
+	\end{tikzpicture}
+	\caption{The AND gadget.}\label{andGadget}
+\end{figure}
+
+\begin{figure}
+	\centering\begin{tikzpicture}
+		\andGadget
+		\node at (12, 20) [errorStyle] {Z};
+		\node at (11, 21) [errorStyle] {Z};
+		\node at (10, 22) [errorStyle] {Z};
+		\foreach \x in {9,...,6} \node at (\x, 23) [errorStyle] {Z};
+	\end{tikzpicture}
+	\caption{The error on the AND gadget when both inputs are false. Recall that purple operators drawn on qubits denote the noise model, whereas red operators drawn on qubits denote the actual error that happened.}\label{andGadgetFF}
+\end{figure}
+
+
+
+\begin{figure}
+	\centering\begin{tikzpicture}
+		\andGadget
+		\foreach \y in {0,...,4} \node at (3, \y) [errorStyle] {X};
+		\node at (3, 5) [errorStyle] {Y};
+		\node at (3, 6) [errorStyle] {X};
+		\node at (3, 7) [errorStyle] {Y};
+		\node at (3, 8) [errorStyle] {X};
+		
+		\foreach \x in {3,...,9} \node at (\x, 9) [errorStyle] {X};
+		\foreach \y in {10,11,12} \node at (10, \y) [errorStyle] {X};
+		\node at (10, 13) [errorStyle] {Y};
+		\node at (10, 14) [errorStyle] {Z};
+		\node at (10, 15) [errorStyle] {Z};
+		\node at (10, 16) [errorStyle] {Y};
+		\node at (10, 17) [errorStyle] {Z};
+		\node at (11, 18) [errorStyle] {Z};
+		\node at (12, 19) [errorStyle] {Z};
+		
+		\foreach \x in {9,8} \node at (\x, 13) [errorStyle] {X};
+		\foreach \y in {14,15} \node at (7, \y) [errorStyle] {X};
+		\foreach \x in {8,9} \node at (\x, 16) [errorStyle] {X};
+		\node at (11, 16) [errorStyle] {X};
+		\foreach \y in {15,...,8} \node at (12, \y) [errorStyle] {X};
+		\node at (12, 7) [errorStyle] {Y};
+		\node at (12, 6) [errorStyle] {X};
+		\node at (12, 5) [errorStyle] {Y};
+		\foreach \y in {4,...,1} \node at (12, \y) [errorStyle] {X};
+		
+		\foreach \x in {9,...,1} \node at (\x, 12) [errorStyle] {Z};
+		\foreach \y in {11,...,7} \node at (1, \y) [errorStyle] {Z};
+		\node at (2, 7) [errorStyle] {Z};
+		\foreach \x in {4,...,11} \node at (\x, 7) [errorStyle] {Z};
+		\foreach \x in {13,...,25} \node at (\x, 7) [errorStyle] {Z};
+		\node at (26, 6) [errorStyle] {Z};
+		\foreach \x in {26,...,13} \node at (\x, 5) [errorStyle] {Z};
+		\foreach \x in {11,...,4} \node at (\x, 5) [errorStyle] {Z};
+		\foreach \x in {2,1} \node at (\x, 5) [errorStyle] {Z};
+		
+	\end{tikzpicture}
+	\caption{The error on the AND gadget when input 1 is true and input 2 is false.}\label{andGadgetTF}
+\end{figure}
+
+\begin{figure}
+	\centering\begin{tikzpicture}
+		\andGadget
+		\foreach \y in {0,1,2} \node at (24, \y) [errorStyle] {X};
+		\node at (24, 3) [errorStyle] {Y};
+		\foreach \y in {4,...,8} \node at (24, \y) [errorStyle] {X};
+		
+		\foreach \x in {24,...,16} \node at (\x, 9) [errorStyle] {X};
+		\foreach \y in {10,...,13} \node at (16, \y) [errorStyle] {X};
+		\node at (16, 14) [errorStyle] {Y};
+		\node at (16, 15) [errorStyle] {Z};
+		\node at (16, 16) [errorStyle] {Z};
+		\node at (16, 17) [errorStyle] {Y};
+		\foreach \y in {18,19,20} \node at (16, \y) [errorStyle] {Z};
+		\foreach \x in {15,14,13} \node at (\x, 20) [errorStyle] {Z};
+		
+		\foreach \x in {17,18} \node at (\x, 14) [errorStyle] {X};
+		\foreach \y in {15,16} \node at (19, \y) [errorStyle] {X};
+		\foreach \x in {18,17} \node at (\x, 17) [errorStyle] {X};
+		\node at (15, 17) [errorStyle] {X};
+		\foreach \y in {16,...,4} \node at (14, \y) [errorStyle] {X};
+		\node at (14, 3) [errorStyle] {Y};
+		\foreach \y in {2,1} \node at (14, \y) [errorStyle] {X};
+		
+		\foreach \x in {17,...,27} \node at (\x, 13) [errorStyle] {Z};
+		\foreach \y in {12,...,3} \node at (28, \y) [errorStyle] {Z};
+		\foreach \x in {27,26,25} \node at (\x, 3) [errorStyle] {Z};
+		\foreach \x in {23,...,15} \node at (\x, 3) [errorStyle] {Z};
+		\foreach \x in {13,...,1} \node at (\x, 3) [errorStyle] {Z};
+		
+	\end{tikzpicture}
+	\caption{The error on the AND gadget when input 1 is false and input 2 is true.}\label{andGadgetFT}
+\end{figure}
+
+\begin{figure}
+	\centering\begin{tikzpicture}
+		\andGadget
+		\foreach \y in {0,...,21} \node at (3, \y) [errorStyle] {X};
+		\foreach \x in {4,...,11} \node at (\x, 21) [errorStyle] {X};
+		
+		\foreach \y in {0,...,21} \node at (24, \y) [errorStyle] {X};
+		\foreach \x in {23,...,13} \node at (\x, 21) [errorStyle] {X};
+		
+		\node at (12, 20) [errorStyle] {Z};
+		\node at (12, 21) [errorStyle] {Y};
+		\foreach \y in {22,23} \node at (12, \y) [errorStyle] {Z};
+		\foreach \y in {25,26} \node at (12, \y) [errorStyle] {X};
+		
+	\end{tikzpicture}
+	\caption{The error on the AND gadget when both inputs are true.}\label{andGadgetTT}
+\end{figure}
+
+\begin{figure}
+	\centering\begin{tikzpicture}
+		\andGadget
+		
+		\node [labelStyle] at (10, 25) {Y1};
+		\draw [->,color=labelColor] (10, 24.8) -- (11.8, 21.2);
+		
+		\node [labelStyle] at (9, 25) {XZ1};
+		\draw [->,color=labelColor] (9, 24.8) -- (10.8, 21.2);
+		
+		\node [labelStyle] at (10, 20.5) {Z1};
+		\draw [->,color=labelColor] (10.2, 20.5) -- (11.8, 20);
+		
+		\node [labelStyle] at (10, 19.5) {Z2};
+		\draw [->,color=labelColor] (10.2, 19.5) -- (11.8, 19);
+		
+		\node [labelStyle] at (14, 23) {Z3};
+		\draw [->,color=labelColor] (14, 22.8) -- (13, 20.2);
+		
+		\node [labelStyle] at (1.5, 13.5) {XZ2};
+		\draw [->,color=labelColor] (1.5, 13.3) -- (2.8, 12.2);
+		
+		\node [labelStyle] at (25.5, 14.5) {XZ3};
+		\draw [->,color=labelColor] (25.5, 14.3) -- (24.2, 13.2);
+		
+		\node [labelStyle] at (1.5, 1.5) {XZ4};
+		\draw [->,color=labelColor] (1.5, 1.8) -- (2.8, 2.8);
+		
+		\node [labelStyle] at (25.5, 8.5) {XZ5};
+		\draw [->,color=labelColor] (25.5, 8.3) -- (24.2, 7.2);
+		
+		\node [labelStyle] at (4.5, 10.5) {X1};
+		\draw [->,color=labelColor] (4.5, 10.3) -- (3.2, 9.2);
+		
+		\node [labelStyle] at (25.5, 10.5) {X2};
+		\draw [->,color=labelColor] (25.5, 10.3) -- (24.2, 9.2);
+	\end{tikzpicture}
+	\caption{The AND gadget with important locations labeled that are used in the case analysis.}\label{andGadgetLabeled}
+\end{figure}
+
+% back to old page dimensions
+\eject \pdfpagewidth=\oldpagewidth \pdfpageheight=\oldpageheight
+
+% back to page numbering
+\pagenumbering{arabic}
+\setcounter{page}{8}
+
+\section{Exhaustive case analysis of this modified AND gadget}
+		This analysis centers around the $-1$ syndrome measurement. This $-1$ syndrome measurement must have 1 or 3 $Z$ errors overlapping with it. I consider all 4 cases (1 of the 3 possible $Z$ errors, all 3 possible $Z$ errors) separately.
+	\subsection{Case 1: all 3 locations have $Z$ errors}
+		This is the case where locations Z1, Z2, and Z3 all have $Z$ errors. Z2 has a $Z$ error implies location XZ2 has a $Z$ error and location X1 has an $X$ error. The string of $X$ errors can either go up or down from location X1; going up is impossible since XZ2 has a $Z$ error, not an $X$ error, so this string must go downwards to input 1, which means location XZ4 has an $X$ error.
+		
+		Z3 has a $Z$ error implies XZ3 has a $Z$ error. Follow this string of possible $Z$ errors and you see that this implies that location XZ4 has a $Z$ error. But we already showed that XZ4 has to have an $X$ error. That means \textbf{this case is impossible}.
+		
+		I would like to point out that that location XZ4 can have an $X$ error, or a $Z$ error, but not a $Y$ error. This is an example of explicitly non-independent $X$ and $Z$ errors, which is an essential ingredient in this reduction. It also means the known decoders do not always perform optimally on these types of error models.
+	\subsection{Case 2: of those 3 possible $Z$ errors, only location Z1 has a $Z$ error}.
+		In order to get a $+1$ measurement result for the $X$ stabilizer that is above and left of the stabilizer that was measured to be $-1$, we need either location Y1 to have a $Y$ error, or XZ1 to have a $Z$ error (but not both). I consider these 2 sub-cases separately.
+	\subsection{Case 2a: location Z1 has a $Z$ error, and XZ1 has a $Z$ error}
+		The string of $Z$ errors that starts at Z1 propagates up and left through location XZ1, to the $Z$ boundary. Location Y1 cannot have a $Y$ error, else the stabilizer up and left of the stabilizer that was measured to be $-1$ would not have been measured $+1$. This means there cannot be a string of $Z$ errors coming out above location Y1, which means the output wire is false.
+		
+		I claim both the input wires have to be false. I prove this by contradiction, for each wire.
+		
+		If input 1 is true, then location X1 has an $X$ error. That error string can propagate up or right from location X1. If that error string propagates right, then location Z2 has $Z$ error---a contradiction. If that error string propagates up, then location XZ1 has an $X$ error---a contradiction. Thus input 1 is false.
+		
+		If input 2 is true, then location X2 has an $X$ error. That error string can propagate up or left from location X2. If that error string propagates left, then location Z3 has a $Z$ error---a contradiction. If that error string propagates up, then that string propagates to location Y1 which means that location Y1 has a $Y$ error---a contradiction. Thus input 2 is false.
+		
+		Thus in this case 2a, the only satisfying assignment is an assignment that has input 1 false, input 2 false, and the output wire false.
+	\subsection{Case 2b: location Z1 has a $Z$ error, and location Y1 has a $Y$ error}
+		Location Y1 having a $Y$ error means there has to be a $Z$ string coming up above location Y1, which means that the output wire is true. It also means that there needs to be $X$ strings coming out of the left and right side of location Y1.
+		
+		The $X$ error string coming left out of location Y1 will propagate through location XZ2 (which means that location XZ2 has an $X$ error) to location X1. From location X1, that error string can propagate downwards or to the right. If that error string propagates rightward from location X1, it means location XZ2 will be a $Z$ error---which is a contradiction. Thus the $X$ error string will propagate downwards to input 1, which means input 1 has to be true.
+		
+		We can apply mirror image of that argument to the $X$ error string coming out of the right side of location Y1, which tells us that input 2 has to be true.
+		
+		Thus in this case 2b, the only satisfying assignment has input 1 true, input 2 true, and the output wire true.
+	\subsection{Case 3: of those 3 possible $Z$ errors, only location Z2 has a $Z$ error}		
+		The $Z$ string propagating down and left from location Z2 means there needs to be a $Z$ string propagating through location XZ2, all the way to location XZ5, then to the $Z$ boundary. In particular both locations XZ2 and XZ5 have $Z$ errors. It also means there needs to be an $X$ string propagating down and left to location X1. From there, that error string can propagate up or down. If it propagates up, it means location XZ2 has has an $X$ error, which is a contradiction. Thus the error string propagates down from there, which means the input 1 wire has $X$ errors and is true.
+		
+		I claim the input 2 wire has to not have $X$ errors and thus be false. If it did have $X$ errors, location XZ5 would have an $X$ error---which is a contradiction.
+		
+		I claim the output wire has to not have $X$ errors and thus be false. If it did have $X$ errors, then location Y1 would have a $Y$ error, which means there would be a string of $X$ errors propagating left from location Y1. This means location XZ2 would have an $X$ error---a contradiction.
+		
+		Thus in this case 3, the only satisfying assignment has input 1 true, input 2 false, and the output wire false.
+	\subsection{Case 4: of those 3 possible $Z$ errors, only location Z3 has a $Z$ error}
+		In this case the same argument as the above case 3 applies, but the mirror image. Thus the only satisfying assignment has input 1 false, input 2 true, and the output wire false.
+		
+		This completes the case analysis. Through exhaustive case analysis, we have seen that the only possible errors that are consistent with that $-1$ syndrome measurement are the 4 assignments that have the correct input 1, input 2, and output truth values for this gadget to function as an AND gadget.
 \end{document}
