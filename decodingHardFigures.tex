@@ -1,4 +1,4 @@
-\documentclass{article}
+\documentclass[a4paper]{article}
 
 \usepackage{amsmath}
 \usepackage{amsfonts}
@@ -12,11 +12,17 @@
 \usepackage{tgadventor}
 \usepackage[T1]{fontenc}
 
+\usepackage{cuted} % adds the strip environment that forces equations to take up 2 columns
+
 \usepackage{amsthm}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
 
 \include{qmMacros}
+\newcommand{\orr}{\mathrm{OR}}
+\newcommand{\andd}{\mathrm{AND}}
+\newcommand{\nott}{\mathrm{NOT}}
 
 \definecolor{zStabColor}{rgb}{0.7, 0.7, 0.9} % blue
 \definecolor{xStabColor}{rgb}{0.7, 0.9, 0.7} % light green
@@ -243,12 +249,13 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 \node [labelStyle] at (16.2, 0.5) {$\downarrow$ to $X$ boundary};
 }
 \newcommand{\figref}[1]{Fig.~\ref{#1}}
+\newcommand{\appref}[1]{Appendix \ref{#1}}
 
 %% make sections/subsections numbe like 1.a
 %\renewcommand{\thesubsection}{\thesection.\alph{subsection}}
 
-\title{On the hardness of decoding the surface code with biased Pauli noise}
-\author{Alex Fischer}
+\title{The hardness of decoding the surface code with biased Pauli noise}
+\author{Alex Fischer, Akimasa Miyake}
 
 \begin{document}
 \maketitle
@@ -257,10 +264,11 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 
 \section{Introduction}
 	TODO
+	\subsection{Overview of results}
 \section{Background}
 	\subsection{The Surface Code}
 		TODO
-		\begin{figure}
+		\begin{figure*}
 			\begin{subfigure}{0.4\textwidth}
 				\begin{center}
 					\begin{tikzpicture}[x=0.5cm,y=0.5cm]
@@ -300,7 +308,7 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 				\end{tikzpicture}
 				\caption{This choice of boundary conditions has an important consequence. Strings of $X$ errors can run to the top or bottom boundary without having a $-1$ syndrome measurement at the end of the string. Likewise, strings of $Z$ errors can run to the left or right boundary without having a $-1$ syndrome measurement at the end of the string. Red labels are a possible error consistent with these 2 syndromes.}
 			\end{subfigure}
-		\end{figure}
+		\end{figure*}
 	\subsection{Maximum Probability Error (MPE) decoding versus Maximum Likelihood (ML) decoding}
 		TODO
 	\subsection{Related Work}
@@ -318,167 +326,280 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 		TOOD: existing work relating decoding to computing partition functions of Ising-like Hamiltonians.
 
 \section{Reduction from SAT to Maximum Probability Error (MPE) decoding}
-
-	First I describe my notation for writing down noise models and errors. I consider noise models where every qubit has specific probabilities $p_x$, $p_y$, $p_z$ of $X$, $Y$, and $Z$ errors respectively. In all the figures in this paper, drawing red operators on a qubit means we are referring to a specific error. Drawing purple operators on a qubit means we are referring to a noise model---that is, the list of probabilities $p_x$, $p_y$, $p_z$ for each qubit. If we draw a single operator (eg $X$) on a qubit when describing a noise model, that means that that error occurs with the fixed probability $p$, and no error occurs with probability $1-p$. The exact value of $p$ isn't important for this reduction, but for concreteness we set $p=0.1$ for the remainder of this paper. If we draw multiple operators on a qubit (eg if we draw $X,Z$, or if we draw $X,Y,Z$), that means that each of those operators can occur as an error, each with probability $p$, and no error occurs with probability $1-2p$ or $1-3p$. If we draw a noise model on a surface code without a boundary, it is to be understood that this is only a segment of our construction and will be stitched together with the other gadgets.
-
-\begin{figure}
-	\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
-		\surfaceCodeCheckerboard{5}{5}{false}{false}{false}
-		
-		%% bottom 2 boundary stabilizers
-		\foreach \x in {0,2} {
-			\filldraw[draw=xStabColor,fill=xStabColor]
-			(\x, 0) arc (-180:0:0.5) -- cycle;
-		}
+	Before we give the reduction from SAT to MPE decoding, we review some facts about SAT and explain our graphical notation for writing down noise models.
 	
-		\node at (2.5, 0.5) [syndromeStyle] {$-1$};
-		\foreach \y in {0,...,4} \node at (2, \y) [noiseStyle] {X};
-		
-	\end{tikzpicture}
-	\caption{The variable gadget. The $-1$ $X$ syndrome measurement means that there has to be a string of $X$ errors starting at that syndrome. The error model given means that string can either go down to the boundary (which corresponds to the variable being false), or up to the rest of the construction (which corresponds to the variable being true).}\label{variableGadget}
-\end{figure}
+	SAT (boolean formula satisfiability) is the canonical NP-complete problem; it is the problem of determining whether a boolean formula made of AND, OR, and NOT functions is has an assignment of true/false values to the variables that makes the formula output true. We can think of any boolean formula as a boolean circuit consisting of a layer of fan-out gates on the input wires, then the relevant AND, OR, and NOT gates on top of that layer. Without loss of generality, we can assume that no wires cross each other above the layer of fan-out gates; this is because the circuit graph of the part of the circuit above the fan-out gates is a tree, and all trees are planar. See \figref{booleanCircuit} for an example. The planarity of this part of the circuit is important because we will have to carefully argue how we can handle the wire crossings immediately above the fan-out gates.
+	
+	\begin{figure*}
+		\centering\begin{tikzpicture}
+			%% input layer
+			\node at (-3, 0) {input wires:};
+			\node at (0, 0) {$v_1$};
+			\node at (2, 0) {$v_2$};
+			\node at (4, 0) {$\cdots$};
+			\node at (6, 0) {$v_n$};
+			
+			%% fan-out layer
+			\draw (0, 0.3) -- (0, 1);
+			\node at (0, 1) [fill,circle,inner sep=2pt] {};
+			\draw (0, 1) -- (-1,1) -- (-1, 4);
+			\draw (0, 1) -- (3,1) -- (3, 4);
+			
+			\draw (2, 0.3) -- (2, 0.9);
+			\draw (2, 1.1) -- (2, 2);
+			\node at (2, 2) [fill,circle,inner sep=2pt] {};
+			\draw (2, 2) -- (0,2) -- (0,4);
+			\draw (1, 2) -- (1,4);
+			\draw (2, 2) -- (2.9, 2);
+			\draw (3.1, 2) -- (5, 2) -- (5, 4);
+			
+			\draw (6, 0.3) -- (6, 3);
+			\node at (6, 3) [fill,circle,inner sep=2pt] {};
+			\draw (6, 3) -- (5.1, 3);
+			\draw (4.9, 3) -- (3.1, 3);
+			\draw (2.9, 3) -- (2, 3);
+			\draw (2, 3) -- (2, 4);
+			\draw (4, 3) -- (4, 4);
+			\draw (6, 3) -- (6, 4);
+			
+			\node[align=left] at (-3, 3) {fan-out gates + \\ wire crossings:};
+			
+			%% and/or/not gates
+			\node [align=center] at (2.5, 5) {AND, OR, and NOT gates \\ (without wire crossings)};
+			
+			\draw[draw=black,line width=1pt] (-1.5,4) rectangle ++(8,2);
+			
+			%% output wire
+			\draw (2.5, 6) -- (2.5, 7);
+			\node at (2.5, 7.5) {output wire};
+			
+			%% example fan-out gate
+			\draw (9, 1) -- (9, 2);
+			\node at (9, 2) [fill,circle,inner sep=2pt] {};
+			\draw (9, 2) -- (8, 2) -- (8, 3);
+			\draw (9, 2) -- (9, 3);
+			\draw (9, 2) -- (10, 2) -- (10, 3);
+			\node at (11, 2) {= fan-out};
+		\end{tikzpicture}
+		\caption{Any boolean formula can be viewed as a boolean circuit with a layer of fan-out gates on the input wires, then some wire crossings, then AND, OR, and NOT gates without any wire crossings. This is because the part of the circuit graph above the fan-out gates is a tree, and all trees are planar.}\label{booleanCircuit}
+	\end{figure*}
 
-\begin{figure}
-	\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
-		\surfaceCodeCheckerboard{13}{10}{false}{false}{true}
-		
-		% variables
-		\foreach \x in {2, 4, 6, 10} {
-			\node at (\x+0.5, 0.5) [syndromeStyle] {$-1$};
-			\foreach \y in {0,...,3} {
-				\node at (\x, \y) [noiseStyle] {X};
+	Now we describe our notation for writing down noise models and errors. We consider Pauli noise models where every qubit has specific probabilities $p_x$, $p_y$, $p_z$ of $X$, $Y$, and $Z$ errors respectively. In all the figures in this paper, drawing red operators on a qubit means we are referring to a specific error. Drawing purple operators on a qubit means we are referring to a noise model---that is, the list of probabilities $p_x$, $p_y$, $p_z$ for each qubit. If we draw a single operator (eg $X$) on a qubit when describing a noise model, that means that that error occurs with the fixed probability $p$, and no error occurs with probability $1-p$. The exact value of $p$ isn't important for this reduction, but for concreteness we set $p=0.1$ for the remainder of this section. If we draw multiple operators on a qubit (eg if we draw $X,Z$, or if we draw $X,Y,Z$), that means that each of those operators can occur as an error, each with probability $p$, and no error occurs with probability $1-2p$ or $1-3p$. If we draw a noise model on a surface code without a boundary, it is to be understood that it is only a segment of our construction and will be stitched together with the other gadgets.
+	
+	Now we can define the first gadget in our reduction, the variable gadget, which is in \figref{variableGadget}. The idea behind this gadget is that the $-1$ syndrome measurement on the $Z$ syndrome combined with the locations of the possible errors means that there has to be a string of $X$ errors either going down below the syndrome measurement to the bottom boundary, or up above to the rest of the circuit. If the string of $X$ errors goes up to the rest of the circuit, then that variable is true, and if the string of $X$ errors goes down to the bottom boundary, then that variable is false. In general a wire in this reduction will be a string of possible $X$ errors---if there actually are $X$ errors present in that string in the error, then that wire is true, otherwise the wire is false.
+	
+	\begin{figure*}
+		\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+			\surfaceCodeCheckerboard{5}{5}{false}{false}{false}
+			
+			%% bottom 2 boundary stabilizers
+			\foreach \x in {0,2} {
+				\filldraw[draw=xStabColor,fill=xStabColor]
+				(\x, 0) arc (-180:0:0.5) -- cycle;
 			}
-		}
-		\foreach \x in {1,2,3} {
-			\node at (2*\x, -0.75) [labelStyle] {$v_\x$};
-		}
+			
+			\node at (2.5, 0.5) [syndromeStyle] {$-1$};
+			\foreach \y in {0,...,4} \node at (2, \y) [noiseStyle] {X};
+			
+		\end{tikzpicture}
+		\caption{The variable gadget. The $-1$ $X$ syndrome measurement means that there has to be a string of $X$ errors starting at that syndrome. The error model given means that string can either go down to the boundary (which corresponds to the variable being false), or up to the rest of the construction (which corresponds to the variable being true).}\label{variableGadget}
+	\end{figure*}
 	
-		\node at (8, -0.75) [labelStyle] {$\cdots$};
-		\node at (10, -0.75) [labelStyle] {$v_m$};
-		
-		%% gadets that simulate the circuit
-		\draw[draw=black,line width=1pt] (1.5,3.5) rectangle ++(9,2);
-		\node at (6, 4.5) [labelStyle] {Gadgets that simulate \\ the circuit};
-		
-		%% output wire
-		\foreach \y in {6,...,9} \node at (5, \y) [noiseStyle] {X};
-		\node at (7.5, 7.5) [labelStyle] {$\leftarrow$ output wire};
-		\node at (5.5, 10) [labelStyle] {this $X$ error occurs with probability $1-p^{\ell}$, where $\ell=$ \# of qubits in the code \\ $\swarrow$};
-	\end{tikzpicture}
-	\caption{Overview of the reduction. In general there will be larger spacing between the variable gadgets than the finite spacing shown here.}\label{reductionOverview}
-\end{figure}
+	With this initial gadget defined, we can give the main idea of the reduction before diving in to the rest of the details. See \figref{reductionOverview}---in that figure, the ``gadgets that simulate the circuit'' are AND, OR, NOT, and FAN-OUT gates that express the boolean formula as a circuit, as in \figref{booleanCircuit}. The idea is that the topmost possible $X$ error in the output wire of the circuit is so likely (and it not appearing is so unlikely) that it forces the maximum probability error to correspond to a satisfying assignment of the circuit, if such a satisfying assignment exists. Therefore a MPE decoder can be used to solve SAT, which establishes MPE decoding as NP hard.
+	
+	\begin{figure*}
+		\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+			\surfaceCodeCheckerboard{13}{10}{false}{false}{true}
+			
+			% variables
+			\foreach \x in {2, 4, 6, 10} {
+				\node at (\x+0.5, 0.5) [syndromeStyle] {$-1$};
+				\foreach \y in {0,...,3} {
+					\node at (\x, \y) [noiseStyle] {X};
+				}
+			}
+			\foreach \x in {1,2,3} {
+				\node at (2*\x, -0.75) [labelStyle] {$v_\x$};
+			}
+			
+			\node at (8, -0.75) [labelStyle] {$\cdots$};
+			\node at (10, -0.75) [labelStyle] {$v_m$};
+			
+			%% gadets that simulate the circuit
+			\draw[draw=black,line width=1pt] (1.5,3.5) rectangle ++(9,2);
+			\node at (6, 4.5) [labelStyle] {Gadgets that simulate \\ the circuit};
+			
+			%% output wire
+			\foreach \y in {6,...,9} \node at (5, \y) [noiseStyle] {X};
+			\node at (7.5, 7.5) [labelStyle] {$\leftarrow$ output wire};
+			\node at (5.5, 10) [labelStyle] {this $X$ error occurs with probability $1-p^{\ell}$, where $\ell=$ \# of qubits in the code \\ $\swarrow$};
+		\end{tikzpicture}
+		\caption{Overview of the reduction. In general there will be larger spacing between the variable gadgets than the finite spacing shown here. The ``gadgets that simulate the circuit'' are AND, OR, NOT, and FAN-OUT gates that express any boolean formula as in \figref{booleanCircuit}.}\label{reductionOverview}
+	\end{figure*}
 
-\begin{figure}
-	\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
-		\surfaceCodeCheckerboard{7}{9}{false}{false}{false}
+	To make this notion precise, note that the probability of any error corresponding to a satisfying assignment of the circuit is lower bounded by
+%	\begin{strip}
+		\begin{align*}
+			& p^{\text{\# of qubits with an error}} \\
+			\times & (1-p)^{\text{\# of qubits without an error, and 1 error was possible, except the topmost qubit of the output wire}} \\
+			\times & (1-2p)^{\text{\# of qubits without an error, and 2 errors were possible}} \\
+			\times & (1-3p)^{\text{\# of qubits without an error, and 3 errors were possible}} \\
+			\times & \left(1-p^{\ell}\right) \\
+			\geq & \left(1-p^{\ell}\right) p^{\ell-1} \\
+			> & p^{\ell}.
+		\end{align*}
+%	\end{strip}
+	And the probability of any error corresponding to an unsatisfying assignment of the circuit is at most $p^{\ell}$, since the lack of presence of an $X$ error at the top of the output wire causes a $p^{\ell}$ term to appear in the probability of such an error. Therefore, any satisfying assignment of the circuit will correspond to an error with higher probability than any error corresponding to an unsatisfying assignment of the circuit. Therefore a MPE decoder will find such a satisfying assignment of the circuit, if it exists.
+	
+	This establishes what ingredients we need to construct to complete the reduction. We need gadgets AND, OR, NOT, and FAN-OUT gates. Recall that OR gates can be constructed from AND gates and NOT gates, because $\orr(x,y)=\nott(\andd(\nott(x),\nott(y)))$, so really all we need is AND, NOT, and FAN-OUT gates. The remainder of this section is constructing these gadgets and arguing how they can be stitched together in order to complete the proof that MLE decoding is NP hard.
+	
+	Before we construct those gadgets, we construct 2 gadgets used as ingredients in the other gadgets. These are the ``convert to $Z$ string'' and ``wire crossing'' gadgets.
+	\subsection{Convert to $Z$ string gadget}
+		\begin{figure*}
+			\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+				\surfaceCodeCheckerboard{7}{9}{false}{false}{false}
+				
+				%% input X string
+				\foreach \y in {0,...,3} \node at (5, \y) [noiseStyle] {X};
+				
+				\node at (5, 4) [noiseStyle] {Y};
+				
+				%% output Z string
+				\foreach \y in {5,...,8} \node at (5, \y) [noiseStyle] {Z};
+				
+				\node at (4, 4) [noiseStyle] {X};
+				\node at (4, 3) [noiseStyle] {Z};
+				\node at (3, 3) [noiseStyle] {Y};
+				
+				%% X string to boundary
+				\foreach \y in {1,2}  \node at (3, \y) [noiseStyle] {X};
+				
+				%% Z string to boundary
+				\foreach \x in {1,2}  \node at (\x, 3) [noiseStyle] {Z};
+				
+				%% string labels
+				\node at (5, -1) [labelStyle] {$\uparrow$ \\ input $X$ string};
+				\node at (5, 9) [labelStyle] {output $Z$ string \\ $\downarrow$};
+				\node at (-3, 0.5) [labelStyle] {this string goes to bottom $X$ boundary $\nearrow$};
+				\node at (-5, 3) [labelStyle] {this string goes to left $Z$ boundary $\longrightarrow$};
+			\end{tikzpicture}
+			\caption{The gadget to convert between $X$ and $Z$ strings. This gadget results in 2 other strings that will have to be routed to the appropriate boundary when stitching all the gadgets together.}\label{xzConvertGadget}
+		\end{figure*}
+	
+		Strings of $Z$ errors that act as wires in the circuit, instead of strings of $X$ errors, will be useful. So we have a gadget to convert between them in \figref{xzConvertGadget}. Clearly iff there is a string of $X$ errors coming up the input wire, there will be a string of $Z$ errors coming out the top of this gadget (as well as an extra $X$ string and $Z$ string that have to be routed to the appropriate boundaries).
 		
-		%% input X string
-		\foreach \y in {0,...,3} \node at (5, \y) [noiseStyle] {X};
+		Note that this gadget contains \emph{non-independent $X$ and $Z$ error probabilities} for some qubits: those qubits where a $Y$ error is possible but not an $X$ nor $Z$ error. This non-independence of $X$ and $Z$ errors means that known decoders are not guaranteed to find the most likely error.
+	\subsection{Wire crossing gadget}
+		\begin{figure*}
+			\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+				\surfaceCodeCheckerboard{7}{7}{false}{false}{false}
+				\foreach \y in {0,1,2,4,5,6}  \node at (3, \y) [noiseStyle] {X};
+				\foreach \x in {0,1,2,4,5,6}  \node at (\x, 3) [noiseStyle] {Z};
+				\node at (3,3) [noiseStyle] {X,Y,Z};
+			\end{tikzpicture}
+			\caption{Gadget that lets $X$ strings cross $Z$ strings.}\label{xzCrossGadget}
+		\end{figure*}
+	
+		\figref{xzCrossGadget} has a gadget that lets $X$ strings cross $Z$ strings. The 4 possible errors here are no error, just the $X$ string, just the $Z$ string, or both strings (with a $Y$ error at their intersection).
+	
+	\subsection{FAN-OUT gadget}
+		\begin{figure*}
+			\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+				\surfaceCodeCheckerboard{19}{9}{false}{false}{false}
+				
+				%% input wire
+				\foreach \y in {0,1,2,4,6,7} \node at (7, \y) [noiseStyle] {X};
+				\foreach \x in {8,9,10} \node at (\x, 7) [noiseStyle] {X};
+				\foreach \y in {6,4,2} \node at (11, \y) [noiseStyle] {X};
+				
+				%% Y's
+				\node at (3,3) [noiseStyle] {Y};
+				\node at (7,3) [noiseStyle] {Y};
+				\node at (11,3) [noiseStyle] {Y};
+				\node at (15,3) [noiseStyle] {Y};
+				\node at (3,5) [noiseStyle] {Y};
+				\node at (7,5) [noiseStyle] {Y};
+				\node at (11,5) [noiseStyle] {Y};
+				\node at (15,5) [noiseStyle] {Y};
+				
+				%% output wire 1
+				\foreach \y in {1,2,4,6,7,8} \node at (3, \y) [noiseStyle] {X};
+				
+				%% output wire 2
+				\foreach \y in {1,2,4,6,7,8} \node at (15, \y) [noiseStyle] {X};
+				
+				%% other Z strings to boundary
+				\foreach \x in {1,2,4,5,6,8,9,10,12,13,14,16} \node at (\x, 3) [noiseStyle] {Z};
+				\node at (17,4) [noiseStyle] {Z};
+				\foreach \x in {17,16,14,13,12,10,9,8,6,5,4,2,1} \node at (\x, 5) [noiseStyle] {Z};
+				
+				%% string labels
+				
+				\node at (-2, 3) [labelStyle] {to $Z$ boundary $\longleftarrow$};
+				\node at (-2, 5) [labelStyle] {to $Z$ boundary $\longleftarrow$};
+				\node at (3, 0) [labelStyle] {$\downarrow$ \\ to $X$ boundary};
+				\node at (11, 1) [labelStyle] {$\downarrow$ \\ to $X$ boundary};
+				\node at (15, 0) [labelStyle] {$\downarrow$ \\ to $X$ boundary};
+				\node at (7,-0.5) [labelStyle] {input wire};
+				\node at (3,8.5) [labelStyle] {output 1};
+				\node at (15,8.5) [labelStyle] {output 2};
+			\end{tikzpicture}
+			\caption{The FAN-OUT gadget.}\label{fanoutGadget}
+		\end{figure*}
 		
-		\node at (5, 4) [noiseStyle] {Y};
+		The FAN-OUT gadget is in \figref{fanoutGadget}. Note that in this gadget, and in the initial variable gadget, $Z$ error strings are the only possible error strings that propagate horizontally more than the width of one gadget, and $X$ error strings are the only possible error strings that propagate vertically more than the height of one gadget. This feature will be shared across all the gadgets we construct: $Z$ strings may propagate horizontally across the width of the circuit, but not vertically, and $X$ error strings may propagate vertically across the height of the circuit, but not horizontally. This will allow all the strings to cross each other when necessary, as long as there is enough spacing in between the gadgets.
+	\subsection{NOT gadget}
+		\begin{figure*}
+			\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+				\surfaceCodeCheckerboard{3}{6}{false}{false}{false}
+				\foreach \y in {0,...,5}  \node at (1, \y) [noiseStyle] {X};
+				\node at (0.5, 2.5) [syndromeStyle] {$-1$};
+				\node at (1, -0.5) [labelStyle] {input wire};
+				\node at (1, 5.5) [labelStyle] {output wire};
+			\end{tikzpicture}
+			\caption{The NOT gadget. If there is a string of $X$ errors coming up the input wire from below, that string will end at the $-1$ syndrome measurement. If there is no string of $X$ errors coming up from below, then a string of $X$ errors will propagate upwards from the $-1$ syndrome measurement, up the output wire.}\label{notGadget}
+		\end{figure*}
+	
+		The NOT gadget is simple, just a $-1$ syndrome measurement on a $Z$ syndrome adjacent to the wire---see \figref{notGadget}:
 		
-		%% output Z string
-		\foreach \y in {5,...,8} \node at (5, \y) [noiseStyle] {Z};
-		
-		\node at (4, 4) [noiseStyle] {X};
-		\node at (4, 3) [noiseStyle] {Z};
-		\node at (3, 3) [noiseStyle] {Y};
-		
-		%% X string to boundary
-		\foreach \y in {1,2}  \node at (3, \y) [noiseStyle] {X};
-		
-		%% Z string to boundary
-		\foreach \x in {1,2}  \node at (\x, 3) [noiseStyle] {Z};
-		
-		%% string labels
-		\node at (5, -1) [labelStyle] {$\uparrow$ \\ input $X$ string};
-		\node at (5, 9) [labelStyle] {output $Z$ string \\ $\downarrow$};
-		\node at (-3, 0.5) [labelStyle] {this string goes to bottom $X$ boundary $\nearrow$};
-		\node at (-5, 3) [labelStyle] {this string goes to left $Z$ boundary $\longrightarrow$};
-	\end{tikzpicture}
-	\caption{The gadget to convert between $X$ and $Z$ strings. This gadget results in 2 other strings that will have to be routed to the appropriate boundary when stitching all the gadgets together. Note that this gadget contains \emph{non-independent $X$ and $Z$ error probabilities} for some qubits: those qubits where a $Y$ error is possible but not an $X$ nor $Z$ error. This non-independence of $X$ and $Z$ errors means that known decoders are not guaranteed to find the most likely error.}\label{xzConvertGadget}
-\end{figure}
-
-\begin{figure}
-	\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
-		\surfaceCodeCheckerboard{11}{9}{false}{false}{false}
-		
-		%% input wire
-		\foreach \y in {0,1,2} \node at (3, \y) [noiseStyle] {X};
-		
-		%% Y's
-		\node at (3,3) [noiseStyle] {Y};
-		\node at (7,3) [noiseStyle] {Y};
-		\node at (3,5) [noiseStyle] {Y};
-		\node at (7,5) [noiseStyle] {Y};
-		
-		%% output wire 1
-		\foreach \y in {4,6,7,8} \node at (3, \y) [noiseStyle] {X};
-		
-		%% output wire 2
-		\foreach \y in {4,6,7,8} \node at (7, \y) [noiseStyle] {X};
-		
-		%% other Z strings to boundary
-		\foreach \x in {1,2,4,5,6,8} \node at (\x, 3) [noiseStyle] {Z};
-		\node at (9,4) [noiseStyle] {Z};
-		\foreach \x in {9,8,6,5,4,2,1} \node at (\x, 5) [noiseStyle] {Z};
-		
-		%% other X string to boundary
-		
-		\foreach \y in {1,2} \node at (7,\y) [noiseStyle] {X};
-		
-		%% string labels
-		
-		\node at (-2, 3) [labelStyle] {to $Z$ boundary $\longleftarrow$};
-		\node at (-2, 5) [labelStyle] {to $Z$ boundary $\longleftarrow$};
-		\node at (7, 0) [labelStyle] {$\downarrow$ \\ to $X$ boundary};
-		\node at (3,-0.5) [labelStyle] {input wire};
-		\node at (3,8.5) [labelStyle] {output 1};
-		\node at (7,8.5) [labelStyle] {output 2};
-	\end{tikzpicture}
-	\caption{The fan-out gadget.}\label{fanoutGadget}
-\end{figure}
-
-\begin{figure}
-	\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
-		\surfaceCodeCheckerboard{7}{7}{false}{false}{false}
-		\foreach \y in {0,1,2,4,5,6}  \node at (3, \y) [noiseStyle] {X};
-		\foreach \x in {0,1,2,4,5,6}  \node at (\x, 3) [noiseStyle] {Z};
-		\node at (3,3) [noiseStyle] {X,Y,Z};
-	\end{tikzpicture}
-	\caption{Gadget that lets $X$ strings cross $Z$ strings.}\label{xzCrossGadget}
-\end{figure}
-
-\begin{figure}
-	\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
-		\surfaceCodeCheckerboard{3}{6}{false}{false}{false}
-		\foreach \y in {0,...,5}  \node at (1, \y) [noiseStyle] {X};
-		\node at (0.5, 2.5) [syndromeStyle] {$-1$};
-		\node at (1, -0.5) [labelStyle] {input wire};
-		\node at (1, 5.5) [labelStyle] {output wire};
-	\end{tikzpicture}
-	\caption{The NOT gadget. If there is a string of $X$ errors coming up the input wire from below, that string will end at the $-1$ syndrome measurement. If there is no string of $X$ errors coming up from below, then a string of $X$ errors will propagate upwards from the $-1$ syndrome measurement, up the output wire.}\label{notGadget}
-\end{figure}
-
-\begin{figure}
-	\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
-		\andGadget
-	\end{tikzpicture}
-	\caption{The AND gadget.}\label{andGadget}
-\end{figure}
-
-TODO: inapproximability
-
+		Clearly, if there is a string of $X$ errors going up from the bottom of the gadget, then there will be no string of $X$ errors going up above the $-1$ syndrome measurement. And if there is no string of $X$ errors going up from the bottom of the gadget, then there will be a string of $X$ errors going up above the $-1$ syndrome measurement.
+	\subsection{AND gadget}
+		\begin{figure*}
+			\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+				\andGadget
+			\end{tikzpicture}
+			\caption{The AND gadget.}\label{andGadget}
+		\end{figure*}
+	
+		The AND gadget, given in \figref{andGadget}, is complicated, and we save the explanation for how it works for \appref{andGadgetAnalysis}. The 4 possible errors for this gadget (corresponding to the 4 possible values of the 2 input wires) are given in \figref{andGadgetPossibleErrors}.
+	\subsection{Putting it all together: spacing between the gadgets}
+		When we stitch all these gadgets together, we need to leave enough space for all the relevant $X$ and $Z$ strings to cross each other and go to the boundary. Each gadget has a constant number of strings leaving it that go to the boundary, and the number of gadgets is given by some polynomial in the number of variables and clauses. Therefore we only need to add a polynomial amount of space between all the gadgets to leave space for all those strings to have space to cross each other and go to the boundary. Thus we can stitch together all these gadgets and get a surface code instance with syndrome measurements and a noise model with total size that is bounded by some polynomial in the number of clauses and variables. This completes the reduction.
+	\subsection{Inapproximability of MPE decoding}
+		Our proof admits a straightforward generalization that establishes the hardness of approximate decoding. Here approximate decoding is the task of finding an error with probability that is at most a polynomial factor smaller than the most probable error.
+		\begin{corollary}
+			Approximate MPE decoding, up to any exponential approximation factor, is NP-hard.
+		\end{corollary}
+		\begin{proof}
+			For the sake of contradiction, assume we have a decoder that is guaranteed to output an error with probability at least $\frac{p'}{q(\ell)}$, where $p'$ is the probability of the maximum probability error, $q$ is some function always greater than 1 that grows at most exponentially fast, and $\ell$ is the number of qubits in this surface code instance. Then replace the probability $1-p^{\ell}$ in \figref{reductionOverview} with $1-\frac{p^{\ell}}{q(\ell)}$. This real number can be written down with a number of bits that is polynomial in $\ell$ (and thus polynomial in the size of the original boolean formula). Then the probability of any error corresponding to a satisfying assignment of the circuit is lower bounded by
+			\begin{align*}
+				\left(1-\frac{p^{\ell}}{q(\ell)}\right) p^{\ell-1}>p^{\ell}.
+			\end{align*}
+			And the probability of any error corresponding to an unsatisfying assignment of the circuit is upper bounded by $\frac{p^{\ell}}{q(\ell)}$. Therefore this approximate decoder will still find an error corresponding to a satisfying assignment of the circuit, if such an assignment exists.
+		\end{proof}
+	
+		Note that it is common for decoders to optimize for $\log p'$, where $p'$ of the error they find, rather than to optimize for $p'$ itself. In this setting our hardness of approximation result for any exponential approximation factor translates to a hardness of approximation result for any polynomial approximation factor.
 \section{Reduction from \#SAT to Maximum Likelihood (ML) decoding}
 	Extending the TODO
 
 	\subsection{Proof of Lemma 1}
 		TODO
 
-\section{Appendix A: Case analysis of the AND gadget}
+\appendix
+
+\section{Case analysis of the AND gadget}\label{andGadgetAnalysis}
 	Here we exhaustively analyze the AND gadget to show that it functions correctly as an AND gadget: that is, that the only 4 possible errors in this gadget correspond to the 4 possible settings of the 2 input wires along with the correct setting of the output wire. These 4 errors are given in \figref{andGadgetPossibleErrors} (split across 4 pages).
 	
-	\begin{figure}
+	\begin{figure*}
 		\begin{subfigure}{\textwidth}
 			\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
 				\andGadget
@@ -489,7 +610,7 @@ TODO: inapproximability
 			\end{tikzpicture}
 			\caption{The error on the AND gadget when both inputs are false. Recall that purple operators drawn on qubits denote the noise model, whereas red operators drawn on qubits denote the actual error that happened.}\label{andGadgetFF}
 		\end{subfigure}
-	\end{figure}\begin{figure}\ContinuedFloat
+	\end{figure*}\begin{figure*}\ContinuedFloat
 		\begin{subfigure}{\textwidth}
 			\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
 				\andGadget
@@ -532,7 +653,7 @@ TODO: inapproximability
 			\end{tikzpicture}
 			\caption{The error on the AND gadget when input 1 is true and input 2 is false.}\label{andGadgetTF}
 		\end{subfigure}
-	\end{figure}\begin{figure}\ContinuedFloat
+	\end{figure*}\begin{figure*}\ContinuedFloat
 		\begin{subfigure}{\textwidth}
 			\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
 				\andGadget
@@ -566,7 +687,7 @@ TODO: inapproximability
 			\end{tikzpicture}
 			\caption{The error on the AND gadget when input 1 is false and input 2 is true.}\label{andGadgetFT}
 		\end{subfigure}
-	\end{figure}\begin{figure}\ContinuedFloat
+	\end{figure*}\begin{figure*}\ContinuedFloat
 		\begin{subfigure}{\textwidth}
 				\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
 				\andGadget
@@ -585,8 +706,8 @@ TODO: inapproximability
 			\caption{The error on the AND gadget when both inputs are true.}\label{andGadgetTT}
 		\end{subfigure}
 		\caption{The 4 possible errors in the AND gadget. We will prove that these are the only 4 possible errors.}\label{andGadgetPossibleErrors}
-	\end{figure}
-	\begin{figure}
+	\end{figure*}
+	\begin{figure*}
 		\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
 			\andGadget
 			
@@ -624,7 +745,7 @@ TODO: inapproximability
 			\draw [->,color=locationLabelColor] (25.5, 10.2) -- (24.2, 9.2);
 		\end{tikzpicture}
 		\caption{The AND gadget with important locations labeled that are used in the case analysis.}\label{andGadgetLabeled}
-	\end{figure}
+	\end{figure*}
 		
 	In this case analysis we use labels given to important parts of the gadget in \figref{andGadgetLabeled}. The $-1$ syndrome measurement in the gadget must have 1 or 3 $Z$ errors overlapping with it. We consider all 4 cases (1 of the 3 possible $Z$ errors, all 3 possible $Z$ errors) separately.
 	\subsection{Case 1: all 3 locations have $Z$ errors}
