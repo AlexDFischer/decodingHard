@@ -12,6 +12,7 @@
 \usepackage{tgadventor}
 \usepackage[T1]{fontenc}
 \usepackage[title]{appendix} % make appendices have titles like "Appendix A"
+\usepackage{thmtools,thm-restate} % allow you to restate theorems, lemmas etc without renumbering them, with restatable environment
 
 \usepackage{cuted} % adds the strip environment that forces equations to take up 2 columns
 
@@ -661,9 +662,10 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 	
 	The next ingredient we need in the \#P-hardness proof is the following lemma, which we prove in \appref{lemmaProof}.
 	
-	\begin{lemma}\label{mlLemma}
+	\begin{restatable}{lemma}{mlLemma}
+		\label{mlLemma}
 		All errors corresponding to satisfying assignments of the circuit are equivalent up to stabilizers, and are thus in the same coset $C$. All errors corresponding to unsatisfying assignments of the circuit are in the coset $\lx C$, where $\lx$ is a logical $X$ operator.
-	\end{lemma}
+	\end{restatable}
 
 	With this lemma, we can now prove Theorem \ref{mlHardTheorem}.
 	\begin{proof}
@@ -894,9 +896,7 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 
 \section{Proof of Lemma \ref{mlLemma}}\label{lemmaProof}
 	Recall the statement of Lemma \ref{mlLemma}:
-		\begin{lemma}\label{mlLemma}
-		All errors corresponding to satisfying assignments of the circuit are equivalent up to stabilizers, and are thus in the same coset $C$. All errors corresponding to unsatisfying assignments of the circuit are in the coset $\lx C$, where $\lx$ is a logical $X$ operator.
-	\end{lemma}
+	\mlLemma*
 	\todo
 
 \end{appendices}
