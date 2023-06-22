@@ -334,7 +334,11 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 		\todo: existing work relating decoding to computing partition functions of Ising-like Hamiltonians.
 
 \section{Reduction from SAT to Maximum Probability Error (MPE) decoding}
-	Before we give the reduction from SAT to MPE decoding, we review some facts about SAT and explain our graphical notation for writing down noise models.
+	In this section we prove our first main theorem.
+	\begin{theorem}\label{mpeHardTheorem}
+		Maximum Probability Error (MPE) decoding the surface code with biased Pauli noise is NP-hard.
+	\end{theorem}
+	We reduce directly from SAT. Before we give the reduction from SAT to MPE decoding, we review some facts about SAT and explain our graphical notation for writing down noise models.
 	
 	SAT (boolean formula satisfiability) is the canonical NP-complete problem; it is the problem of determining whether a boolean formula made of AND, OR, and NOT functions is has an assignment of true/false values to the variables that makes the formula output true. We can think of any boolean formula as a boolean circuit consisting of a layer of fan-out gates on the input wires, then the relevant AND, OR, and NOT gates on top of that layer. Without loss of generality, we can assume that no wires cross each other above the layer of fan-out gates; this is because the circuit graph of the part of the circuit above the fan-out gates is a tree, and all trees are planar. See \figref{booleanCircuit} for an example. The planarity of this part of the circuit is important because we will have to carefully argue how we can handle the wire crossings immediately above the fan-out gates.
 	
@@ -597,7 +601,11 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 	
 		Note that it is common for decoders to optimize for $\log p'$, where $p'$ of the error they find, rather than to optimize for $p'$ itself. In this setting our hardness of approximation result for any exponential approximation factor translates to a hardness of approximation result for any polynomial approximation factor.
 \section{Reduction from \#SAT to Maximum Likelihood (ML) decoding}
-	Extending the hardness result from MPE decoding to ML decoding requires modifying the error probabilities in the noise model outputted by the reduction. Instead of giving $X$, $Y$, and $Z$ errors probability 0.1 or 0, we give them the following probabilities:
+	In this section we prove our second main theorem.
+	\begin{theorem}\label{mlHardTheorem}
+		Maximum Likelihood (ML) decoding the surface code with biased Pauli noise is \#P-hard.
+	\end{theorem}
+	We reduce from \#SAT, the problem of counting the number of satisfying assignments of a boolean formula, which is the canonical \#P-complete problem\cite{valiant1979permanent}. Extending the hardness result from MPE decoding to ML decoding requires modifying the error probabilities in the noise model outputted by the reduction. Instead of giving $X$, $Y$, and $Z$ errors probability 0.1 or 0, we give them the following probabilities:
 	\begin{itemize}
 		\item If only one error is possible (eg if we only draw $X$ on a qubit), then that error occurs with probability 0.5 and no error occurs with probability 0.5. This excludes the topmost possible $X$ error which is special (we set that probability later).
 		\item If two different errors are possible (eg if we draw $X,Y$ on a qubit), then each of those errors occurs with probability $\frac{1}{3}$, and no error occurs with probability $\frac{1}{3}$.
@@ -612,21 +620,28 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 		\times &\left(\frac{1}{3}\right)^{\text{\# of qubits where 2 errors are possible}} \\
 		\times &\left(\frac{1}{4}\right)^{\text{\# of qubits where 3 errors are possible}}.
 	\end{align*}
-	Call this probability $q$. All errors corresponding to satisfying assignments have probability $qr$. All errors corresponding to unsatisfying assignments have probability $q$.
+	Call this probability $q$. All errors corresponding to satisfying assignments have probability $qr$. All errors corresponding to unsatisfying assignments have probability $q(1-r)$.
 	
-	Recall that the canonical \#P-hard problem is \#SAT, that is, counting the number of satisfying assignments for a boolean formula\cite{valiant1979}. First we state the following lemma, which we prove in \appref{lemmaProof}.
+	The next ingredient we need in the \#P-hardness proof is the following lemma, which we prove in \appref{lemmaProof}.
 	
 	\begin{lemma}\label{mlLemma}
-		All errors corresponding to unsatisfying assignments of the circuit are equivalent up to stabilizers, and are thus in the same coset $C$. All errors corresponding to satisfying assignments of the circuit are in the coset $\lx C$, where $\lx$ is a logical $X$ operator.
+		All errors corresponding to satisfying assignments of the circuit are equivalent up to stabilizers, and are thus in the same coset $C$. All errors corresponding to unsatisfying assignments of the circuit are in the coset $\lx C$, where $\lx$ is a logical $X$ operator.
 	\end{lemma}
 
-	\todo
+	With this lemma, we can now prove Theorem \ref{mlHardTheorem}.
+	\begin{proof}
+		Let the number of satisfying assignments of the boolean formula be $a$, and let the number of unsatisfying assignments of the formula be $b$. Note that $b=2^n-a$, where $n$ is the number of variables in the circuit. Lemma \ref{mlLemma} tells us that the coset of errors with maximum likelihood is $C$ iff $qra\geq q(1-r)b$. This is equivalent to
+		\begin{align*}
+			\frac{r}{1-r}&\geq\frac{b}{a} \\
+			\iff \frac{r}{1-r}&\geq\frac{b}{2^n-b} \\
+			\iff \frac{r}{1-r}&\geq\frac{\frac{b}{2^n}}{1-\frac{b}{2^n}}.
+		\end{align*}
+		Since $\frac{r}{1-r}$ is a strictly increasing function of $r$ when $r\in(0,1)$, this condition is equivalent to $r\geq\frac{b}{2^n}$. Thus by setting $r$ equal to any real number of our choice in $(0,1)$, performing maximum likelihood decoding, and seeing whether the error returned corresponds to a satisfying or unsatisfying assignment of the circuit, we can determine whether the proportion of assignments that satisfies the formula is $\geq r$.
+		
+		Thus if we have a maximum likelihood decoding algorithm, we can exactly determine the number of satisfying assignments for any boolean formula by doing $O(n)$ rounds of binary search on $r$, where $n$ is the number of variables in the formula. Thus maximum likelihood decoding is \#P-hard.
+	\end{proof}
 	
-	\textbf{Proof that maximum likelihood decoding is \#P-hard}: Let the number of unsatisfying assignments of the boolean formula be $a$, and let the number of satisfying assignments of the formula be $b$. Note that $b=2^n-a$, where $n$ is the number of variables in the formula. Lemma 1 tells us that the coset of errors with maximum likelihood is $C$ iff $qa>qrb$, ie if $\frac{a}{b}>r$. Thus by setting $r$ equal to some real number of our choice, performing maximum likelihood decoding, and seeing whether the error returned corresponds to a satisfying or unsatisfying assignment to the formula, we can determine whether the ratio of satisfying to unsatisfying assignments is greater or less than $r$.
-	
-	Thus if we have a maximum likelihood decoding algorithm, we can exactly determine the ratio of satisfying to unsatisfying assignments (and thus the number of satisfying assignments) for any boolean formula by doing $O(n)$ rounds of binary search on $r$, where $n$ is the number of variables in the formula. Thus maximum likelihood decoding is \#P-hard.
-	
-	\todo
+	Note that this reduction involves multiple calls to an oracle which can perform maximum likelihood decoding, rather than outputting a single instance of a ML decoding problem where the answer to that ML decoding problem encodes the answer to another \#P-hard problem. Therefore this is a Turing reduction (also known as a Cook reduction), not a many-one reduction/Karp reduction, as is the preferred standard for hardness proofs. However, Turing reductions are common for \#P-hardness proofs. For example, Leslie Valiant's original proof that computing the permanent is \#P-hard\cite{valiant1979permanent} used Turing reductions, and Iyer and Poulin's result that ML decoding of general stabilizer codes is \#P-hard\cite{hardnessStabilizerCodes} used Turing reductions.
 	
 	\subsection{Hardness of approximate ML decoding}
 		As with MPE decoding, we can strengthen this result to show that even approximate ML decoding is hard. Here, we use the fact that \#SAT is hard to approximate to within any nontrivial exponential factor. Specifically, for boolean formulas with $n$ variables, and for all $\epsilon>0$, it is NP-hard to approximate the number of solutions to such formulas with approximation ratio $2^{n^{1-\epsilon}}$\cite{hardApproxCounting}.
