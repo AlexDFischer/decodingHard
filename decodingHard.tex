@@ -587,7 +587,7 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 	\subsection{Putting it all together: spacing between the gadgets}
 		When we stitch all these gadgets together, we need to leave enough space for all the relevant $X$ and $Z$ strings to cross each other and go to the boundary. Each gadget has a constant number of strings leaving it that go to the boundary, and the number of gadgets is given by some polynomial in the number of variables and clauses. Therefore we only need to add a polynomial amount of space between all the gadgets to leave space for all those strings to have space to cross each other and go to the boundary. Thus we can stitch together all these gadgets and get a surface code instance with syndrome measurements and a noise model with total size that is bounded by some polynomial in the number of clauses and variables. This completes the reduction.
 	\subsection{Hardness of approximate MPE decoding}
-		Our proof admits a straightforward generalization that establishes the hardness of approximate decoding. Here, approximate MPE decoding is the task of finding an error with probability at least $\frac{p'}{M}$, where $p'$ is the probability of the maximum probability error, and $M>1$ is the approximation factor.
+		Our proof admits a straightforward generalization that establishes the hardness of approximate decoding. Here, approximate MPE decoding is the task of finding an error with probability at least $\frac{p'}{M}$, where $p'$ is the probability of the maximum probability error, and $M>1$ is the approximation factor. Here we consider $M$ to be a function of $\ell$, the number of qubits in the surface code instance, rather than $n$, to avoid confusion as we use $n$ to denote the number of variables in the boolean formula.
 		\begin{corollary}
 			Approximate MPE decoding, up to any exponential approximation factor, is NP-hard.
 		\end{corollary}
@@ -646,12 +646,12 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 	\subsection{Hardness of approximate ML decoding}
 		As with MPE decoding, we can strengthen this result to show that even approximate ML decoding is hard. Here, we use the fact that \#SAT is hard to approximate to within any nontrivial exponential factor. Specifically, for boolean formulas with $n$ variables, and for all $\epsilon>0$, it is NP-hard to approximate the number of solutions to such formulas with approximation ratio $2^{n^{1-\epsilon}}$\cite{hardApproxCounting}.
 		
-		This hardness of approximation result for \#SAT translates directly into a hardness of approximation result for ML decoding. Here, approximate ML decoding is the task of finding an error in a coset $C$ such that the coset probability of $C$ is at least $\frac{p'}{M}$, where $p'$ is the coset probability of the maximum likelihood coset and $M>1$ is the approximation factor.
+		This hardness of approximation result for \#SAT translates directly into a hardness of approximation result for ML decoding. Here, approximate ML decoding is the task of finding an error in a coset $C$ such that the coset probability of $C$ is at least $\frac{p'}{M}$, where $p'$ is the coset probability of the maximum likelihood coset and $M>1$ is the approximation factor. As in the previous section, here we consider $M$ to be a function of $\ell$, the number of qubits in the surface code instance, rather than $n$, to avoid confusion as we use $n$ to denote the number of variables in the boolean formula.
 		\begin{corollary}
-			Approximate ML decoding, up to any exponential approximation factor, is NP-hard.
+			For any $\epsilon>0$, approximate ML decoding with approximation factor $M(\ell)=2^{\ell^{1-\epsilon}}$ is NP-hard, where $\ell$ is the number of qubits in the surface code instance.
 		\end{corollary}
 		\begin{proof}
-			For the sake of contradiction, assume we have a decoder that is guaranteed to output an error in a coset $C$ with coset probability at least $\frac{p'}{M(\ell)}$, where $p'$ is the probability of the maximum likelihood coset, $M$ is some function always greater than 1 that grows no faster than $2^{n^{1-\epsilon}}$ for some $\epsilon>0$, and $\ell$ is the number of qubits in the surface code instance. \todo
+			For the sake of contradiction, assume we have a decoder that is guaranteed to output an error in a coset $C$ with coset probability at least $p'\left(2^{\ell^{1-\epsilon}}\right)^{-1}$, where $p'$ is the probability of the maximum likelihood coset, and $\epsilon$ is some constant $>0$. Let $M(\ell)=2^{\ell^{1-\epsilon}}$ be the approximation factor. Then the binary search described in the proof of Theorem \ref{mlHardTheorem} will be correct until $r$ gets to be within a factor $M(\ell)$ of the true proportion of unsatisfying assignments of the circuit. \todo
 		\end{proof}
 
 \appendix
