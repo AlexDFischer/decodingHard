@@ -11,6 +11,7 @@
 \usepackage{ifthen}
 \usepackage{tgadventor}
 \usepackage[T1]{fontenc}
+\usepackage[title]{appendix} % make appendices have titles like "Appendix A"
 
 \usepackage{cuted} % adds the strip environment that forces equations to take up 2 columns
 
@@ -193,7 +194,7 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 \node at (12,5) [noiseStyle] {Y};
 \foreach \x in {11,...,4} \node at (\x,5) [noiseStyle] {Z};
 \foreach \x in {2,1} \node at (\x,5) [noiseStyle] {Z};
-\node [labelStyle] at (-2, 5) {to $Z$ boundary $\longleftarrow$};
+\node [labelStyle] at (0, 5.5) {to $Z$ boundary \\ $\longleftarrow$};
 
 %%%%% upper left Z string to boundary
 \node at (12,20) [noiseStyle] {Z};
@@ -237,7 +238,7 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 \node at (13, 3) [noiseStyle] {Z};
 \foreach \x in {11,...,4} \node at (\x, 3) [noiseStyle] {Z};
 \foreach \x in {2,1} \node at (\x, 3) [noiseStyle] {Z};
-\node [labelStyle] at (-2, 3) {to $Z$ boundary $\longleftarrow$};
+\node [labelStyle] at (0, 3.5) {to $Z$ boundary \\ $\longleftarrow$};
 
 \foreach \x in {17,18} \node at (\x, 14) [noiseStyle] {X};
 \foreach \y in {15,16} \node at (19,\y) [noiseStyle] {X};
@@ -465,42 +466,78 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 	
 	This establishes what ingredients we need to construct to complete the reduction. We need gadgets AND, OR, NOT, and FAN-OUT gates. Recall that OR gates can be constructed from AND gates and NOT gates, because $\orr(x,y)=\nott(\andd(\nott(x),\nott(y)))$, so really all we need is AND, NOT, and FAN-OUT gates. The remainder of this section is constructing these gadgets and arguing how they can be stitched together in order to complete the proof that MLE decoding is NP hard.
 	
-	Before we construct those gadgets, we construct 2 gadgets used as ingredients in the other gadgets. These are the ``convert to $Z$ string'' and ``wire crossing'' gadgets.
+	Before we construct those gadgets, we construct 2 gadgets used as ingredients in the other gadgets. These are the ``convert to $Z$ ($X$) string'' and ``wire crossing'' gadgets.
 	\subsection{Convert to $Z$ string gadget}
 		\begin{figure*}
-			\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
-				\surfaceCodeCheckerboard{7}{9}{false}{false}{false}
-				
-				%% input X string
-				\foreach \y in {0,...,3} \node at (5, \y) [noiseStyle] {X};
-				
-				\node at (5, 4) [noiseStyle] {Y};
-				
-				%% output Z string
-				\foreach \y in {5,...,8} \node at (5, \y) [noiseStyle] {Z};
-				
-				\node at (4, 4) [noiseStyle] {X};
-				\node at (4, 3) [noiseStyle] {Z};
-				\node at (3, 3) [noiseStyle] {Y};
-				
-				%% X string to boundary
-				\foreach \y in {1,2}  \node at (3, \y) [noiseStyle] {X};
-				
-				%% Z string to boundary
-				\foreach \x in {1,2}  \node at (\x, 3) [noiseStyle] {Z};
-				
-				%% string labels
-				\node at (5, -1) [labelStyle] {$\uparrow$ \\ input $X$ string};
-				\node at (5, 9) [labelStyle] {output $Z$ string \\ $\downarrow$};
-				\node at (-3, 0.5) [labelStyle] {this string goes to bottom $X$ boundary $\nearrow$};
-				\node at (-5, 3) [labelStyle] {this string goes to left $Z$ boundary $\longrightarrow$};
-			\end{tikzpicture}
-			\caption{The gadget to convert between $X$ and $Z$ strings. This gadget results in 2 other strings that will have to be routed to the appropriate boundary when stitching all the gadgets together.}\label{xzConvertGadget}
+			\begin{subfigure}{0.45\textwidth}
+				\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+					\surfaceCodeCheckerboard{7}{9}{false}{false}{false}
+					
+					%% input X string
+					\foreach \y in {0,...,3} \node at (5, \y) [noiseStyle] {X};
+					
+					\node at (5, 4) [noiseStyle] {Y};
+					
+					%% output Z string
+					\foreach \y in {5,...,8} \node at (5, \y) [noiseStyle] {Z};
+					
+					\node at (4, 4) [noiseStyle] {X};
+					\node at (4, 3) [noiseStyle] {Z};
+					\node at (3, 3) [noiseStyle] {Y};
+					
+					%% X string to boundary
+					\foreach \y in {1,2}  \node at (3, \y) [noiseStyle] {X};
+					
+					%% Z string to boundary
+					\foreach \x in {1,2}  \node at (\x, 3) [noiseStyle] {Z};
+					
+					%% string labels
+					\node at (5, -1) [labelStyle] {$\uparrow$ \\ input $X$ string};
+					\node at (5, 9) [labelStyle] {output $Z$ string \\ $\downarrow$};
+					\node at (-0.1, 0) [labelStyle] {this string goes to $\nearrow$ \\ bottom $X$ boundary};
+					\node at (-2.2, 3.3) [labelStyle] {this string goes to \\ left $Z$ boundary $\longrightarrow$};
+				\end{tikzpicture}
+				\caption{The gadget that converts an $X$ string as input to a $Z$ string as output.}\label{gadgetConvertX2Z}
+			\end{subfigure}
+			\hspace{0.1\textwidth}
+			\begin{subfigure}{0.45\textwidth}
+				\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+					\surfaceCodeCheckerboard{8}{9}{false}{false}{false}
+					
+					%% input Z string
+					\foreach \y in {0,...,3} \node at (3, \y) [noiseStyle] {Z};
+					
+					\node at (3, 4) [noiseStyle] {Y};
+					\node at (4, 5) [noiseStyle] {Z};
+					\node at (4, 6) [noiseStyle] {Z};
+					\node at (3, 6) [noiseStyle] {Y};
+					
+					%% output X string
+					\foreach \y in {5,7,,8} \node at (3, \y) [noiseStyle] {X};
+					
+					\node at (4, 4) [noiseStyle] {X};
+					\node at (5, 4) [noiseStyle] {X};
+					
+					%% X string to boundary
+					\foreach \y in {3,2}  \node at (6, \y) [noiseStyle] {X};
+					
+					%% Z string to boundary
+					\foreach \x in {2,1}  \node at (\x, 6) [noiseStyle] {Z};
+					
+					%% string labels
+					\node at (3, -1) [labelStyle] {$\uparrow$ \\ input $Z$ string};
+					\node at (3, 9) [labelStyle] {output $X$ string \\ $\downarrow$};
+					\node at (6, 1) [labelStyle] {$\downarrow$ \\ to $X$ boundary};
+					\node at (-2, 6) [labelStyle] {to $Z$ boundary $\longleftarrow$};
+				\end{tikzpicture}
+				\caption{The gadget that converts a $Z$ string as input to an $X$ string as output.}\label{gadgetConvertZ2X}
+			\end{subfigure}
+			\caption{Two gadgets to convert between $X$ and $Z$ strings. These gadgets result in 2 other strings that will have to be routed to the appropriate boundary when stitching all the gadgets together.}\label{xzConvertGadget}
 		\end{figure*}
 	
-		Strings of $Z$ errors that act as wires in the circuit, instead of strings of $X$ errors, will be useful. So we have a gadget to convert between them in \figref{xzConvertGadget}. Clearly iff there is a string of $X$ errors coming up the input wire, there will be a string of $Z$ errors coming out the top of this gadget (as well as an extra $X$ string and $Z$ string that have to be routed to the appropriate boundaries).
+		Strings of $Z$ errors that act as wires in the circuit, instead of strings of $X$ errors, will be useful. So we have a gadget to convert an $X$ string to a $Z$ string them in \figref{gadgetConvertX2Z}. Clearly iff there is a string of $X$ errors coming up the input wire, there will be a string of $Z$ errors coming out the top of this gadget (as well as an extra $X$ string and $Z$ string that have to be routed to the appropriate boundaries). The gadget in \figref{gadgetConvertZ2X} works similarly, but converts an input $Z$ string to an $X$ string.
 		
-		Note that this gadget contains \emph{non-independent $X$ and $Z$ error probabilities} for some qubits: those qubits where a $Y$ error is possible but not an $X$ nor $Z$ error. This non-independence of $X$ and $Z$ errors means that known decoders are not guaranteed to find the most likely error.
+		Note that these gadgets contain \emph{non-independent $X$ and $Z$ error probabilities} for some qubits: those qubits where a $Y$ error is possible but not an $X$ nor $Z$ error. This non-independence of $X$ and $Z$ errors means that known decoders are not guaranteed to find the most likely error.
 	\subsection{Wire crossing gadget}
 		\begin{figure*}
 			\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
@@ -656,7 +693,13 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 			This means approximate ML decoding is NP-hard if $M(\ell)=O\left(2^{n^{1-\epsilon}}\right)$ for some $\epsilon>0$. Since $\ell$ is $n^{O(1)}$, or equivalently $n$ is $\ell^{{O(1)}}$ (since we can assume we are dealing with boolean formulas with total size upper bounded by some polynomial in the number of variables), this means there is some constant $c$ such that approximate ML decoding is NP-hard if the approximation ratio $M(\ell)$ is O$\left(2^{n^c}\right)$.
 		\end{proof}
 
-\appendix
+\section{Conclusion and discussion}
+	\todo
+
+\bibliographystyle{alpha}
+\bibliography{../bib/bib}{}
+
+\begin{appendices}
 
 \section{Case analysis of the AND gadget}\label{andGadgetAnalysis}
 	Here we exhaustively analyze the AND gadget to show that it functions correctly as an AND gadget: that is, that the only 4 possible errors in this gadget correspond to the 4 possible settings of the 2 input wires along with the correct setting of the output wire. These 4 errors are given in \figref{andGadgetPossibleErrors} (split across 4 pages).
@@ -850,11 +893,12 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 		This completes the case analysis. Through exhaustive case analysis, we have seen that the only possible errors that are consistent with that $-1$ syndrome measurement are the 4 assignments that have the correct input 1, input 2, and output truth values for this gadget to function as an AND gadget.
 
 \section{Proof of Lemma \ref{mlLemma}}\label{lemmaProof}
+	Recall the statement of Lemma \ref{mlLemma}:
+		\begin{lemma}\label{mlLemma}
+		All errors corresponding to satisfying assignments of the circuit are equivalent up to stabilizers, and are thus in the same coset $C$. All errors corresponding to unsatisfying assignments of the circuit are in the coset $\lx C$, where $\lx$ is a logical $X$ operator.
+	\end{lemma}
 	\todo
 
-\bibliographystyle{alpha}
-\bibliography{../bib/bib}{}
-
-
+\end{appendices}
 
 \end{document}
