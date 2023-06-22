@@ -648,10 +648,12 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 		
 		This hardness of approximation result for \#SAT translates directly into a hardness of approximation result for ML decoding. Here, approximate ML decoding is the task of finding an error in a coset $C$ such that the coset probability of $C$ is at least $\frac{p'}{M}$, where $p'$ is the coset probability of the maximum likelihood coset and $M>1$ is the approximation factor. As in the previous section, here we consider $M$ to be a function of $\ell$, the number of qubits in the surface code instance, rather than $n$, to avoid confusion as we use $n$ to denote the number of variables in the boolean formula.
 		\begin{corollary}
-			For any $\epsilon>0$, approximate ML decoding with approximation factor $M(\ell)=2^{\ell^{1-\epsilon}}$ is NP-hard, where $\ell$ is the number of qubits in the surface code instance.
+			Approximate ML decoding with approximation factor $M(\ell)=2^{\ell^c}$ is NP-hard, for some constant $c$, where $\ell$ is the number of qubits in the surface code instance.
 		\end{corollary}
 		\begin{proof}
-			For the sake of contradiction, assume we have a decoder that is guaranteed to output an error in a coset $C$ with coset probability at least $p'\left(2^{\ell^{1-\epsilon}}\right)^{-1}$, where $p'$ is the probability of the maximum likelihood coset, and $\epsilon$ is some constant $>0$. Let $M(\ell)=2^{\ell^{1-\epsilon}}$ be the approximation factor. Then the binary search described in the proof of Theorem \ref{mlHardTheorem} will be correct until $r$ gets to be within a factor $M(\ell)$ of the true proportion of unsatisfying assignments of the circuit. \todo
+			For the sake of contradiction, assume we have a decoder that is guaranteed to output an error in a coset $C$ with coset probability at least $\frac{p'}{M(\ell)}$, where $p'$ is the coset probability of the maximum likelihood coset. Here $M(\ell)>1$ is the approximation factor as a function of $\ell$, the number of qubits in the surface code instance. If we use this decoder to perform binary search on the proportion of unsatisfying assignments as we did in the proof of Theorem \ref{mlHardTheorem}, then this binary search will settle on a value that is correct up to a factor $O\left(M(\ell)\right)$.
+			
+			This means approximate ML decoding is NP-hard if $M(\ell)=O\left(2^{n^{1-\epsilon}}\right)$ for some $\epsilon>0$. Since $\ell$ is $n^{O(1)}$, or equivalently $n$ is $\ell^{{O(1)}}$ (since we can assume we are dealing with boolean formulas with total size upper bounded by some polynomial in the number of variables), this means there is some constant $c$ such that approximate ML decoding is NP-hard if the approximation ratio $M(\ell)$ is O$\left(2^{n^c}\right)$.
 		\end{proof}
 
 \appendix
@@ -848,7 +850,7 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 		This completes the case analysis. Through exhaustive case analysis, we have seen that the only possible errors that are consistent with that $-1$ syndrome measurement are the 4 assignments that have the correct input 1, input 2, and output truth values for this gadget to function as an AND gadget.
 
 \section{Proof of Lemma \ref{mlLemma}}\label{lemmaProof}
-TODO
+	\todo
 
 \bibliographystyle{alpha}
 \bibliography{../bib/bib}{}

@@ -15,10 +15,10 @@
 \contentsline {section}{\numberline {4}Reduction from \#SAT to Maximum Likelihood (ML) decoding}{8}{section.4}%
 \contentsline {subsection}{\numberline {4.1}Hardness of approximate ML decoding}{9}{subsection.4.1}%
 \contentsline {section}{\numberline {A}Case analysis of the AND gadget}{10}{appendix.A}%
-\contentsline {subsection}{\numberline {A.1}Case 1: all 3 locations have $Z$ errors}{15}{subsection.A.1}%
-\contentsline {subsection}{\numberline {A.2}Case 2: of those 3 possible $Z$ errors, only location Z1 has a $Z$ error}{15}{subsection.A.2}%
-\contentsline {subsection}{\numberline {A.3}Case 2a: location Z1 has a $Z$ error, and XZ1 has a $Z$ error}{15}{subsection.A.3}%
-\contentsline {subsection}{\numberline {A.4}Case 2b: location Z1 has a $Z$ error, and location Y1 has a $Y$ error}{15}{subsection.A.4}%
+\contentsline {subsection}{\numberline {A.1}Case 1: all 3 locations have $Z$ errors}{10}{subsection.A.1}%
+\contentsline {subsection}{\numberline {A.2}Case 2: of those 3 possible $Z$ errors, only location Z1 has a $Z$ error}{10}{subsection.A.2}%
+\contentsline {subsection}{\numberline {A.3}Case 2a: location Z1 has a $Z$ error, and XZ1 has a $Z$ error}{10}{subsection.A.3}%
+\contentsline {subsection}{\numberline {A.4}Case 2b: location Z1 has a $Z$ error, and location Y1 has a $Y$ error}{16}{subsection.A.4}%
 \contentsline {subsection}{\numberline {A.5}Case 3: of those 3 possible $Z$ errors, only location Z2 has a $Z$ error}{16}{subsection.A.5}%
 \contentsline {subsection}{\numberline {A.6}Case 4: of those 3 possible $Z$ errors, only location Z3 has a $Z$ error}{16}{subsection.A.6}%
 \contentsline {section}{\numberline {B}Proof of Lemma \ref {mlLemma}}{16}{appendix.B}%
