@@ -24,6 +24,8 @@
 \newcommand{\andd}{\mathrm{AND}}
 \newcommand{\nott}{\mathrm{NOT}}
 
+\newcommand{\todo}{{\Large\textcolor{red}{TODO}}}
+
 \definecolor{zStabColor}{rgb}{0.7, 0.7, 0.9} % blue
 \definecolor{xStabColor}{rgb}{0.7, 0.9, 0.7} % light green
 \definecolor{noiseColor}{rgb}{0.8, 0, 0.8} % purple
@@ -263,11 +265,11 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 \tableofcontents
 
 \section{Introduction}
-	TODO
+	\todo
 	\subsection{Overview of results}
 \section{Background}
 	\subsection{The Surface Code}
-		TODO
+		\todo
 		\begin{figure*}
 			\begin{subfigure}{0.4\textwidth}
 				\begin{center}
@@ -310,9 +312,15 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 			\end{subfigure}
 		\end{figure*}
 	\subsection{Maximum Probability Error (MPE) decoding versus Maximum Likelihood (ML) decoding}
-		TODO
+		\todo
+		
+		Both MPE decoding and ML decoding are known to be exactly solvable in the case of independent $X$ and $Z$ errors. In the case of MPE decoding, the standard matching decoder\cite{topologicalQuantumMemory} finds the most maximum probability error by finding separately the minimum weight matching for the $X$ syndrome measurements and for the $Z$ syndrome measurements and combining those matchings into one error. ML decoding can be reduced to matchgate quantum circuit simulation in the case of independent $X$ and $Z$ errors\cite{BSV14}.
+		
+		Another special case where MPE decoding can be solved exactly is low weight errors with depolarizing noise; the Union-Find decoder\cite{unionFindDecoder} finds the maximum probability error for depolarizing noise when the error is know to have weight $\leq\frac{d-1}{2}$, where $d$ is the distance of the surface code instance being considered.
+		
+		Our reduction outputs noise models with explicitly non-independent $X$ and $Z$ errors, and outputs syndrome measurements such that errors consistent with those syndromes have weight $>\frac{d-1}{2}$. This means all known decoders are not guaranteed to exactly solve MPE or ML decoding for the instances outputted by our reduction.
 	\subsection{Related Work}
-		TODO: hardness of decoding stabilizer codes
+		\todo: hardness of decoding stabilizer codes
 		\begin{itemize}
 			\item \href{https://www.nature.com/articles/s43588-021-00119-7}{Efficient parallelization of tensor network contraction for simulating quantum computation}. A result they state: finding the optimal sequence of contractions to contract a tensor network is NP hard. This is indirectly related to the hardness of surface code decoding, since you can do ML decoding by contracting a large tensor network. However, it doesn't directly say anything about the hardness of surface code decoding, since you don't have to know the optimal contraction sequence in order to determine the maximum likelihood error coset. And even if you did know the optimal contraction sequence, that wouldn't necessarily help you decode, since that optimal contraction may still require exponential time to compute exactly.
 			
@@ -323,7 +331,7 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 			\item The 2 above papers establish that decoding general stabilizer codes is hard. But those results only say anything about algorithms that would decode any stabilizer code---not just the surface code. They embed an NP-hard problem in the choice of stabilizers (and syndrome measurements). So they don't say anything about the hardness of decoding the surface code in particular.
 		\end{itemize}
 		
-		TOOD: existing work relating decoding to computing partition functions of Ising-like Hamiltonians.
+		\todo: existing work relating decoding to computing partition functions of Ising-like Hamiltonians.
 
 \section{Reduction from SAT to Maximum Probability Error (MPE) decoding}
 	Before we give the reduction from SAT to MPE decoding, we review some facts about SAT and explain our graphical notation for writing down noise models.
@@ -441,7 +449,7 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 %	\begin{strip}
 		\begin{align*}
 			& p^{\text{\# of qubits with an error}} \\
-			\times & (1-p)^{\text{\# of qubits without an error, and 1 error was possible, except the topmost qubit of the output wire}} \\
+			\times & (1-p)^{\text{\# of qubits without an error, and 1 error was possible, except topmost qubit of output wire}} \\
 			\times & (1-2p)^{\text{\# of qubits without an error, and 2 errors were possible}} \\
 			\times & (1-3p)^{\text{\# of qubits without an error, and 3 errors were possible}} \\
 			\times & \left(1-p^{\ell}\right) \\
@@ -574,25 +582,62 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 		The AND gadget, given in \figref{andGadget}, is complicated, and we save the explanation for how it works for \appref{andGadgetAnalysis}. The 4 possible errors for this gadget (corresponding to the 4 possible values of the 2 input wires) are given in \figref{andGadgetPossibleErrors}.
 	\subsection{Putting it all together: spacing between the gadgets}
 		When we stitch all these gadgets together, we need to leave enough space for all the relevant $X$ and $Z$ strings to cross each other and go to the boundary. Each gadget has a constant number of strings leaving it that go to the boundary, and the number of gadgets is given by some polynomial in the number of variables and clauses. Therefore we only need to add a polynomial amount of space between all the gadgets to leave space for all those strings to have space to cross each other and go to the boundary. Thus we can stitch together all these gadgets and get a surface code instance with syndrome measurements and a noise model with total size that is bounded by some polynomial in the number of clauses and variables. This completes the reduction.
-	\subsection{Inapproximability of MPE decoding}
-		Our proof admits a straightforward generalization that establishes the hardness of approximate decoding. Here approximate decoding is the task of finding an error with probability that is at most a polynomial factor smaller than the most probable error.
+	\subsection{Hardness of approximate MPE decoding}
+		Our proof admits a straightforward generalization that establishes the hardness of approximate decoding. Here, approximate MPE decoding is the task of finding an error with probability at least $\frac{p'}{M}$, where $p'$ is the probability of the maximum probability error, and $M>1$ is the approximation factor.
 		\begin{corollary}
 			Approximate MPE decoding, up to any exponential approximation factor, is NP-hard.
 		\end{corollary}
 		\begin{proof}
-			For the sake of contradiction, assume we have a decoder that is guaranteed to output an error with probability at least $\frac{p'}{q(\ell)}$, where $p'$ is the probability of the maximum probability error, $q$ is some function always greater than 1 that grows at most exponentially fast, and $\ell$ is the number of qubits in this surface code instance. Then replace the probability $1-p^{\ell}$ in \figref{reductionOverview} with $1-\frac{p^{\ell}}{q(\ell)}$. This real number can be written down with a number of bits that is polynomial in $\ell$ (and thus polynomial in the size of the original boolean formula). Then the probability of any error corresponding to a satisfying assignment of the circuit is lower bounded by
+			For the sake of contradiction, assume we have a decoder that is guaranteed to output an error with probability at least $\frac{p'}{M(\ell)}$, where $p'$ is the probability of the maximum probability error, $M$ is some function always greater than 1 that grows at most exponentially fast, and $\ell$ is the number of qubits in the surface code instance. Then replace the probability $1-p^{\ell}$ in \figref{reductionOverview} with $1-\frac{p^{\ell}}{M(\ell)}$. This real number can be written down with a number of bits that is polynomial in $\ell$ (and thus polynomial in the size of the original boolean formula). Then the probability of any error corresponding to a satisfying assignment of the circuit is lower bounded by
 			\begin{align*}
-				\left(1-\frac{p^{\ell}}{q(\ell)}\right) p^{\ell-1}>p^{\ell}.
+				\left(1-\frac{p^{\ell}}{M(\ell)}\right) p^{\ell-1}>p^{\ell}.
 			\end{align*}
-			And the probability of any error corresponding to an unsatisfying assignment of the circuit is upper bounded by $\frac{p^{\ell}}{q(\ell)}$. Therefore this approximate decoder will still find an error corresponding to a satisfying assignment of the circuit, if such an assignment exists.
+			And the probability of any error corresponding to an unsatisfying assignment of the circuit is upper bounded by $\frac{p^{\ell}}{M(\ell)}$. Therefore this approximate decoder will still find an error corresponding to a satisfying assignment of the circuit, if such an assignment exists.
 		\end{proof}
 	
 		Note that it is common for decoders to optimize for $\log p'$, where $p'$ of the error they find, rather than to optimize for $p'$ itself. In this setting our hardness of approximation result for any exponential approximation factor translates to a hardness of approximation result for any polynomial approximation factor.
 \section{Reduction from \#SAT to Maximum Likelihood (ML) decoding}
-	Extending the TODO
+	Extending the hardness result from MPE decoding to ML decoding requires modifying the error probabilities in the noise model outputted by the reduction. Instead of giving $X$, $Y$, and $Z$ errors probability 0.1 or 0, we give them the following probabilities:
+	\begin{itemize}
+		\item If only one error is possible (eg if we only draw $X$ on a qubit), then that error occurs with probability 0.5 and no error occurs with probability 0.5. This excludes the topmost possible $X$ error which is special (we set that probability later).
+		\item If two different errors are possible (eg if we draw $X,Y$ on a qubit), then each of those errors occurs with probability $\frac{1}{3}$, and no error occurs with probability $\frac{1}{3}$.
+		\item If all three errors are possible on a qubit (ie if we draw $X,Y,Z$ on a qubit), then each of those errors occurs with probability $\frac{1}{4}$, and no error occurs with probability $\frac{1}{4}$.
+		\item The topmost possible $X$ error occurs with probability $r$ (to be determined later), instead of probability $1-p^{\ell}$.
+	\end{itemize}
+	
+	The important consequence of setting the error probabilities this way is that all errors corresponding to satisfying assignments of the circuit have the same probability of occurring. That probability is
+	\begin{align*}
+		&1^{\text{\# of qubits where no error is possible}} \\
+		\times &\left(\frac{1}{2}\right)^{\text{\# of qubits where 1 error is possible, except topmost qubit of output wire}} \\
+		\times &\left(\frac{1}{3}\right)^{\text{\# of qubits where 2 errors are possible}} \\
+		\times &\left(\frac{1}{4}\right)^{\text{\# of qubits where 3 errors are possible}}.
+	\end{align*}
+	Call this probability $q$. All errors corresponding to satisfying assignments have probability $qr$. All errors corresponding to unsatisfying assignments have probability $q$.
+	
+	Recall that the canonical \#P-hard problem is \#SAT, that is, counting the number of satisfying assignments for a boolean formula\cite{valiant1979}. First we state the following lemma, which we prove in \appref{lemmaProof}.
+	
+	\begin{lemma}\label{mlLemma}
+		All errors corresponding to unsatisfying assignments of the circuit are equivalent up to stabilizers, and are thus in the same coset $C$. All errors corresponding to satisfying assignments of the circuit are in the coset $\lx C$, where $\lx$ is a logical $X$ operator.
+	\end{lemma}
 
-	\subsection{Proof of Lemma 1}
-		TODO
+	\todo
+	
+	\textbf{Proof that maximum likelihood decoding is \#P-hard}: Let the number of unsatisfying assignments of the boolean formula be $a$, and let the number of satisfying assignments of the formula be $b$. Note that $b=2^n-a$, where $n$ is the number of variables in the formula. Lemma 1 tells us that the coset of errors with maximum likelihood is $C$ iff $qa>qrb$, ie if $\frac{a}{b}>r$. Thus by setting $r$ equal to some real number of our choice, performing maximum likelihood decoding, and seeing whether the error returned corresponds to a satisfying or unsatisfying assignment to the formula, we can determine whether the ratio of satisfying to unsatisfying assignments is greater or less than $r$.
+	
+	Thus if we have a maximum likelihood decoding algorithm, we can exactly determine the ratio of satisfying to unsatisfying assignments (and thus the number of satisfying assignments) for any boolean formula by doing $O(n)$ rounds of binary search on $r$, where $n$ is the number of variables in the formula. Thus maximum likelihood decoding is \#P-hard.
+	
+	\todo
+	
+	\subsection{Hardness of approximate ML decoding}
+		As with MPE decoding, we can strengthen this result to show that even approximate ML decoding is hard. Here, we use the fact that \#SAT is hard to approximate to within any nontrivial exponential factor. Specifically, for boolean formulas with $n$ variables, and for all $\epsilon>0$, it is NP-hard to approximate the number of solutions to such formulas with approximation ratio $2^{n^{1-\epsilon}}$\cite{hardApproxCounting}.
+		
+		This hardness of approximation result for \#SAT translates directly into a hardness of approximation result for ML decoding. Here, approximate ML decoding is the task of finding an error in a coset $C$ such that the coset probability of $C$ is at least $\frac{p'}{M}$, where $p'$ is the coset probability of the maximum likelihood coset and $M>1$ is the approximation factor.
+		\begin{corollary}
+			Approximate ML decoding, up to any exponential approximation factor, is NP-hard.
+		\end{corollary}
+		\begin{proof}
+			For the sake of contradiction, assume we have a decoder that is guaranteed to output an error in a coset $C$ with coset probability at least $\frac{p'}{M(\ell)}$, where $p'$ is the probability of the maximum likelihood coset, $M$ is some function always greater than 1 that grows no faster than $2^{n^{1-\epsilon}}$ for some $\epsilon>0$, and $\ell$ is the number of qubits in the surface code instance. \todo
+		\end{proof}
 
 \appendix
 
@@ -786,4 +831,13 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 		In this case the same argument as the above case 3 applies, but the mirror image. Thus the only satisfying assignment has input 1 false, input 2 true, and the output wire false.
 		
 		This completes the case analysis. Through exhaustive case analysis, we have seen that the only possible errors that are consistent with that $-1$ syndrome measurement are the 4 assignments that have the correct input 1, input 2, and output truth values for this gadget to function as an AND gadget.
+
+\section{Proof of Lemma \ref{mlLemma}}\label{lemmaProof}
+TODO
+
+\bibliographystyle{alpha}
+\bibliography{../bib/bib}{}
+
+
+
 \end{document}
