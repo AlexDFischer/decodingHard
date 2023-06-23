@@ -1,25 +1,25 @@
 \contentsline {section}{\numberline {1}Introduction}{1}{section.1}%
 \contentsline {subsection}{\numberline {1.1}Overview of results}{1}{subsection.1.1}%
-\contentsline {section}{\numberline {2}Background}{1}{section.2}%
-\contentsline {subsection}{\numberline {2.1}The Surface Code}{1}{subsection.2.1}%
+\contentsline {section}{\numberline {2}Background}{2}{section.2}%
+\contentsline {subsection}{\numberline {2.1}The Surface Code}{2}{subsection.2.1}%
 \contentsline {subsection}{\numberline {2.2}Maximum Probability Error (MPE) decoding versus Maximum Likelihood (ML) decoding}{2}{subsection.2.2}%
-\contentsline {subsection}{\numberline {2.3}Related Work}{2}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.3}Related Work}{3}{subsection.2.3}%
 \contentsline {section}{\numberline {3}Reduction from SAT to Maximum Probability Error (MPE) decoding}{3}{section.3}%
 \contentsline {subsection}{\numberline {3.1}Convert to $Z$ string gadget}{5}{subsection.3.1}%
-\contentsline {subsection}{\numberline {3.2}Wire crossing gadget}{5}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.2}Wire crossing gadget}{6}{subsection.3.2}%
 \contentsline {subsection}{\numberline {3.3}FAN-OUT gadget}{6}{subsection.3.3}%
 \contentsline {subsection}{\numberline {3.4}NOT gadget}{6}{subsection.3.4}%
-\contentsline {subsection}{\numberline {3.5}AND gadget}{6}{subsection.3.5}%
-\contentsline {subsection}{\numberline {3.6}Putting it all together: spacing between the gadgets}{6}{subsection.3.6}%
-\contentsline {subsection}{\numberline {3.7}Hardness of approximate MPE decoding}{8}{subsection.3.7}%
-\contentsline {section}{\numberline {4}Reduction from \#SAT to Maximum Likelihood (ML) decoding}{8}{section.4}%
-\contentsline {subsection}{\numberline {4.1}Hardness of approximate ML decoding}{9}{subsection.4.1}%
-\contentsline {section}{\numberline {5}Conclusion and discussion}{10}{section.5}%
-\contentsline {section}{\numberline {A}Case analysis of the AND gadget}{10}{appendix.1.A}%
-\contentsline {subsection}{\numberline {A.1}Case 1: all 3 locations have $Z$ errors}{10}{subsection.1.A.1}%
-\contentsline {subsection}{\numberline {A.2}Case 2: of those 3 possible $Z$ errors, only location Z1 has a $Z$ error}{16}{subsection.1.A.2}%
-\contentsline {subsection}{\numberline {A.3}Case 2a: location Z1 has a $Z$ error, and XZ1 has a $Z$ error}{16}{subsection.1.A.3}%
-\contentsline {subsection}{\numberline {A.4}Case 2b: location Z1 has a $Z$ error, and location Y1 has a $Y$ error}{16}{subsection.1.A.4}%
-\contentsline {subsection}{\numberline {A.5}Case 3: of those 3 possible $Z$ errors, only location Z2 has a $Z$ error}{16}{subsection.1.A.5}%
+\contentsline {subsection}{\numberline {3.5}AND gadget}{7}{subsection.3.5}%
+\contentsline {subsection}{\numberline {3.6}Putting it all together: spacing between the gadgets}{7}{subsection.3.6}%
+\contentsline {subsection}{\numberline {3.7}Hardness of approximate MPE decoding}{7}{subsection.3.7}%
+\contentsline {section}{\numberline {4}Reduction from \#SAT to Maximum Likelihood (ML) decoding}{9}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Hardness of approximate ML decoding}{10}{subsection.4.1}%
+\contentsline {section}{\numberline {5}Conclusion and discussion}{11}{section.5}%
+\contentsline {section}{\numberline {A}Case analysis of the AND gadget}{11}{appendix.1.A}%
+\contentsline {subsection}{\numberline {A.1}Case 1: all 3 locations have $Z$ errors}{11}{subsection.1.A.1}%
+\contentsline {subsection}{\numberline {A.2}Case 2: of those 3 possible $Z$ errors, only location Z1 has a $Z$ error}{17}{subsection.1.A.2}%
+\contentsline {subsection}{\numberline {A.3}Case 2a: location Z1 has a $Z$ error, and XZ1 has a $Z$ error}{17}{subsection.1.A.3}%
+\contentsline {subsection}{\numberline {A.4}Case 2b: location Z1 has a $Z$ error, and location Y1 has a $Y$ error}{17}{subsection.1.A.4}%
+\contentsline {subsection}{\numberline {A.5}Case 3: of those 3 possible $Z$ errors, only location Z2 has a $Z$ error}{17}{subsection.1.A.5}%
 \contentsline {subsection}{\numberline {A.6}Case 4: of those 3 possible $Z$ errors, only location Z3 has a $Z$ error}{17}{subsection.1.A.6}%
-\contentsline {section}{\numberline {B}Proof of Lemma \ref {mlLemma}}{17}{appendix.1.B}%
+\contentsline {section}{\numberline {B}Proof of Lemma \ref {mlLemma}}{18}{appendix.1.B}%

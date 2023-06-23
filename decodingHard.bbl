@@ -1,4 +1,9 @@
-\begin{thebibliography}{DKLP02}
+\begin{thebibliography}{BMVT78}
+
+\bibitem[BMVT78]{classicalDecodingHard78}
+Elwyn Berlekamp, Robert McEliece, and Henk Van~Tilborg.
+\newblock On the inherent intractability of certain coding problems (corresp.).
+\newblock {\em IEEE Transactions on Information Theory}, 24(3):384--386, 1978.
 
 \bibitem[BSV14]{BSV14}
 Sergey Bravyi, Martin Suchara, and Alexander Vargo.
@@ -16,11 +21,23 @@ Nicolas Delfosse and Naomi~H Nickerson.
 \newblock Almost-linear time decoding algorithm for topological codes.
 \newblock {\em Quantum}, 5:595, 2021.
 
-\bibitem[IP15]{hardnessStabilizerCodes}
+\bibitem[HLG11]{npHardnessDecodingQuantumHsiehLeGall11}
+Min-Hsiu Hsieh and Fran{\c{c}}ois Le~Gall.
+\newblock Np-hardness of decoding quantum error-correction codes.
+\newblock {\em Physical Review A}, 83(5):052331, 2011.
+
+\bibitem[IP15]{hardnessStabilizerCodesIyerPoulin15}
 Pavithran Iyer and David Poulin.
 \newblock Hardness of decoding quantum stabilizer codes.
 \newblock {\em IEEE Transactions on Information Theory}, 61(9):5209--5223,
   2015.
+
+\bibitem[KL12]{hardnessDecodingDepolarizingKuoLu12}
+Kao-Yueh Kuo and Chung-Chin Lu.
+\newblock On the hardness of decoding quantum stabilizer codes under the
+  depolarizing channel.
+\newblock In {\em 2012 International Symposium on Information Theory and its
+  Applications}, pages 208--211. IEEE, 2012.
 
 \bibitem[Rot96]{hardApproxCounting}
 Dan Roth.
