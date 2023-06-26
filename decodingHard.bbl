@@ -1,4 +1,11 @@
+\newcommand{\etalchar}[1]{$^{#1}$}
 \begin{thebibliography}{BMVT78}
+
+\bibitem[BAO{\etalchar{+}}12]{topologicalCodesDepolarizationResilience}
+H{\'e}ctor Bombin, Ruben~S Andrist, Masayuki Ohzeki, Helmut~G Katzgraber, and
+  Miguel~A Martin-Delgado.
+\newblock Strong resilience of topological codes to depolarization.
+\newblock {\em Physical Review X}, 2(2):021004, 2012.
 
 \bibitem[BMVT78]{classicalDecodingHard78}
 Elwyn Berlekamp, Robert McEliece, and Henk Van~Tilborg.
@@ -10,6 +17,13 @@ Sergey Bravyi, Martin Suchara, and Alexander Vargo.
 \newblock Efficient algorithms for maximum likelihood decoding in the surface
   code.
 \newblock {\em Physical Review A}, 90(3):032326, 2014.
+
+\bibitem[CF21]{ChubbFlammiaStatMechSurfaceCode}
+Christopher~T Chubb and Steven~T Flammia.
+\newblock Statistical mechanical models for quantum codes with correlated
+  noise.
+\newblock {\em Annales de l’Institut Henri Poincar{\'e} D}, 8(2):269--321,
+  2021.
 
 \bibitem[DKLP02]{topologicalQuantumMemory}
 Eric Dennis, Alexei Kitaev, Andrew Landahl, and John Preskill.
@@ -31,6 +45,11 @@ Pavithran Iyer and David Poulin.
 \newblock Hardness of decoding quantum stabilizer codes.
 \newblock {\em IEEE Transactions on Information Theory}, 61(9):5209--5223,
   2015.
+
+\bibitem[JS93]{JerrumSinclair93IsingApproximation}
+Mark Jerrum and Alistair Sinclair.
+\newblock Polynomial-time approximation algorithms for the ising model.
+\newblock {\em SIAM Journal on computing}, 22(5):1087--1116, 1993.
 
 \bibitem[KL12]{hardnessDecodingDepolarizingKuoLu12}
 Kao-Yueh Kuo and Chung-Chin Lu.
