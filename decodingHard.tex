@@ -5,6 +5,7 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{graphicx}
 \usepackage{hyperref}
+\usepackage{url} % this lets bibtex put the url in citations with the alphaurl style
 \usepackage{bm}
 \usepackage{tikz}
 \usepackage{subcaption}
@@ -29,7 +30,7 @@
 \newcommand{\todo}{{\Large\textcolor{red}{\textbf{TODO}}}}
 
 \definecolor{zStabColor}{rgb}{0.7, 0.7, 0.9} % blue
-\definecolor{xStabColor}{rgb}{0.7, 0.9, 0.7} % light green
+\definecolor{xStabColor}{rgb}{0.8, 1.0, 0.8} % light green
 \definecolor{noiseColor}{rgb}{0.8, 0, 0.8} % purple
 \definecolor{errorColor}{rgb}{1.0, 0, 0} % red
 \definecolor{locationLabelColor}{rgb}{1.0, 0.3, 0} % orange
@@ -175,7 +176,7 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 \node at (12,4) [noiseStyle] {X};
 \node at (12,3) [noiseStyle] {X,Z};
 \foreach \y in {2,1} \node at (12,\y) [noiseStyle] {X};
-\node [labelStyle] at (9.8, 0.5) {to $X$ boundary $\downarrow$};
+\node [labelStyle] at (9, 0.5) {to bottom boundary $\downarrow$};
 
 \foreach \x in {9,...,4} \node at (\x, 12) [noiseStyle] {Z};
 \foreach \x in {1,2} \node at (\x,12) [noiseStyle] {Z};
@@ -195,14 +196,14 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 \node at (12,5) [noiseStyle] {Y};
 \foreach \x in {11,...,4} \node at (\x,5) [noiseStyle] {Z};
 \foreach \x in {2,1} \node at (\x,5) [noiseStyle] {Z};
-\node [labelStyle] at (0, 5.5) {to $Z$ boundary \\ $\longleftarrow$};
+\node [labelStyle] at (0, 5.5) {to left boundary \\ $\longleftarrow$};
 
 %%%%% upper left Z string to boundary
 \node at (12,20) [noiseStyle] {Z};
 \node at (10,22) [noiseStyle] {Z};
 \node at (9,23) [noiseStyle] {Z};
 \foreach \x in {8,7,6} \node at (\x,23) [noiseStyle] {Z};
-\node [labelStyle] at (3, 23) {to $Z$ boundary $\longleftarrow$};
+\node [labelStyle] at (2.8, 23) {to left boundary $\longleftarrow$};
 
 %%%%% input wire 2: branch 1 to important y1
 \node [labelStyle] at (24, -0.5) {input 2};
@@ -239,7 +240,7 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 \node at (13, 3) [noiseStyle] {Z};
 \foreach \x in {11,...,4} \node at (\x, 3) [noiseStyle] {Z};
 \foreach \x in {2,1} \node at (\x, 3) [noiseStyle] {Z};
-\node [labelStyle] at (0, 3.5) {to $Z$ boundary \\ $\longleftarrow$};
+\node [labelStyle] at (0, 3.5) {to left boundary \\ $\longleftarrow$};
 
 \foreach \x in {17,18} \node at (\x, 14) [noiseStyle] {X};
 \foreach \y in {15,16} \node at (19,\y) [noiseStyle] {X};
@@ -250,7 +251,7 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 \node at (14,4) [noiseStyle] {X};
 \foreach \y in {2,1} \node at (14,\y) [noiseStyle] {X};
 
-\node [labelStyle] at (16.2, 0.5) {$\downarrow$ to $X$ boundary};
+\node [labelStyle] at (17, 0.5) {$\downarrow$ to bottom boundary};
 }
 \newcommand{\figref}[1]{Fig.~\ref{#1}}
 \newcommand{\appref}[1]{Appendix \ref{#1}}
@@ -275,7 +276,18 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 		\todo
 \section{Background}
 	\subsection{The Surface Code}
-		\todo
+		Here we review the surface code concepts necessary to understand our reduction. We do not provide a comprehensive introduction to the surface code; see \cite{surfaceCodeReviewFowler} for an excellent overview.
+		
+		\todo outline of background:
+		\begin{itemize}
+			\item Surface code stabilizers
+			\item boundary conditions we use
+			\item syndrome measurements caused by Pauli errors
+			\item strings of errors running to the boundaries
+			\item closed loops of $X$ ($Z$) errors are products of $X$ ($Z$) stabilizers. Same with strings of $X$ ($Z$) errors that start and end at the same top/bottom (left/right) boundary
+			\item standard choice of $\lx$ and $\lz$ operators
+			\item MPE vs ML decoding (already done)
+		\end{itemize}
 		\begin{figure*}
 			\begin{subfigure}{0.4\textwidth}
 				\begin{center}
@@ -406,9 +418,9 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 		\caption{Any boolean formula can be viewed as a boolean circuit with a layer of fan-out gates on the input wires, then some wire crossings, then AND, OR, and NOT gates without any wire crossings. This is because the part of the circuit graph above the fan-out gates is a tree, and all trees are planar.}\label{booleanCircuit}
 	\end{figure*}
 
-	Now we describe our notation for writing down noise models and errors. We consider Pauli noise models where every qubit has specific probabilities $p_x$, $p_y$, $p_z$ of $X$, $Y$, and $Z$ errors respectively. In all the figures in this paper, drawing red operators on a qubit means we are referring to a specific error. Drawing purple operators on a qubit means we are referring to a noise model---that is, the list of probabilities $p_x$, $p_y$, $p_z$ for each qubit. If we draw a single operator (eg $X$) on a qubit when describing a noise model, that means that that error occurs with the fixed probability $p$, and no error occurs with probability $1-p$. The exact value of $p$ isn't important for this reduction, but for concreteness we set $p=0.1$ for the remainder of this section. If we draw multiple operators on a qubit (eg if we draw $X,Z$, or if we draw $X,Y,Z$), that means that each of those operators can occur as an error, each with probability $p$, and no error occurs with probability $1-2p$ or $1-3p$. If we draw a noise model on a surface code without a boundary, it is to be understood that it is only a segment of our construction and will be stitched together with the other gadgets.
+	Now we describe our notation for writing down noise models and errors. We consider Pauli noise models where every qubit has specific probabilities $p_x$, $p_y$, $p_z$ of $X$, $Y$, and $Z$ errors respectively. In all the figures in this paper, drawing red (bold-faced) operators on a qubit means we are referring to a specific error. Drawing purple (non-bold) operators on a qubit means we are referring to a noise model---that is, the list of probabilities $p_x$, $p_y$, $p_z$ for each qubit. If we draw a single operator (eg $X$) on a qubit when describing a noise model, that means that that error occurs with the fixed probability $p$, and no error occurs with probability $1-p$. The exact value of $p$ isn't important for this reduction, but for concreteness we set $p=0.1$ for the remainder of this section. If we draw multiple operators on a qubit (eg if we draw $X,Z$, or if we draw $X,Y,Z$), that means that each of those operators can occur as an error, each with probability $p$, and no error occurs with probability $1-2p$ or $1-3p$. If we draw a noise model on a surface code without a boundary, it is to be understood that it is only a segment of our construction and will be stitched together with the other gadgets.
 	
-	Now we can define the first gadget in our reduction, the variable gadget, which is in \figref{variableGadget}. The idea behind this gadget is that the $-1$ syndrome measurement on the $Z$ syndrome combined with the locations of the possible errors means that there has to be a string of $X$ errors either going down below the syndrome measurement to the bottom boundary, or up above to the rest of the circuit. If the string of $X$ errors goes up to the rest of the circuit, then that variable is true, and if the string of $X$ errors goes down to the bottom boundary, then that variable is false. In general a wire in this reduction will be a string of possible $X$ errors---if there actually are $X$ errors present in that string in the error, then that wire is true, otherwise the wire is false.
+	Now we can define the first gadget in our reduction, the variable gadget, which is in \figref{variableGadget}. In this gadget the noise model means there will either be one string of $X$ errors starting at the bottom boundary and continuing up to the rest of the circuit, or no errors at all in this gadget. If the string of $X$ errors goes up to the rest of the circuit, then that variable is true, and if there is no such string of $X$ errors, then that variable is false. In general a wire in this reduction will be a string of possible $X$ errors---if there actually are $X$ errors present in that string in the error, then that wire is true, otherwise the wire is false.
 	
 	\begin{figure*}
 		\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
@@ -420,14 +432,13 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 				(\x, 0) arc (-180:0:0.5) -- cycle;
 			}
 			
-			\node at (2.5, 0.5) [syndromeStyle] {$-1$};
 			\foreach \y in {0,...,4} \node at (2, \y) [noiseStyle] {X};
 			
 		\end{tikzpicture}
-		\caption{The variable gadget. The $-1$ $X$ syndrome measurement means that there has to be a string of $X$ errors starting at that syndrome. The error model given means that string can either go down to the boundary (which corresponds to the variable being false), or up to the rest of the construction (which corresponds to the variable being true).}\label{variableGadget}
+		\caption{The variable gadget. The noise model given means that either there is one string of $X$ errors starting at the bottom boundary and continuing up (which corresponds to the variable being true), or there are no errors (which corresponds to the variable being false).}\label{variableGadget}
 	\end{figure*}
 	
-	With this initial gadget defined, we can give the main idea of the reduction before diving in to the rest of the details. See \figref{reductionOverview}---in that figure, the ``gadgets that simulate the circuit'' are AND, OR, NOT, and FAN-OUT gates that express the boolean formula as a circuit, as in \figref{booleanCircuit}. The idea is that the topmost possible $X$ error in the output wire of the circuit is so likely (and it not appearing is so unlikely) that it forces the maximum probability error to correspond to a satisfying assignment of the circuit, if such a satisfying assignment exists. Therefore a MPE decoder can be used to solve SAT, which establishes MPE decoding as NP hard.
+	With this initial gadget defined, we can give the main idea of the reduction before diving in to the rest of the details. See \figref{reductionOverview}---in that figure, the ``gadgets that simulate the circuit'' are AND, OR, NOT, and FAN-OUT gates that express the boolean formula as a circuit, as in \figref{booleanCircuit}. The idea is that the topmost possible $X$ error in the output wire of the circuit is so likely (and it not appearing is so unlikely) that it forces the maximum probability error to correspond to a satisfying assignment of the circuit, if such a satisfying assignment exists. Therefore a MPE decoder can be used to solve SAT, which establishes MPE decoding as NP-hard.
 	
 	\begin{figure*}
 		\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
@@ -435,7 +446,6 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 			
 			% variables
 			\foreach \x in {2, 4, 6, 10} {
-				\node at (\x+0.5, 0.5) [syndromeStyle] {$-1$};
 				\foreach \y in {0,...,3} {
 					\node at (\x, \y) [noiseStyle] {X};
 				}
@@ -522,7 +532,7 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 					\node at (3, 6) [noiseStyle] {Y};
 					
 					%% output X string
-					\foreach \y in {5,7,,8} \node at (3, \y) [noiseStyle] {X};
+					\foreach \y in {5,7,8} \node at (3, \y) [noiseStyle] {X};
 					
 					\node at (4, 4) [noiseStyle] {X};
 					\node at (5, 4) [noiseStyle] {X};
@@ -536,8 +546,8 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 					%% string labels
 					\node at (3, -1) [labelStyle] {$\uparrow$ \\ input $Z$ string};
 					\node at (3, 9) [labelStyle] {output $X$ string \\ $\downarrow$};
-					\node at (6, 1) [labelStyle] {$\downarrow$ \\ to $X$ boundary};
-					\node at (-2, 6) [labelStyle] {to $Z$ boundary $\longleftarrow$};
+					\node at (6, 1) [labelStyle] {$\downarrow$ \\ to bottom boundary};
+					\node at (-2.2, 6) [labelStyle] {to left boundary $\longleftarrow$};
 				\end{tikzpicture}
 				\caption{The gadget that converts a $Z$ string as input to an $X$ string as output.}\label{gadgetConvertZ2X}
 			\end{subfigure}
@@ -593,12 +603,12 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 				
 				%% string labels
 				
-				\node at (-2, 3) [labelStyle] {to $Z$ boundary $\longleftarrow$};
-				\node at (-2, 5) [labelStyle] {to $Z$ boundary $\longleftarrow$};
-				\node at (3, 0) [labelStyle] {$\downarrow$ \\ to $X$ boundary};
-				\node at (11, 1) [labelStyle] {$\downarrow$ \\ to $X$ boundary};
-				\node at (15, 0) [labelStyle] {$\downarrow$ \\ to $X$ boundary};
-				\node at (7,-0.5) [labelStyle] {input wire};
+				\node at (-2.2, 3) [labelStyle] {to left boundary $\longleftarrow$};
+				\node at (-2.2, 5) [labelStyle] {to left boundary $\longleftarrow$};
+				\node at (3, 0) [labelStyle] {$\downarrow$ \\ to bottom boundary};
+				\node at (11, 1) [labelStyle] {$\downarrow$ \\ to bottom boundary};
+				\node at (15, 0) [labelStyle] {$\downarrow$ \\ to bottom boundary};
+				\node at (7,-1) [labelStyle] {$\uparrow$ \\ input wire};
 				\node at (3,8.5) [labelStyle] {output 1};
 				\node at (15,8.5) [labelStyle] {output 2};
 			\end{tikzpicture}
@@ -720,7 +730,7 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 \section{Conclusion and discussion}
 	\todo
 
-\bibliographystyle{alpha}
+\bibliographystyle{alphaurl}
 \bibliography{../bib/bib}{}
 
 \begin{appendices}
@@ -920,10 +930,161 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 %	Recall the statement of Lemma \ref{mlLemma}:
 	\mlLemma*
 	
-	We prove this by looking at the change in the error when we change the value of one of the input variables; we show that if changing the variable's value does not change the value of the output of the circuit, then the change in the error is a combination of strings of $X$ errors that start and end at the bottom boundary (\ie a product of $X$ stabilizers) and strings of $Z$ errors that start and end at the left boundary (\ie a product of $Z$ stabilizers).
+	We prove this by looking at the change in the error when we change the value of one of the input variables. We show:
+	\begin{itemize}
+		\item If changing that variable's value does not change the value of the output of the circuit, then the change in the error is a combination of strings of $X$ errors that start and end at the bottom boundary (\ie a product of $X$ stabilizers) and strings of $Z$ errors that start and end at the left boundary (\ie a product of $Z$ stabilizers).
+		\item If changing that variable's value does change the output of the circuit, then the change in the error is a combination of strings of $X$ errors that start and end at the bottom boundary, strings of $Z$ errors that start and end at the left boundary, and a string of $X$ errors that starts at the bottom boundary and ends at the top boundary (\ie a \textbf{logical $\lx$ operation}).
+	\end{itemize}
 	
-	\todo copy proof from research journal and replace text with more figures
+	We analyze the change in the error at each gadget when we change the value of an input variable. We start with the input variable gadget. The change in the error when we change the value of that input variable is given in \figref{variableGadgetChange}; it is a string of $X$ errors that starts at the bottom boundary and continues upwards into the rest of the circuit.
+	
+	\begin{figure*}
+		\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+			\surfaceCodeCheckerboard{5}{5}{false}{false}{false}
+			
+			%% bottom 2 boundary stabilizers
+			\foreach \x in {0,2} {
+				\filldraw[draw=xStabColor,fill=xStabColor]
+				(\x, 0) arc (-180:0:0.5) -- cycle;
+			}
+			
+			%% change in error:
+			\foreach \y in {0,...,4} \node at (2, \y) [errorStyle] {X};
+			
+		\end{tikzpicture}
+		\caption{The change in the error for an input variable gadget that results when we change the value of that input variable.}\label{variableGadgetChange}
+	\end{figure*}
 
+	When that string of $X$ error changes propagates up into a FAN-OUT gadget, the resulting change in the error for that gadget is in \figref{fanoutGadgetChange}. This change in the error is a string of $X$ errors that starts at the bottom of the gadget (\ie comes from the bottom boundary) and goes to the bottom boundary, and a string of $Z$ errors that starts and ends at the left boundary, and 2 strings of $X$ errors that start at the bottom boundary and continue upwards to the rest of the circuit.
+	
+	\begin{figure*}
+		\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+			\surfaceCodeCheckerboard{19}{9}{false}{false}{false}
+			
+			%% input wire
+			\foreach \y in {0,1,2,4,6,7} \node at (7, \y) [errorStyle] {X};
+			\foreach \x in {8,9,10} \node at (\x, 7) [errorStyle] {X};
+			\foreach \y in {6,4,2} \node at (11, \y) [errorStyle] {X};
+			
+			%% Y's
+			\node at (3,3) [errorStyle] {Y};
+			\node at (7,3) [errorStyle] {Y};
+			\node at (11,3) [errorStyle] {Y};
+			\node at (15,3) [errorStyle] {Y};
+			\node at (3,5) [errorStyle] {Y};
+			\node at (7,5) [errorStyle] {Y};
+			\node at (11,5) [errorStyle] {Y};
+			\node at (15,5) [errorStyle] {Y};
+			
+			%% output wire 1
+			\foreach \y in {1,2,4,6,7,8} \node at (3, \y) [errorStyle] {X};
+			
+			%% output wire 2
+			\foreach \y in {1,2,4,6,7,8} \node at (15, \y) [errorStyle] {X};
+			
+			%% other Z strings to boundary
+			\foreach \x in {1,2,4,5,6,8,9,10,12,13,14,16} \node at (\x, 3) [errorStyle] {Z};
+			\node at (17,4) [errorStyle] {Z};
+			\foreach \x in {17,16,14,13,12,10,9,8,6,5,4,2,1} \node at (\x, 5) [errorStyle] {Z};
+			
+			%% string labels
+			
+			\node at (-2.2, 3) [labelStyle] {to left boundary $\longleftarrow$};
+			\node at (-2.2, 5) [labelStyle] {to left boundary $\longleftarrow$};
+			\node at (3, 0) [labelStyle] {$\downarrow$ \\ to bottom boundary};
+			\node at (11, 1) [labelStyle] {$\downarrow$ \\ to bottom boundary};
+			\node at (15, 0) [labelStyle] {$\downarrow$ \\ to bottom boundary};
+			\node at (7,-1) [labelStyle] {$\uparrow$ \\ input wire};
+			\node at (3,8.5) [labelStyle] {output 1};
+			\node at (15,8.5) [labelStyle] {output 2};
+		\end{tikzpicture}
+		\caption{The change in the error for a FAN-OUT gadget that results when its input is changed.}\label{fanoutGadgetChange}
+	\end{figure*}
+
+	The NOT gadget is similarly trivial. When its input is changed, the change in the error for that gadget is a string of $X$ errors that starts at the bottom of that gadget (\ie comes from the bottom boundary) and continues upwards to the rest of the circuit. The AND gadget, however, has more complicated behavior when one or both of its inputs is changed, and it requires case analysis. We consider the case when its left input variable is changed; essentially the same argument applies if its right input variable is changed. This case breaks down into 2 sub-cases---the case when the right input variable is true, and the case when the right input variable is false. If both inputs are changed, the resulting change in the error for this gadget is the combination of error changes that would happen if the left input were changed then the right input were changed.
+	\subsection{Case 1: left input variables is changed, right input variable is true}
+		\begin{figure}
+			\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+				\andGadget
+			\end{tikzpicture}
+			\caption{The change in the error for an AND gadget that results when its left input variable is changed and its right input variable is true.}\label{andGadgetChangeTrue}
+			\todo
+		\end{figure}
+		\figref{andGadgetChangeTrue} shows the change in the error for an AND gadget when the left input's value is changed and the right input is true. This change in the error is a combination of:
+		\begin{itemize}
+			\item An $X$ string that starts at the left input (\ie comes from the bottom boundary) and ends at the bottom boundary.
+			\item A $Z$ string that starts and ends at the left boundary.
+			\item An $X$ string that starts at the bottom boundary, comes up to the ``convert to $X$ string'' gadget, and continues up the output wire to the rest of the circuit.
+		\end{itemize}
+		This change does affect the output of this AND gadget. Note that the extra possible $X$ and $Z$ strings coming out of the ``convert to $Z$ string'' gadget were implicit, and were not drawn on the original AND gadget (\figref{andGadget}) for clarity.
+	\subsection{Case 2: left input variables is changed, right input variable is false}
+		\begin{figure}
+			\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+				\andGadget
+				
+				%%%%% upper left Z string to boundary
+				\node at (12,20) [errorStyle] {Z};
+				\node at (11,21) [errorStyle] {Z};
+				\node at (10,22) [errorStyle] {Z};
+				\node at (9,23) [errorStyle] {Z};
+				\foreach \x in {8,7,6} \node at (\x,23) [errorStyle] {Z};
+				
+				%%%%% input wire 1
+				\foreach \y in {0,...,4}  \node at (3, \y) [errorStyle] {X};
+				\node at (3, 5) [errorStyle] {Y};
+				\node at (3, 6) [errorStyle] {X};
+				\node at (3, 7) [errorStyle] {Y};
+				\foreach \y in {8,9} \node at (3, \y) [errorStyle] {X};
+				
+				%% X string turns right
+				\foreach \x in {4,...,9} \node at (\x, 9) [errorStyle] {X};
+				\foreach \y in {10,11,12} \node at (10,\y) [errorStyle] {X};
+				\node at (10,13) [errorStyle] {Y};
+				\foreach \y in {14,15} \node at (10,\y) [errorStyle] {Z};
+				\node at (10,16) [errorStyle] {Y};
+				\node at (10,17) [errorStyle] {Z};
+				\node at (11,18) [errorStyle] {Z};
+				\node at (12,19) [errorStyle] {Z};
+				
+				%% X string from left convert to z string gadget to bottom boundary
+				\foreach \x in {9,8} \node at (\x,13) [errorStyle] {X};
+				\foreach \y in {14,15} \node at (7,\y) [errorStyle] {X};
+				\foreach \x in {8,9} \node at (\x,16) [errorStyle] {X};
+				\node at (11,16) [errorStyle] {X};
+				\node at (12,15) [errorStyle] {X};
+				\foreach \y in {14,...,8} \node at (12,\y) [errorStyle] {X};
+				\node at (12,6) [errorStyle] {X};
+				\foreach \y in {4,...,1} \node at (12,\y) [errorStyle] {X};
+				
+				%% left zigzagging Z string
+				\foreach \x in {9,...,2} \node at (\x, 12) [errorStyle] {Z};
+				\foreach \y in {11,...,7} \node at (1,\y) [errorStyle] {Z};
+				\node at (2,7) [errorStyle] {Z};
+				\foreach \x in {4,...,11} \node at (\x,7) [errorStyle] {Z};
+				\node at (12,7) [errorStyle] {Y};
+				\foreach \x in {13,...,25} \node at (\x,7) [errorStyle] {Z};
+				\node at (26, 6) [errorStyle] {Z};
+				\foreach \x in {26,...,13} \node at (\x,5) [errorStyle] {Z};
+				\node at (12,5) [errorStyle] {Y};
+				\foreach \x in {11,...,4} \node at (\x,5) [errorStyle] {Z};
+				\foreach \x in {2,1} \node at (\x,5) [errorStyle] {Z};
+			\end{tikzpicture}
+			\caption{The change in the error for an AND gadget that results when its left input variable is changed and its right input variable is false.}\label{andGadgetChangeFalse}
+		\end{figure}
+		\figref{andGadgetChangeFalse} shows the change in the error for an AND gadget when the left input's value is changed and the right input is false. This change in the error is a combination of an $X$ string that starts at the left input (\ie comes from the bottom boundary) and ends at the bottom boundary, and a $Z$ string that starts and ends at the left boundary. This change does not affect the output of this AND gadget.
+	\subsection{Putting it all together: change in the error for the whole circuit}
+		Now that we have seen how all the gadgets change their error when their inputs are changed, we can consider the change in the error for the entire circuit (ie, all gadgets) if we change the value of one variable. If this change \textbf{does not} change the value of the output wire, then the total change in the error is a combination of:
+		\begin{itemize}
+			\item Many strings of $X$ errors that start and end bottom boundary, \ie a product of $X$ stabilizers.
+			\item Many strings of $Z$ errors that start and end left boundary, \ie a product of $Z$ stabilizers.
+		\end{itemize}
+		If this change \textbf{does} change the value of the output wire, then the total change in the error is a combination of:
+		\begin{itemize}
+			\item Many strings of $X$ errors that start and end bottom boundary, \ie a product of $X$ stabilizers.
+			\item Many strings of $Z$ errors that start and end left boundary, \ie a product of $Z$ stabilizers.
+			\item A string of $X$ errors that starts at the bottom boundary and ends at the top boundary, \ie a \textbf{logical $\lx$ operator}.
+		\end{itemize}
+		This proves Lemma \ref{mlLemma}.	
 \end{appendices}
 
 \end{document}
