@@ -3,44 +3,44 @@ Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: decodingHard.aux
 The style file: alpha.bst
 Database file #1: ../bib/bib.bib
-You've used 12 entries,
+You've used 13 entries,
             2543 wiz_defined-function locations,
-            654 strings with 6876 characters,
-and the built_in function-call counts, 5215 in all, are:
-= -- 534
-> -- 246
+            660 strings with 6999 characters,
+and the built_in function-call counts, 5541 in all, are:
+= -- 563
+> -- 265
 < -- 3
-+ -- 84
-- -- 83
-* -- 415
-:= -- 869
-add.period$ -- 37
-call.type$ -- 12
-change.case$ -- 77
-chr.to.int$ -- 12
-cite$ -- 12
-duplicate$ -- 182
-empty$ -- 373
-format.name$ -- 96
-if$ -- 1047
++ -- 90
+- -- 89
+* -- 434
+:= -- 926
+add.period$ -- 40
+call.type$ -- 13
+change.case$ -- 82
+chr.to.int$ -- 13
+cite$ -- 13
+duplicate$ -- 197
+empty$ -- 398
+format.name$ -- 103
+if$ -- 1113
 int.to.chr$ -- 1
 int.to.str$ -- 0
-missing$ -- 12
-newline$ -- 64
-num.names$ -- 36
-pop$ -- 48
+missing$ -- 14
+newline$ -- 69
+num.names$ -- 39
+pop$ -- 57
 preamble$ -- 1
-purify$ -- 89
+purify$ -- 96
 quote$ -- 0
-skip$ -- 154
+skip$ -- 166
 stack$ -- 0
-substring$ -- 373
-swap$ -- 22
+substring$ -- 380
+swap$ -- 23
 text.length$ -- 3
 text.prefix$ -- 2
 top$ -- 0
-type$ -- 96
+type$ -- 100
 warning$ -- 0
-while$ -- 55
-width$ -- 17
-write$ -- 160
+while$ -- 58
+width$ -- 18
+write$ -- 172

@@ -1,6 +1,11 @@
 \newcommand{\etalchar}[1]{$^{#1}$}
 \begin{thebibliography}{BMVT78}
 
+\bibitem[AB09]{AroraBarak}
+Sanjeev Arora and Boaz Barak.
+\newblock {\em Computational complexity: a modern approach}.
+\newblock Cambridge University Press, 2009.
+
 \bibitem[BAO{\etalchar{+}}12]{topologicalCodesDepolarizationResilience}
 H{\'e}ctor Bombin, Ruben~S Andrist, Masayuki Ohzeki, Helmut~G Katzgraber, and
   Miguel~A Martin-Delgado.
