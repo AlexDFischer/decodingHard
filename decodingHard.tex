@@ -127,7 +127,7 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 
 \node at (12.5, 19.5) {$-1$};
 
-%%%%% important y1
+%%%%% y1
 \node at (12,21) [noiseStyle] {Y};
 
 %%%%% output wire
@@ -138,7 +138,7 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 
 \node [labelStyle] at (12, 26.5) {output wire};
 
-%%%%% input wire 1: branch 1 to important y1
+%%%%% input wire 1: branch 1 to y1
 \node [labelStyle] at (3, -0.5) {input 1};
 \foreach \y in {0,1,2}  \node at (3, \y) [noiseStyle] {X};
 \node at (3, 3) [noiseStyle] {X,Z};
@@ -152,7 +152,7 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 \foreach \x in {4,...,10} \node at (\x, 21) [noiseStyle] {X};
 \node at (11,21) [noiseStyle] {X,Z};
 
-%%%%% input wire 1: branch 2  from important x1 to convert to z string gadget
+%%%%% input wire 1: branch 2  from x1 to convert to z string gadget
 %%%%% including z string that comes out left of that gadget and zigzags
 \draw[draw=black,line width=1pt] (6.5, 11.5) rectangle ++(5, 6);
 \node [labelStyle] at (7, 18.3) {this is a convert to \\ $Z$ string gadget};
@@ -205,7 +205,7 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 \foreach \x in {8,7,6} \node at (\x,23) [noiseStyle] {Z};
 \node [labelStyle] at (2.8, 23) {to left boundary $\longleftarrow$};
 
-%%%%% input wire 2: branch 1 to important y1
+%%%%% input wire 2: branch 1 to y1
 \node [labelStyle] at (24, -0.5) {input 2};
 \foreach \y in {0,1,2}  \node at (24, \y) [noiseStyle] {X};
 \node at (24, 3) [noiseStyle] {X,Y};
@@ -218,7 +218,7 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 \foreach \y in {14,...,21} \node at (24, \y) [noiseStyle] {X};
 \foreach \x in {23,...,13} \node at (\x, 21) [noiseStyle] {X};
 
-%%%%% input wire 2: branch 2  from important x2 to convert to z string gadget
+%%%%% input wire 2: branch 2  from x2 to convert to z string gadget
 %%%%% including z string that comes out right of that gadget and zigzags
 \draw[draw=black,line width=1pt] (14.5, 12.5) rectangle ++(5, 6);
 \node [labelStyle] at (20, 19.3) {this is a convert to \\ $Z$ string gadget};
@@ -685,7 +685,7 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 		All errors corresponding to satisfying assignments of the circuit are equivalent up to stabilizers, and are thus in the same coset $C$. All errors corresponding to unsatisfying assignments of the circuit are in the coset $\lx C$, where $\lx$ is a logical $X$ operator.
 	\end{restatable}
 
-	With this lemma, we can now prove Theorem \ref{mlHardTheorem}.
+	Using this lemma, we can now prove Theorem \ref{mlHardTheorem}.
 	\begin{proof}
 		Let the number of satisfying assignments of the boolean formula be $a$, and let the number of unsatisfying assignments of the formula be $b$. Note that $b=2^n-a$, where $n$ is the number of variables in the circuit. Lemma \ref{mlLemma} tells us that the coset of errors with maximum likelihood is $C$ iff $qra\geq q(1-r)b$. This is equivalent to
 		\begin{align*}
@@ -732,6 +732,8 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 
 \bibliographystyle{alphaurl}
 \bibliography{../bib/bib}{}
+
+\pagebreak
 
 \begin{appendices}
 
@@ -892,13 +894,13 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 		
 		Z3 has a $Z$ error implies XZ3 has a $Z$ error. Follow this string of possible $Z$ errors and you see that this implies that location XZ4 has a $Z$ error. But we already showed that XZ4 has to have an $X$ error. That means \textbf{this case is impossible}.
 		
-		I would like to point out that that location XZ4 can have an $X$ error, or a $Z$ error, but not a $Y$ error. This is an example of explicitly non-independent $X$ and $Z$ errors, which is an essential ingredient in this reduction. It also means the known decoders do not always perform optimally on these types of error models.
-	\subsection{Case 2: of those 3 possible $Z$ errors, only location Z1 has a $Z$ error}.
-		In order to get a $+1$ measurement result for the $X$ stabilizer that is above and left of the stabilizer that was measured to be $-1$, we need either location Y1 to have a $Y$ error, or XZ1 to have a $Z$ error (but not both). I consider these 2 sub-cases separately.
+		Note that location XZ4 can have an $X$ error, or a $Z$ error, but not a $Y$ error. This is an example of explicitly non-independent $X$ and $Z$ errors, which is an essential ingredient in this reduction. It also means the known decoders do not always perform optimally on these types of error models.
+	\subsection{Case 2: of those 3 possible $Z$ errors, only location Z1 has a $Z$ error}
+		In order to get a $+1$ measurement result for the $X$ stabilizer that is above and left of the stabilizer that was measured to be $-1$, we need either location Y1 to have a $Y$ error, or XZ1 to have a $Z$ error (but not both). We consider these 2 sub-cases separately.
 	\subsection{Case 2a: location Z1 has a $Z$ error, and XZ1 has a $Z$ error}
 		The string of $Z$ errors that starts at Z1 propagates up and left through location XZ1, to the $Z$ boundary. Location Y1 cannot have a $Y$ error, else the stabilizer up and left of the stabilizer that was measured to be $-1$ would not have been measured $+1$. This means there cannot be a string of $Z$ errors coming out above location Y1, which means the output wire is false.
 		
-		I claim both the input wires have to be false. I prove this by contradiction, for each wire.
+		We claim both the input wires have to be false. We prove this by contradiction, for each wire.
 		
 		If input 1 is true, then location X1 has an $X$ error. That error string can propagate up or right from location X1. If that error string propagates right, then location Z2 has $Z$ error---a contradiction. If that error string propagates up, then location XZ1 has an $X$ error---a contradiction. Thus input 1 is false.
 		
@@ -916,9 +918,9 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 	\subsection{Case 3: of those 3 possible $Z$ errors, only location Z2 has a $Z$ error}		
 		The $Z$ string propagating down and left from location Z2 means there needs to be a $Z$ string propagating through location XZ2, all the way to location XZ5, then to the $Z$ boundary. In particular both locations XZ2 and XZ5 have $Z$ errors. It also means there needs to be an $X$ string propagating down and left to location X1. From there, that error string can propagate up or down. If it propagates up, it means location XZ2 has has an $X$ error, which is a contradiction. Thus the error string propagates down from there, which means the input 1 wire has $X$ errors and is true.
 		
-		I claim the input 2 wire has to not have $X$ errors and thus be false. If it did have $X$ errors, location XZ5 would have an $X$ error---which is a contradiction.
+		We claim the input 2 wire has to not have $X$ errors and thus be false. If it did have $X$ errors, location XZ5 would have an $X$ error---which is a contradiction.
 		
-		I claim the output wire has to not have $X$ errors and thus be false. If it did have $X$ errors, then location Y1 would have a $Y$ error, which means there would be a string of $X$ errors propagating left from location Y1. This means location XZ2 would have an $X$ error---a contradiction.
+		We claim the output wire has to not have $X$ errors and thus be false. If it did have $X$ errors, then location Y1 would have a $Y$ error, which means there would be a string of $X$ errors propagating left from location Y1. This means location XZ2 would have an $X$ error---a contradiction.
 		
 		Thus in this case 3, the only satisfying assignment has input 1 true, input 2 false, and the output wire false.
 	\subsection{Case 4: of those 3 possible $Z$ errors, only location Z3 has a $Z$ error}
@@ -1002,22 +1004,7 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 	\end{figure*}
 
 	The NOT gadget is similarly trivial. When its input is changed, the change in the error for that gadget is a string of $X$ errors that starts at the bottom of that gadget (\ie comes from the bottom boundary) and continues upwards to the rest of the circuit. The AND gadget, however, has more complicated behavior when one or both of its inputs is changed, and it requires case analysis. We consider the case when its left input variable is changed; essentially the same argument applies if its right input variable is changed. This case breaks down into 2 sub-cases---the case when the right input variable is true, and the case when the right input variable is false. If both inputs are changed, the resulting change in the error for this gadget is the combination of error changes that would happen if the left input were changed then the right input were changed.
-	\subsection{Case 1: left input variables is changed, right input variable is true}
-		\begin{figure}
-			\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
-				\andGadget
-			\end{tikzpicture}
-			\caption{The change in the error for an AND gadget that results when its left input variable is changed and its right input variable is true.}\label{andGadgetChangeTrue}
-			\todo
-		\end{figure}
-		\figref{andGadgetChangeTrue} shows the change in the error for an AND gadget when the left input's value is changed and the right input is true. This change in the error is a combination of:
-		\begin{itemize}
-			\item An $X$ string that starts at the left input (\ie comes from the bottom boundary) and ends at the bottom boundary.
-			\item A $Z$ string that starts and ends at the left boundary.
-			\item An $X$ string that starts at the bottom boundary, comes up to the ``convert to $X$ string'' gadget, and continues up the output wire to the rest of the circuit.
-		\end{itemize}
-		This change does affect the output of this AND gadget. Note that the extra possible $X$ and $Z$ strings coming out of the ``convert to $Z$ string'' gadget were implicit, and were not drawn on the original AND gadget (\figref{andGadget}) for clarity.
-	\subsection{Case 2: left input variables is changed, right input variable is false}
+	\subsection{Case 1: left input variables is changed, right input variable is false}
 		\begin{figure}
 			\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
 				\andGadget
@@ -1069,10 +1056,75 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 				\foreach \x in {11,...,4} \node at (\x,5) [errorStyle] {Z};
 				\foreach \x in {2,1} \node at (\x,5) [errorStyle] {Z};
 			\end{tikzpicture}
-			\caption{The change in the error for an AND gadget that results when its left input variable is changed and its right input variable is false.}\label{andGadgetChangeFalse}
+			\caption{The change in the error for an AND gadget that results when its left input variable is changed and its right input variable is false.  This error displayed is the difference between the errors in \figref{andGadgetFF} and \figref{andGadgetTF}.}\label{andGadgetChangeFalse}
 		\end{figure}
-		\figref{andGadgetChangeFalse} shows the change in the error for an AND gadget when the left input's value is changed and the right input is false. This change in the error is a combination of an $X$ string that starts at the left input (\ie comes from the bottom boundary) and ends at the bottom boundary, and a $Z$ string that starts and ends at the left boundary. This change does not affect the output of this AND gadget.
+		\figref{andGadgetChangeFalse} shows the change in the error for an AND gadget when the left input's value is changed and the right input is false.  This is the operation that would have to be applied to change between the error in \figref{andGadgetFF} and \figref{andGadgetTF}, up to a global phase. This change in the error is a combination of an $X$ string that starts at the left input (\ie comes from the bottom boundary) and ends at the bottom boundary, and a $Z$ string that starts and ends at the left boundary. This change does not affect the output of this AND gadget.
+	\subsection{Case 2: left input variables is changed, right input variable is true}
+		\begin{figure}
+			\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+				\andGadget
+				
+				%%%%% y1
+				\node at (12,21) [errorStyle] {Y};
+				
+				%%%%% input wire 1 to y1
+				\foreach \y in {0,1,2}  \node at (3, \y) [errorStyle] {X};
+				\node at (3, 3) [errorStyle] {Y};
+				\foreach \y in {4,...,21} \node at (3, \y) [errorStyle] {X};
+				\foreach \x in {4,...,11} \node at (\x, 21) [errorStyle] {X};
+				
+				%%%%% output wire
+				\foreach \y in {20,22,23} \node at (12,\y) [errorStyle] {Z};
+				\foreach \y in {25,26} \node at (12,\y) [errorStyle] {X};
+				
+				% the following 2 nodes don't have the style errorStyle, but rather that style with a smaller font, because the large font looks obnoxious
+				\node [errorStyle,font=\sffamily] at (5, 24) {Z string to left boundary $\longleftarrow$};
+				\node [errorStyle,font=\sffamily] at (19.5, 24) {$\searrow$ X string to bottom boundary};
+				
+				%%%%% input wire 2: branch 1 to y1
+				\foreach \y in {9,...,12} \node at (24, \y) [errorStyle] {X};
+				\node at (24, 13) [errorStyle] {Y};
+				\foreach \y in {14,...,21} \node at (24, \y) [errorStyle] {X};
+				\foreach \x in {23,...,13} \node at (\x, 21) [errorStyle] {X};
+				
+				%%%%% input wire 2: branch 2 from x2 to convert to z string gadget
+				%%%%% including z string that comes out right of that gadget and zigzags
+				\foreach \x in {23,...,16} \node at (\x, 9) [errorStyle] {X};
+				\foreach \y in {10,...,13} \node at (16, \y) [errorStyle] {X};
+				\node at (16, 14) [errorStyle] {Y};
+				\foreach \y in {15,16} \node at (16, \y) [errorStyle] {Z};
+				\node at (16, 17) [errorStyle] {Y};
+				\foreach \y in {18,19,20} \node at (16, \y) [errorStyle] {Z};
+				\foreach \x in {15,14,13} \node at (\x, 20) [errorStyle] {Z};
+				
+				\foreach \x in {17,...,23} \node at (\x, 13) [errorStyle] {Z};
+				\foreach \x in {25,26,27} \node at (\x, 13) [errorStyle] {Z};
+				\foreach \y in {12,...,3} \node at (28, \y) [errorStyle] {Z};
+				\foreach \x in {27,...,15} \node at (\x, 3) [errorStyle] {Z};
+				\node at (14, 3) [errorStyle] {Y};
+				\foreach \x in {13,...,4} \node at (\x, 3) [errorStyle] {Z};
+				\foreach \x in {2,1} \node at (\x, 3) [errorStyle] {Z};
+				
+				\foreach \x in {17,18} \node at (\x, 14) [errorStyle] {X};
+				\foreach \y in {15,16} \node at (19,\y) [errorStyle] {X};
+				\foreach \x in {18,17} \node at (\x, 17) [errorStyle] {X};
+				\node at (15, 17) [errorStyle] {X};
+				\foreach \y in {16,...,4} \node at (14,\y) [errorStyle] {X};
+				\foreach \y in {2,1} \node at (14,\y) [errorStyle] {X};
+				
+			\end{tikzpicture}
+			\caption{The change in the error for an AND gadget that results when its left input variable is changed and its right input variable is true. This error displayed is the difference between the errors in \figref{andGadgetFT} and \figref{andGadgetTT}. The extra possible $X$ and $Z$ error strings coming out of the ``convert to $X$ string'' gadget (defined in \figref{xzConvertGadget}) were implicit, and were not drawn on the original AND gadget (\figref{andGadget}) for clarity.}\label{andGadgetChangeTrue}
+		\end{figure}
+		\figref{andGadgetChangeTrue} shows the change in the error for an AND gadget when the left input's value is changed and the right input is true. This is the operation that would have to be applied to change between the error in \figref{andGadgetFT} and \figref{andGadgetTT}, up to a global phase. This change in the error is a combination of:
+		\begin{itemize}
+			\item An $X$ string that starts at the left input (\ie comes from the bottom boundary) and ends at the bottom boundary.
+			\item A $Z$ string that starts and ends at the left boundary.
+			\item An $X$ string that starts at the bottom boundary, comes up to the ``convert to $X$ string'' gadget, and continues up the output wire to the rest of the circuit.
+		\end{itemize}
+		This change does affect the output of this AND gadget. Note that the extra possible $X$ and $Z$ error strings coming out of the ``convert to $Z$ string'' gadget were implicit, and were not drawn on the original AND gadget (\figref{andGadget}) for clarity.
 	\subsection{Putting it all together: change in the error for the whole circuit}
+		Essentially the same argument holds if the right input variable of the AND gadget is changed instead of the left: then, the change in the error is strings of $X$ and $Z$ errors starting and ending at the same boundary, plus an $X$ string starting at the bottom boundary and ending at the output of the gadget iff the output of the gadget is changed. If both input variables of the AND gadget are changed, we can equivalently think of that as changing the left input variable and then the right input variable. Then the same result holds: the difference between those 2 errors is strings of $X$ and $Z$ errors starting and ending at the same boundary, plus an $X$ string starting at the bottom boundary and ending at the output of the gadget iff the output of the gadget is changed.
+		
 		Now that we have seen how all the gadgets change their error when their inputs are changed, we can consider the change in the error for the entire circuit (ie, all gadgets) if we change the value of one variable. If this change \textbf{does not} change the value of the output wire, then the total change in the error is a combination of:
 		\begin{itemize}
 			\item Many strings of $X$ errors that start and end bottom boundary, \ie a product of $X$ stabilizers.
