@@ -9,12 +9,12 @@
 \contentsline {subsection}{\numberline {3.2}Wire crossing gadget}{7}{subsection.3.2}%
 \contentsline {subsection}{\numberline {3.3}FAN-OUT gadget}{7}{subsection.3.3}%
 \contentsline {subsection}{\numberline {3.4}NOT gadget}{7}{subsection.3.4}%
-\contentsline {subsection}{\numberline {3.5}AND gadget}{7}{subsection.3.5}%
-\contentsline {subsection}{\numberline {3.6}Putting it all together: spacing between the gadgets}{9}{subsection.3.6}%
-\contentsline {subsection}{\numberline {3.7}Hardness of approximate MPE decoding}{9}{subsection.3.7}%
-\contentsline {section}{\numberline {4}Reduction from \#SAT to Maximum Likelihood (ML) decoding}{9}{section.4}%
+\contentsline {subsection}{\numberline {3.5}AND gadget}{8}{subsection.3.5}%
+\contentsline {subsection}{\numberline {3.6}Putting it all together: spacing between the gadgets}{8}{subsection.3.6}%
+\contentsline {subsection}{\numberline {3.7}Hardness of approximate MPE decoding}{8}{subsection.3.7}%
+\contentsline {section}{\numberline {4}Reduction from \#SAT to Maximum Likelihood (ML) decoding}{10}{section.4}%
 \contentsline {subsection}{\numberline {4.1}Hardness of approximate ML decoding}{11}{subsection.4.1}%
-\contentsline {section}{\numberline {5}Hardness of decoding with more regular noise models}{11}{section.5}%
+\contentsline {section}{\numberline {5}Hardness of decoding with more regular noise models}{12}{section.5}%
 \contentsline {section}{\numberline {6}Conclusion and discussion}{12}{section.6}%
 \contentsline {section}{\numberline {A}Case analysis of the AND gadget}{14}{appendix.1.A}%
 \contentsline {subsection}{\numberline {A.1}Case 1: all 3 locations have $Z$ errors}{14}{subsection.1.A.1}%

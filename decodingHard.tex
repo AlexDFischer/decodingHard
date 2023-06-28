@@ -259,18 +259,19 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 %% make sections/subsections numbe like 1.a
 %\renewcommand{\thesubsection}{\thesection.\alph{subsection}}
 
-\title{The hardness of decoding the surface code with biased Pauli noise}
+\title{Hardness of decoding the surface code with general Pauli noise}
 \author{Alex Fischer, Akimasa Miyake}
 
 \begin{document}
 \maketitle
 
 \section*{Abstract}
-	\todo
+	Consider the problem of decoding the surface code where the noise model is Pauli noise with a different set of probabilities $p_X$, $p_Y$, $p_Z$ of Pauli errors assigned to each qubit. We prove computational hardness results for several decoding problems under this simple but general class of noise models. Specifically, we show that Maximum Probability Error (MPE) decoding is NP-hard, and Maximum Likelihood (ML) decoding is \#P-hard. We reduce directly from SAT for MPE decoding, and from \#SAT for ML decoding, by constructing a noise model that simulates a boolean formula. We also give hardness of approximation results for MPE and ML decoding.
 
 \tableofcontents
 
 \section{Introduction}
+	The surface code\cite{kitaevToricCode} is one of the most promising candidates for a quantum error correcting code on which to do large scale fault-tolerant quantum computation.
 	\todo
 	\subsection{Overview of results}
 		\todo

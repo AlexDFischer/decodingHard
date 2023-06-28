@@ -73,6 +73,12 @@ Mark Jerrum and Alistair Sinclair.
 \newblock URL:
   \url{https://www.math.cmu.edu/~af1p/Teaching/MCC17/Papers/JSIsing.pdf}.
 
+\bibitem[Kit03]{kitaevToricCode}
+A~Yu Kitaev.
+\newblock Fault-tolerant quantum computation by anyons.
+\newblock {\em Annals of physics}, 303(1):2--30, 2003.
+\newblock URL: \url{https://arxiv.org/abs/quant-ph/9707021}.
+
 \bibitem[KL12]{hardnessDecodingDepolarizingKuoLu12}
 Kao-Yueh Kuo and Chung-Chin Lu.
 \newblock On the hardness of decoding quantum stabilizer codes under the
