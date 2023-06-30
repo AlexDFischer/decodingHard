@@ -157,6 +157,12 @@ Leslie~G Valiant.
 \newblock URL:
   \url{https://www.sciencedirect.com/science/article/pii/0304397579900446}.
 
+\bibitem[WL12]{wootton2012samplingDecoderSurfaceCode}
+James~R Wootton and Daniel Loss.
+\newblock High threshold error correction for the surface code.
+\newblock {\em Physical review letters}, 109(16):160503, 2012.
+\newblock URL: \url{https://arxiv.org/abs/1202.4316}.
+
 \bibitem[YL22]{yuan2022modifiedMatching}
 Yaping Yuan and Chung-Chin Lu.
 \newblock A modified mwpm decoding algorithm for quantum surface codes over
