@@ -13,6 +13,12 @@ H{\'e}ctor Bombin, Ruben~S Andrist, Masayuki Ohzeki, Helmut~G Katzgraber, and
 \newblock {\em Physical Review X}, 2(2):021004, 2012.
 \newblock URL: \url{https://arxiv.org/abs/1202.1852}.
 
+\bibitem[BK98]{surfaceCodeBoundaryBravyiKitaev}
+Sergey~B Bravyi and A~Yu Kitaev.
+\newblock Quantum codes on a lattice with boundary.
+\newblock {\em arXiv preprint quant-ph/9811052}, 1998.
+\newblock URL: \url{https://arxiv.org/abs/quant-ph/9811052}.
+
 \bibitem[BMVT78]{classicalDecodingHard78}
 Elwyn Berlekamp, Robert McEliece, and Henk Van~Tilborg.
 \newblock On the inherent intractability of certain coding problems (corresp.).
@@ -53,11 +59,30 @@ Austin~G Fowler, Matteo Mariantoni, John~M Martinis, and Andrew~N Cleland.
 \newblock {\em Physical Review A}, 86(3):032324, 2012.
 \newblock URL: \url{https://arxiv.org/abs/1208.0928}.
 
+\bibitem[GCS17]{gambetta2015surfaceCodeSuperconducting}
+Jay~M Gambetta, Jerry~M Chow, and Matthias Steffen.
+\newblock Building logical qubits in a superconducting quantum computing
+  system.
+\newblock {\em npj quantum information}, 3(1):2, 2017.
+\newblock URL: \url{https://arxiv.org/abs/1510.04375}.
+
+\bibitem[goo23]{google2023suppressing}
+Suppressing quantum errors by scaling a surface code logical qubit.
+\newblock {\em Nature}, 614(7949):676--681, 2023.
+\newblock URL: \url{https://www.nature.com/articles/s41586-022-05434-1}.
+
 \bibitem[HLG11]{npHardnessDecodingQuantumHsiehLeGall11}
 Min-Hsiu Hsieh and Fran{\c{c}}ois Le~Gall.
 \newblock Np-hardness of decoding quantum error-correction codes.
 \newblock {\em Physical Review A}, 83(5):052331, 2011.
 \newblock URL: \url{https://arxiv.org/abs/1009.1319}.
+
+\bibitem[HPH{\etalchar{+}}15]{hill2015surfaceCodeSilicon}
+Charles~D Hill, Eldad Peretz, Samuel~J Hile, Matthew~G House, Martin Fuechsle,
+  Sven Rogge, Michelle~Y Simmons, and Lloyd~CL Hollenberg.
+\newblock A surface code quantum computer in silicon.
+\newblock {\em Science advances}, 1(9):e1500707, 2015.
+\newblock URL: \url{https://www.science.org/doi/full/10.1126/sciadv.1500707}.
 
 \bibitem[IP15]{hardnessStabilizerCodesIyerPoulin15}
 Pavithran Iyer and David Poulin.
@@ -73,12 +98,6 @@ Mark Jerrum and Alistair Sinclair.
 \newblock URL:
   \url{https://www.math.cmu.edu/~af1p/Teaching/MCC17/Papers/JSIsing.pdf}.
 
-\bibitem[Kit03]{kitaevToricCode}
-A~Yu Kitaev.
-\newblock Fault-tolerant quantum computation by anyons.
-\newblock {\em Annals of physics}, 303(1):2--30, 2003.
-\newblock URL: \url{https://arxiv.org/abs/quant-ph/9707021}.
-
 \bibitem[KL12]{hardnessDecodingDepolarizingKuoLu12}
 Kao-Yueh Kuo and Chung-Chin Lu.
 \newblock On the hardness of decoding quantum stabilizer codes under the
@@ -86,6 +105,22 @@ Kao-Yueh Kuo and Chung-Chin Lu.
 \newblock In {\em 2012 International Symposium on Information Theory and its
   Applications}, pages 208--211. IEEE, 2012.
 \newblock URL: \url{https://arxiv.org/abs/1306.5173}.
+
+\bibitem[KLR{\etalchar{+}}22]{firstSurfaceCodeExperiment21}
+Sebastian Krinner, Nathan Lacroix, Ants Remm, Agustin Di~Paolo, Elie Genois,
+  Catherine Leroux, Christoph Hellings, Stefania Lazar, Francois Swiadek,
+  Johannes Herrmann, et~al.
+\newblock Realizing repeated quantum error correction in a distance-three
+  surface code.
+\newblock {\em Nature}, 605(7911):669--674, 2022.
+\newblock URL: \url{https://arxiv.org/abs/2112.03708}.
+
+\bibitem[ONR{\etalchar{+}}16]{ogorman2014surfaceCodeSilicon}
+Joe O’Gorman, Naomi~H Nickerson, Philipp Ross, John~JL Morton, and Simon~C
+  Benjamin.
+\newblock A silicon-based surface code quantum computer.
+\newblock {\em npj Quantum Information}, 2(1):1--14, 2016.
+\newblock URL: \url{https://arxiv.org/abs/1406.5149}.
 
 \bibitem[Rot96]{hardApproxCounting}
 Dan Roth.
@@ -100,5 +135,13 @@ Leslie~G Valiant.
 \newblock {\em Theoretical computer science}, 8(2):189--201, 1979.
 \newblock URL:
   \url{https://www.sciencedirect.com/science/article/pii/0304397579900446}.
+
+\bibitem[ZYH{\etalchar{+}}22]{ZuchongzhiSurfaceCodeExperiment21}
+Youwei Zhao, Yangsen Ye, He-Liang Huang, Yiming Zhang, Dachao Wu, Huijie Guan,
+  Qingling Zhu, Zuolin Wei, Tan He, Sirui Cao, et~al.
+\newblock Realization of an error-correcting surface code with superconducting
+  qubits.
+\newblock {\em Physical Review Letters}, 129(3):030501, 2022.
+\newblock URL: \url{https://arxiv.org/abs/2112.13505}.
 
 \end{thebibliography}

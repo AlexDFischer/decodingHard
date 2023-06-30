@@ -61,7 +61,8 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 % 1st argument: width (integer)
 % 2nd argument: height (integer)
 % 3rd argument: whether to draw black lines (boolean)
-% 4th argument: whether to draw boundary operators (boolean)
+% 4th argument: whether to draw qubits as dots (boolean)
+% 5th argument: whether to draw boundary operators (boolean)
 \newcommand{\surfaceCodeCheckerboard}[5]{
 	%% draw square stabilizers
 	\foreach \x in {2,...,#1} {
@@ -259,7 +260,7 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 %% make sections/subsections numbe like 1.a
 %\renewcommand{\thesubsection}{\thesection.\alph{subsection}}
 
-\title{Hardness of decoding the surface code with general Pauli noise}
+\title{Hardness results for decoding the surface code with Pauli noise}
 \author{Alex Fischer, Akimasa Miyake}
 
 \begin{document}
@@ -271,7 +272,9 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 \tableofcontents
 
 \section{Introduction}
-	The surface code\cite{kitaevToricCode} is one of the most promising candidates for a quantum error correcting code on which to do large scale fault-tolerant quantum computation.
+	Quantum computers need to perform large, error-free computations in order to solve problems of interest. All the physical qubits we can build now (and all those we are likely to be able to build in the future) have error rates that are much too high to run large computations error-free. Therefore in order to run computations of interest with these physical qubits, we have to use quantum error correction to do fault-tolerant quantum computation. This involves encoding individual logical qubits with many physical qubits using quantum error correcting codes, performing computations by using logical operations that act on the logical qubits, and continuously correcting errors on the encoded logical qubits as they occur throughout the computation.
+	
+	The surface code\cite{surfaceCodeBoundaryBravyiKitaev} is one of the most promising candidates for a quantum error correcting code on which to do large scale fault-tolerant quantum computation, due to its high error thresholds and locality of all operations necessary for fault tolerance. The locality of the error correction operations is important because many physical implementations of qubits, such as superconducting qubits and other solid-state qubits, directly support only local, nearest-neighbor 2-qubit operations. Fault-tolerant quantum computers made with solid-state qubits are likely to use surface codes or related topological codes\cite{ogorman2014surfaceCodeSilicon,hill2015surfaceCodeSilicon,gambetta2015surfaceCodeSuperconducting} and small versions of the surface code have been experimentally implemented on several solid-state quantum computers\cite{firstSurfaceCodeExperiment21,ZuchongzhiSurfaceCodeExperiment21,Google2023suppressing}.
 	\todo
 	\subsection{Summary of results}
 		We consider noise models where every qubit is acted upon independently by a Pauli noise channel,
@@ -304,19 +307,14 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 	
 		Here the approximation measures are the probability of the error found (for Corollary \ref{mpeApproxHardCorollary}) and the coset probability of the coset found (for Corollary \ref{mlApproxHardCorollary}). These results consider approximation factors that are a function of the number of qubits in the surface code instance inputted to the decoder. If the approximation measures are $-\log$ probabilities (which is a common metric that decoders work with), instead of just probabilities, then these results translate into hardness of approximation results for polynomial approximation ratios, not exponential.
 \section{Background}
-	\subsection{The Surface Code}
+	\subsection{The surface code}
 		Here we review the surface code concepts necessary to understand our reduction. We do not provide a comprehensive introduction to the surface code; see \cite{surfaceCodeReviewFowler} for an excellent overview.
 		
-		\todo outline of background:
-		\begin{itemize}
-			\item Surface code stabilizers
-			\item boundary conditions we use
-			\item syndrome measurements caused by Pauli errors
-			\item strings of errors running to the boundaries
-			\item closed loops of $X$ ($Z$) errors are products of $X$ ($Z$) stabilizers. Same with strings of $X$ ($Z$) errors that start and end at the same top/bottom (left/right) boundary
-			\item standard choice of $\lx$ and $\lz$ operators
-			\item MPE vs ML decoding (already done)
-		\end{itemize}
+		The surface code is defined on a rectangular grid of qubits, with qubits at the intersections of grid lines and 4-qubit stabilizers at each face on the grid\footnote{We use this definition of the surface code, rather than the original which involved qubits at edges and stabilizers at points and faces, because it is easier to visualize.}---see \figref{surfaceCodeDef}. In that figure, and all figures in this paper, green (lighter) faces indicate $X$-stabilizers and blue (darker) faces indicate $Z$ stabilizers\footnote{Readers with trouble viewing our color scheme should view our paper in black and white.}. After \figref{surfaceCodeDef}, we don't draw the lines and points on the grid, to make the figures less cluttered.
+		
+		Although several choices of boundary stabilizers are possible for the surface code, here we work with surface codes that have 2-qubit $Z$ stabilizers at the left and right boundaries and 2-qubit $X$ stabilizers at the top and bottom boundaries, as in \figref{surfaceCodeDef}. This choice of boundary conditions has an important consequence: strings of $X$ ($Z$) errors can run to the top or bottom (left or right) boundary without having a $-1$ syndrome measurement at that boundary endpoint. See \figref{boundaryConditionStrings} for an example. Another important consequence is that strings of $X$ ($Z$) errors that start and end at the same top/bottom (left/right) boundary are products of stabilizers. This contrasts with the toric code, where products of stabilizers form closed loops of errors.
+		
+		The standard choice of logical operators for these boundary conditions is that the logical $\lx$ operator is a string of $X$ errors running from the top to the bottom boundary, and the logical $\lz$ operator is a string of $Z$ errors running from the left to the right boundary.
 		\begin{figure*}
 			\begin{subfigure}{0.4\textwidth}
 				\begin{center}
@@ -339,7 +337,8 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 						\surfaceCodeCheckerboard{5}{5}{true}{true}{true}
 					\end{tikzpicture}
 				\end{center}
-				\caption{The surface code boundary conditions we use. Qubits are at the intersections of lines. The blue (darker) faces are $Z$ stabilizers and the green (lighter) faces are $X$ stabilizers. The boundary consists of 2-qubit stabilizers: $X$ stabilizers on the bottom and top boundaries, and $Z$ stabilizers on the left and right boundaries.}
+				\caption{The surface code with the boundary conditions we use. Qubits are at the intersections of lines. The blue (darker) faces are $Z$ stabilizers and the green (lighter) faces are $X$ stabilizers. The boundary consists of 2-qubit stabilizers: $X$ stabilizers on the bottom and top boundaries, and 2-qubit $Z$ stabilizers on the left and right boundaries.}
+				\label{surfaceCodeDef}
 			\end{subfigure}\hspace{0.1\textwidth}
 			\begin{subfigure}{0.4\textwidth}
 				\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
@@ -356,6 +355,7 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 					\node [errorStyle] at (\x, 3) {Z};
 				\end{tikzpicture}
 				\caption{This choice of boundary conditions has an important consequence. Strings of $X$ errors can run to the top or bottom boundary without having a $-1$ syndrome measurement at the end of the string. Likewise, strings of $Z$ errors can run to the left or right boundary without having a $-1$ syndrome measurement at the end of the string. Red labels are a possible error consistent with these 2 syndromes.}
+				\label{boundaryConditionStrings}
 			\end{subfigure}
 		\end{figure*}
 	\subsection{Maximum Probability Error (MPE) decoding versus Maximum Likelihood (ML) decoding}

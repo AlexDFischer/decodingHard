@@ -9,44 +9,47 @@ Reallocated singl_function (elt_size=4) to 100 items from 50.
 Reallocated singl_function (elt_size=4) to 100 items from 50.
 Database file #1: ../bib/bib.bib
 Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
-You've used 15 entries,
+Warning--to sort, need author or key in google2023suppressing
+Warning--empty author in google2023suppressing
+You've used 21 entries,
             3307 wiz_defined-function locations,
-            813 strings with 8951 characters,
-and the built_in function-call counts, 8637 in all, are:
-= -- 936
-> -- 332
-< -- 4
-+ -- 104
-- -- 103
-* -- 557
-:= -- 1257
-add.period$ -- 60
-call.type$ -- 15
-change.case$ -- 95
-chr.to.int$ -- 15
-cite$ -- 15
-duplicate$ -- 254
-empty$ -- 764
-format.name$ -- 120
-if$ -- 2139
+            861 strings with 10902 characters,
+and the built_in function-call counts, 12699 in all, are:
+= -- 1339
+> -- 596
+< -- 3
++ -- 201
+- -- 198
+* -- 883
+:= -- 1877
+add.period$ -- 83
+call.type$ -- 21
+change.case$ -- 156
+chr.to.int$ -- 21
+cite$ -- 24
+duplicate$ -- 348
+empty$ -- 1054
+format.name$ -- 215
+if$ -- 3082
 int.to.chr$ -- 1
 int.to.str$ -- 0
-missing$ -- 16
-newline$ -- 93
-num.names$ -- 45
-pop$ -- 140
+missing$ -- 22
+newline$ -- 128
+num.names$ -- 60
+pop$ -- 215
 preamble$ -- 1
-purify$ -- 111
+purify$ -- 178
 quote$ -- 0
-skip$ -- 573
+skip$ -- 797
 stack$ -- 0
-substring$ -- 428
-swap$ -- 25
-text.length$ -- 4
-text.prefix$ -- 3
+substring$ -- 568
+swap$ -- 31
+text.length$ -- 3
+text.prefix$ -- 2
 top$ -- 0
-type$ -- 116
-warning$ -- 0
-while$ -- 66
-width$ -- 19
-write$ -- 226
+type$ -- 164
+warning$ -- 2
+while$ -- 89
+width$ -- 24
+write$ -- 313
+(There were 2 warnings)

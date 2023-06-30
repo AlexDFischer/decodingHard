@@ -1,19 +1,19 @@
 \contentsline {section}{\numberline {1}Introduction}{2}{section.1}%
 \contentsline {subsection}{\numberline {1.1}Summary of results}{2}{subsection.1.1}%
-\contentsline {section}{\numberline {2}Background}{2}{section.2}%
-\contentsline {subsection}{\numberline {2.1}The Surface Code}{2}{subsection.2.1}%
+\contentsline {section}{\numberline {2}Background}{3}{section.2}%
+\contentsline {subsection}{\numberline {2.1}The surface code}{3}{subsection.2.1}%
 \contentsline {subsection}{\numberline {2.2}Maximum Probability Error (MPE) decoding versus Maximum Likelihood (ML) decoding}{3}{subsection.2.2}%
 \contentsline {subsection}{\numberline {2.3}Related Work}{4}{subsection.2.3}%
-\contentsline {section}{\numberline {3}Reduction from SAT to Maximum Probability Error (MPE) decoding}{4}{section.3}%
+\contentsline {section}{\numberline {3}Reduction from SAT to Maximum Probability Error (MPE) decoding}{5}{section.3}%
 \contentsline {subsection}{\numberline {3.1}Convert to $Z$ string gadget}{7}{subsection.3.1}%
-\contentsline {subsection}{\numberline {3.2}Wire crossing gadget}{7}{subsection.3.2}%
-\contentsline {subsection}{\numberline {3.3}FAN-OUT gadget}{7}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.2}Wire crossing gadget}{8}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}FAN-OUT gadget}{8}{subsection.3.3}%
 \contentsline {subsection}{\numberline {3.4}NOT gadget}{8}{subsection.3.4}%
 \contentsline {subsection}{\numberline {3.5}AND gadget}{8}{subsection.3.5}%
-\contentsline {subsection}{\numberline {3.6}Putting it all together: spacing between the gadgets}{8}{subsection.3.6}%
+\contentsline {subsection}{\numberline {3.6}Putting it all together: spacing between the gadgets}{10}{subsection.3.6}%
 \contentsline {subsection}{\numberline {3.7}Hardness of approximate MPE decoding}{10}{subsection.3.7}%
 \contentsline {section}{\numberline {4}Reduction from \#SAT to Maximum Likelihood (ML) decoding}{10}{section.4}%
-\contentsline {subsection}{\numberline {4.1}Hardness of approximate ML decoding}{11}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.1}Hardness of approximate ML decoding}{12}{subsection.4.1}%
 \contentsline {section}{\numberline {5}Hardness of decoding with more regular noise models}{12}{section.5}%
 \contentsline {section}{\numberline {6}Conclusion and discussion}{13}{section.6}%
 \contentsline {section}{\numberline {A}Case analysis of the AND gadget}{15}{appendix.1.A}%
