@@ -6,12 +6,6 @@ Sanjeev Arora and Boaz Barak.
 \newblock {\em Computational complexity: a modern approach}.
 \newblock Cambridge University Press, 2009.
 
-\bibitem[AI23]{Google2022suppressing}
-Google~Quantum AI.
-\newblock Suppressing quantum errors by scaling a surface code logical qubit.
-\newblock {\em Nature}, 614(7949):676--681, 2023.
-\newblock URL: \url{https://arxiv.org/abs/2207.06431}.
-
 \bibitem[BAO{\etalchar{+}}12]{topologicalCodesDepolarizationResilience}
 H{\'e}ctor Bombin, Ruben~S Andrist, Masayuki Ohzeki, Helmut~G Katzgraber, and
   Miguel~A Martin-Delgado.
@@ -38,6 +32,12 @@ Sergey Bravyi, Martin Suchara, and Alexander Vargo.
   code.
 \newblock {\em Physical Review A}, 90(3):032326, 2014.
 \newblock URL: \url{https://arxiv.org/abs/1405.4883}.
+
+\bibitem[CA18]{criger2018multiPathSummation}
+Ben Criger and Imran Ashraf.
+\newblock Multi-path summation for decoding 2d topological codes.
+\newblock {\em Quantum}, 2:102, 2018.
+\newblock URL: \url{https://arxiv.org/abs/1709.02154}.
 
 \bibitem[CF21]{ChubbFlammiaStatMechSurfaceCode}
 Christopher~T Chubb and Steven~T Flammia.
@@ -71,6 +71,19 @@ Jay~M Gambetta, Jerry~M Chow, and Matthias Steffen.
   system.
 \newblock {\em npj quantum information}, 3(1):2, 2017.
 \newblock URL: \url{https://arxiv.org/abs/1510.04375}.
+
+\bibitem[GE21]{gidney2021factor}
+Craig Gidney and Martin Eker{\aa}.
+\newblock How to factor 2048 bit rsa integers in 8 hours using 20 million noisy
+  qubits.
+\newblock {\em Quantum}, 5:433, 2021.
+\newblock URL: \url{https://arxiv.org/abs/1905.09749}.
+
+\bibitem[{Goo}23]{Google2022suppressing}
+{Google Quantum AI}.
+\newblock Suppressing quantum errors by scaling a surface code logical qubit.
+\newblock {\em Nature}, 614(7949):676--681, 2023.
+\newblock URL: \url{https://arxiv.org/abs/2207.06431}.
 
 \bibitem[HLG11]{npHardnessDecodingQuantumHsiehLeGall11}
 Min-Hsiu Hsieh and Fran{\c{c}}ois Le~Gall.
@@ -130,12 +143,26 @@ Dan Roth.
 \newblock URL:
   \url{https://www.sciencedirect.com/science/article/pii/0004370294000921}.
 
+\bibitem[Ste14]{stephens2014faultTolerance}
+Ashley~M Stephens.
+\newblock Fault-tolerant thresholds for quantum error correction with the
+  surface code.
+\newblock {\em Physical Review A}, 89(2):022321, 2014.
+\newblock URL: \url{https://arxiv.org/abs/1311.5003}.
+
 \bibitem[Val79]{valiant1979permanent}
 Leslie~G Valiant.
 \newblock The complexity of computing the permanent.
 \newblock {\em Theoretical computer science}, 8(2):189--201, 1979.
 \newblock URL:
   \url{https://www.sciencedirect.com/science/article/pii/0304397579900446}.
+
+\bibitem[YL22]{yuan2022modifiedMatching}
+Yaping Yuan and Chung-Chin Lu.
+\newblock A modified mwpm decoding algorithm for quantum surface codes over
+  depolarizing channels.
+\newblock {\em arXiv preprint arXiv:2202.11239}, 2022.
+\newblock URL: \url{https://arxiv.org/abs/2202.11239}.
 
 \bibitem[ZYH{\etalchar{+}}22]{ZuchongzhiSurfaceCodeExperiment21}
 Youwei Zhao, Yangsen Ye, He-Liang Huang, Yiming Zhang, Dachao Wu, Huijie Guan,
