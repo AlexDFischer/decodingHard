@@ -752,13 +752,16 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 	
 	We can also modify the MPE reduction so that the topmost qubit of the output wire doesn't have the physically unrealistic error rate $1-p^{\ell}$. This modification is in \figref{homogeneousMPE}. The modification adds a NOT gate on the output wire and an $\ell$-FAN-OUT gate (\ie a gate that makes $\ell$ copies of its input), where $\ell$ is the number of qubits used in the unmodified version of the reduction as outlined in \figref{reductionOverview}. These extra gadgets mean that the probabilities of errors corresponding to unsatisfying assignments pick up the term $p^{O(\ell)}$, and errors corresponding to satisfying assignments pick up the term $\left(1-p^{O(\ell)}\right)$. This means we can still lower bound the probability of any error corresponding to a satisfying assignment by the probability of any error corresponding to an unsatisfying assignment as we did in the proof of Theorem \ref{mpeHardTheorem}. With this modification we can still get the hardness of approximation result for MPE decoding by using a $\left(-\log_p(M(\ell))+\ell\right)$-FAN-OUT gate instead of a $\ell$-FAN-OUT gate. \todo this explanation is a little terse---elaborate more if we include it in final version
 	
-	Although these minor modifications to the reductions do make the resulting noise models slightly more homogeneous, they still result in many qubits in the reduction having 0 error probability, which is clearly physically unrealistic. Therefore we leave it as an open problem whether one can show any hardness results for decoding with physically realistic noise models. Even for simple depolarizing noise there are no known optimal decoders (the Union-Find decoder\cite{unionFindDecoder} is only known to be optimal for weight $\leq\frac{d-1}{2}$ errors where $d$ is the minimum distance of the surface code instance). Can we get any hardness results for noise models as simple as depolarizing noise?
+	Although these minor modifications to the reductions do make the resulting noise models slightly more homogeneous, they still result in many qubits in the reduction having 0 error probability, which is clearly physically unrealistic. Therefore we leave it as an open problem whether one can show any hardness results for decoding with physically realistic noise models. Even for simple depolarizing noise there are no known optimal decoders. Can we get any hardness results for noise models as simple as depolarizing noise?
 
 \section{Conclusion and discussion}
 	\todo
+	
+\section{Acknowledgments}
+	\todo
 
 \bibliographystyle{alphaurl}
-\bibliography{../bib/bib}{}
+\bibliography{bib/bib}{}
 
 \pagebreak
 

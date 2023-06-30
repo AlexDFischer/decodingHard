@@ -1,21 +1,22 @@
 \contentsline {section}{\numberline {1}Introduction}{2}{section.1}%
-\contentsline {subsection}{\numberline {1.1}Summary of results}{2}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.1}Summary of results}{3}{subsection.1.1}%
 \contentsline {section}{\numberline {2}Background}{3}{section.2}%
 \contentsline {subsection}{\numberline {2.1}The surface code}{3}{subsection.2.1}%
 \contentsline {subsection}{\numberline {2.2}Maximum Probability Error (MPE) decoding versus Maximum Likelihood (ML) decoding}{4}{subsection.2.2}%
 \contentsline {subsection}{\numberline {2.3}Related Work}{5}{subsection.2.3}%
 \contentsline {section}{\numberline {3}Reduction from SAT to Maximum Probability Error (MPE) decoding}{5}{section.3}%
-\contentsline {subsection}{\numberline {3.1}Convert to $Z$ string gadget}{7}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.1}Convert to $Z$ string gadget}{8}{subsection.3.1}%
 \contentsline {subsection}{\numberline {3.2}Wire crossing gadget}{8}{subsection.3.2}%
 \contentsline {subsection}{\numberline {3.3}FAN-OUT gadget}{8}{subsection.3.3}%
-\contentsline {subsection}{\numberline {3.4}NOT gadget}{8}{subsection.3.4}%
+\contentsline {subsection}{\numberline {3.4}NOT gadget}{9}{subsection.3.4}%
 \contentsline {subsection}{\numberline {3.5}AND gadget}{9}{subsection.3.5}%
 \contentsline {subsection}{\numberline {3.6}Putting it all together: spacing between the gadgets}{9}{subsection.3.6}%
-\contentsline {subsection}{\numberline {3.7}Hardness of approximate MPE decoding}{9}{subsection.3.7}%
+\contentsline {subsection}{\numberline {3.7}Hardness of approximate MPE decoding}{11}{subsection.3.7}%
 \contentsline {section}{\numberline {4}Reduction from \#SAT to Maximum Likelihood (ML) decoding}{11}{section.4}%
 \contentsline {subsection}{\numberline {4.1}Hardness of approximate ML decoding}{12}{subsection.4.1}%
 \contentsline {section}{\numberline {5}Hardness of decoding with more regular noise models}{13}{section.5}%
-\contentsline {section}{\numberline {6}Conclusion and discussion}{13}{section.6}%
+\contentsline {section}{\numberline {6}Conclusion and discussion}{14}{section.6}%
+\contentsline {section}{\numberline {7}Acknowledgments}{14}{section.7}%
 \contentsline {section}{\numberline {A}Case analysis of the AND gadget}{16}{appendix.1.A}%
 \contentsline {subsection}{\numberline {A.1}Case 1: all 3 locations have $Z$ errors}{16}{subsection.1.A.1}%
 \contentsline {subsection}{\numberline {A.2}Case 2: of those 3 possible $Z$ errors, only location Z1 has a $Z$ error}{21}{subsection.1.A.2}%
