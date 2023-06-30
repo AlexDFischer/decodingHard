@@ -1,0 +1,52 @@
+This is BibTeX, Version 0.99d (TeX Live 2022)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: decodingHard.aux
+The style file: alphaurl.bst
+Reallocated glb_str_ptr (elt_size=4) to 20 items from 10.
+Reallocated global_strs (elt_size=200001) to 20 items from 10.
+Reallocated glb_str_end (elt_size=4) to 20 items from 10.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Database file #1: ../bib/bib.bib
+Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
+You've used 21 entries,
+            3307 wiz_defined-function locations,
+            863 strings with 10922 characters,
+and the built_in function-call counts, 12757 in all, are:
+= -- 1345
+> -- 603
+< -- 4
++ -- 203
+- -- 200
+* -- 880
+:= -- 1897
+add.period$ -- 84
+call.type$ -- 21
+change.case$ -- 157
+chr.to.int$ -- 21
+cite$ -- 21
+duplicate$ -- 349
+empty$ -- 1053
+format.name$ -- 219
+if$ -- 3091
+int.to.chr$ -- 1
+int.to.str$ -- 0
+missing$ -- 22
+newline$ -- 129
+num.names$ -- 63
+pop$ -- 216
+preamble$ -- 1
+purify$ -- 179
+quote$ -- 0
+skip$ -- 799
+stack$ -- 0
+substring$ -- 567
+swap$ -- 31
+text.length$ -- 4
+text.prefix$ -- 3
+top$ -- 0
+type$ -- 164
+warning$ -- 0
+while$ -- 91
+width$ -- 24
+write$ -- 315
