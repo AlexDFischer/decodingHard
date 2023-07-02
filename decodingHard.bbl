@@ -5,13 +5,17 @@
 Sanjeev Arora and Boaz Barak.
 \newblock {\em Computational complexity: a modern approach}.
 \newblock Cambridge University Press, 2009.
+\newblock \href {https://doi.org/10.1017/CBO9780511804090}
+  {\path{doi:10.1017/CBO9780511804090}}.
 
 \bibitem[BAO{\etalchar{+}}12]{topologicalCodesDepolarizationResilience}
 H{\'e}ctor Bombin, Ruben~S Andrist, Masayuki Ohzeki, Helmut~G Katzgraber, and
   Miguel~A Martin-Delgado.
 \newblock Strong resilience of topological codes to depolarization.
 \newblock {\em Physical Review X}, 2(2):021004, 2012.
-\newblock URL: \url{https://arxiv.org/abs/1202.1852}.
+\newblock URL: \url{https://arxiv.org/abs/1202.1852}, \href
+  {https://doi.org/10.1103/PhysRevX.2.021004}
+  {\path{doi:10.1103/PhysRevX.2.021004}}.
 
 \bibitem[BK98]{surfaceCodeBoundaryBravyiKitaev}
 Sergey~B Bravyi and A~Yu Kitaev.
@@ -24,20 +28,26 @@ Elwyn Berlekamp, Robert McEliece, and Henk Van~Tilborg.
 \newblock On the inherent intractability of certain coding problems (corresp.).
 \newblock {\em IEEE Transactions on Information Theory}, 24(3):384--386, 1978.
 \newblock URL:
-  \url{https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=1055873}.
+  \url{https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=1055873}, \href
+  {https://doi.org/10.1109/TIT.1978.1055873}
+  {\path{doi:10.1109/TIT.1978.1055873}}.
 
 \bibitem[BSV14]{BSV14}
 Sergey Bravyi, Martin Suchara, and Alexander Vargo.
 \newblock Efficient algorithms for maximum likelihood decoding in the surface
   code.
 \newblock {\em Physical Review A}, 90(3):032326, 2014.
-\newblock URL: \url{https://arxiv.org/abs/1405.4883}.
+\newblock URL: \url{https://arxiv.org/abs/1405.4883}, \href
+  {https://doi.org/10.1103/PhysRevA.90.032326}
+  {\path{doi:10.1103/PhysRevA.90.032326}}.
 
 \bibitem[CA18]{criger2018multiPathSummation}
 Ben Criger and Imran Ashraf.
 \newblock Multi-path summation for decoding 2d topological codes.
 \newblock {\em Quantum}, 2:102, 2018.
-\newblock URL: \url{https://arxiv.org/abs/1709.02154}.
+\newblock URL: \url{https://arxiv.org/abs/1709.02154}, \href
+  {https://doi.org/10.22331/q-2018-10-19-102}
+  {\path{doi:10.22331/q-2018-10-19-102}}.
 
 \bibitem[CF21]{ChubbFlammiaStatMechSurfaceCode}
 Christopher~T Chubb and Steven~T Flammia.
@@ -57,27 +67,35 @@ Eric Dennis, Alexei Kitaev, Andrew Landahl, and John Preskill.
 Nicolas Delfosse and Naomi~H Nickerson.
 \newblock Almost-linear time decoding algorithm for topological codes.
 \newblock {\em Quantum}, 5:595, 2021.
-\newblock URL: \url{https://arxiv.org/pdf/1709.06218.pdf}.
+\newblock URL: \url{https://arxiv.org/pdf/1709.06218.pdf}, \href
+  {https://doi.org/10.22331/q-2021-12-02-595}
+  {\path{doi:10.22331/q-2021-12-02-595}}.
 
 \bibitem[FMMC12]{surfaceCodeReviewFowler}
 Austin~G Fowler, Matteo Mariantoni, John~M Martinis, and Andrew~N Cleland.
 \newblock Surface codes: Towards practical large-scale quantum computation.
 \newblock {\em Physical Review A}, 86(3):032324, 2012.
-\newblock URL: \url{https://arxiv.org/abs/1208.0928}.
+\newblock URL: \url{https://arxiv.org/abs/1208.0928}, \href
+  {https://doi.org/10.1103/PhysRevA.86.032324}
+  {\path{doi:10.1103/PhysRevA.86.032324}}.
 
 \bibitem[GCS17]{gambetta2015surfaceCodeSuperconducting}
 Jay~M Gambetta, Jerry~M Chow, and Matthias Steffen.
 \newblock Building logical qubits in a superconducting quantum computing
   system.
 \newblock {\em npj quantum information}, 3(1):2, 2017.
-\newblock URL: \url{https://arxiv.org/abs/1510.04375}.
+\newblock URL: \url{https://arxiv.org/abs/1510.04375}, \href
+  {https://doi.org/10.1038/s41534-016-0004-0}
+  {\path{doi:10.1038/s41534-016-0004-0}}.
 
 \bibitem[GE21]{gidney2021factor}
 Craig Gidney and Martin Eker{\aa}.
 \newblock How to factor 2048 bit rsa integers in 8 hours using 20 million noisy
   qubits.
 \newblock {\em Quantum}, 5:433, 2021.
-\newblock URL: \url{https://arxiv.org/abs/1905.09749}.
+\newblock URL: \url{https://arxiv.org/abs/1905.09749}, \href
+  {https://doi.org/10.22331/q-2021-04-15-433}
+  {\path{doi:10.22331/q-2021-04-15-433}}.
 
 \bibitem[{Goo}23]{Google2022suppressing}
 {Google Quantum AI}.
@@ -89,28 +107,35 @@ Craig Gidney and Martin Eker{\aa}.
 Min-Hsiu Hsieh and Fran{\c{c}}ois Le~Gall.
 \newblock Np-hardness of decoding quantum error-correction codes.
 \newblock {\em Physical Review A}, 83(5):052331, 2011.
-\newblock URL: \url{https://arxiv.org/abs/1009.1319}.
+\newblock URL: \url{https://arxiv.org/abs/1009.1319}, \href
+  {https://doi.org/10.1103/PhysRevA.83.052331}
+  {\path{doi:10.1103/PhysRevA.83.052331}}.
 
 \bibitem[HPH{\etalchar{+}}15]{hill2015surfaceCodeSilicon}
 Charles~D Hill, Eldad Peretz, Samuel~J Hile, Matthew~G House, Martin Fuechsle,
   Sven Rogge, Michelle~Y Simmons, and Lloyd~CL Hollenberg.
 \newblock A surface code quantum computer in silicon.
 \newblock {\em Science advances}, 1(9):e1500707, 2015.
-\newblock URL: \url{https://www.science.org/doi/full/10.1126/sciadv.1500707}.
+\newblock URL: \url{https://www.science.org/doi/full/10.1126/sciadv.1500707},
+  \href {https://doi.org/10.1126/sciadv.1500707}
+  {\path{doi:10.1126/sciadv.1500707}}.
 
 \bibitem[IP15]{hardnessStabilizerCodesIyerPoulin15}
 Pavithran Iyer and David Poulin.
 \newblock Hardness of decoding quantum stabilizer codes.
 \newblock {\em IEEE Transactions on Information Theory}, 61(9):5209--5223,
   2015.
-\newblock URL: \url{https://arxiv.org/abs/1310.3235}.
+\newblock URL: \url{https://arxiv.org/abs/1310.3235}, \href
+  {https://doi.org/10.1109/TIT.2015.2422294}
+  {\path{doi:10.1109/TIT.2015.2422294}}.
 
 \bibitem[JS93]{JerrumSinclair93IsingApproximation}
 Mark Jerrum and Alistair Sinclair.
 \newblock Polynomial-time approximation algorithms for the ising model.
 \newblock {\em SIAM Journal on computing}, 22(5):1087--1116, 1993.
 \newblock URL:
-  \url{https://www.math.cmu.edu/~af1p/Teaching/MCC17/Papers/JSIsing.pdf}.
+  \url{https://www.math.cmu.edu/~af1p/Teaching/MCC17/Papers/JSIsing.pdf}, \href
+  {https://doi.org/10.1137/0222066} {\path{doi:10.1137/0222066}}.
 
 \bibitem[KL12]{hardnessDecodingDepolarizingKuoLu12}
 Kao-Yueh Kuo and Chung-Chin Lu.
@@ -127,35 +152,44 @@ Sebastian Krinner, Nathan Lacroix, Ants Remm, Agustin Di~Paolo, Elie Genois,
 \newblock Realizing repeated quantum error correction in a distance-three
   surface code.
 \newblock {\em Nature}, 605(7911):669--674, 2022.
-\newblock URL: \url{https://arxiv.org/abs/2112.03708}.
+\newblock URL: \url{https://arxiv.org/abs/2112.03708}, \href
+  {https://doi.org/10.1038/s41586-022-04566-8}
+  {\path{doi:10.1038/s41586-022-04566-8}}.
 
 \bibitem[ONR{\etalchar{+}}16]{ogorman2014surfaceCodeSilicon}
 Joe O’Gorman, Naomi~H Nickerson, Philipp Ross, John~JL Morton, and Simon~C
   Benjamin.
 \newblock A silicon-based surface code quantum computer.
 \newblock {\em npj Quantum Information}, 2(1):1--14, 2016.
-\newblock URL: \url{https://arxiv.org/abs/1406.5149}.
+\newblock URL: \url{https://arxiv.org/abs/1406.5149}, \href
+  {https://doi.org/10.1038/npjqi.2015.19} {\path{doi:10.1038/npjqi.2015.19}}.
 
 \bibitem[Rot96]{hardApproxCounting}
 Dan Roth.
 \newblock On the hardness of approximate reasoning.
 \newblock {\em Artificial Intelligence}, 82(1-2):273--302, 1996.
 \newblock URL:
-  \url{https://www.sciencedirect.com/science/article/pii/0004370294000921}.
+  \url{https://www.sciencedirect.com/science/article/pii/0004370294000921},
+  \href {https://doi.org/10.1016/0004-3702(94)00092-1}
+  {\path{doi:10.1016/0004-3702(94)00092-1}}.
 
 \bibitem[Ste14]{stephens2014faultTolerance}
 Ashley~M Stephens.
 \newblock Fault-tolerant thresholds for quantum error correction with the
   surface code.
 \newblock {\em Physical Review A}, 89(2):022321, 2014.
-\newblock URL: \url{https://arxiv.org/abs/1311.5003}.
+\newblock URL: \url{https://arxiv.org/abs/1311.5003}, \href
+  {https://doi.org/10.1103/PhysRevA.89.022321}
+  {\path{doi:10.1103/PhysRevA.89.022321}}.
 
 \bibitem[Val79]{valiant1979permanent}
 Leslie~G Valiant.
 \newblock The complexity of computing the permanent.
 \newblock {\em Theoretical computer science}, 8(2):189--201, 1979.
 \newblock URL:
-  \url{https://www.sciencedirect.com/science/article/pii/0304397579900446}.
+  \url{https://www.sciencedirect.com/science/article/pii/0304397579900446},
+  \href {https://doi.org/10.1016/0304-3975(79)90044-6}
+  {\path{doi:10.1016/0304-3975(79)90044-6}}.
 
 \bibitem[WL12]{wootton2012samplingDecoderSurfaceCode}
 James~R Wootton and Daniel Loss.

@@ -7,41 +7,49 @@ Reallocated global_strs (elt_size=200001) to 20 items from 10.
 Reallocated glb_str_end (elt_size=4) to 20 items from 10.
 Reallocated singl_function (elt_size=4) to 100 items from 50.
 Reallocated singl_function (elt_size=4) to 100 items from 50.
-Database file #1: bib/bib.bib
+Database file #1: ../bib/bib.bib
+Warning--I'm ignoring topologicalQuantumMemory's extra "url" field
+--line 363 of file ../bib/bib.bib
+Warning--I'm ignoring ZuchongzhiSurfaceCodeExperiment21's extra "url" field
+--line 540 of file ../bib/bib.bib
+Warning--I'm ignoring Google2022suppressing's extra "url" field
+--line 553 of file ../bib/bib.bib
+Warning--I'm ignoring wootton2012samplingDecoderSurfaceCode's extra "url" field
+--line 652 of file ../bib/bib.bib
 Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
 You've used 26 entries,
             3307 wiz_defined-function locations,
-            897 strings with 11899 characters,
-and the built_in function-call counts, 15292 in all, are:
-= -- 1619
+            919 strings with 12446 characters,
+and the built_in function-call counts, 15747 in all, are:
+= -- 1692
 > -- 697
 < -- 5
 + -- 230
 - -- 226
-* -- 1025
-:= -- 2260
-add.period$ -- 104
+* -- 1150
+:= -- 2297
+add.period$ -- 105
 call.type$ -- 26
 change.case$ -- 186
 chr.to.int$ -- 26
 cite$ -- 26
 duplicate$ -- 429
-empty$ -- 1285
+empty$ -- 1321
 format.name$ -- 251
-if$ -- 3737
+if$ -- 3846
 int.to.chr$ -- 1
 int.to.str$ -- 0
 missing$ -- 27
-newline$ -- 159
+newline$ -- 160
 num.names$ -- 78
-pop$ -- 258
+pop$ -- 257
 preamble$ -- 1
 purify$ -- 213
 quote$ -- 0
-skip$ -- 990
+skip$ -- 1009
 stack$ -- 0
 substring$ -- 657
-swap$ -- 36
+swap$ -- 72
 text.length$ -- 5
 text.prefix$ -- 4
 top$ -- 0
@@ -49,4 +57,5 @@ type$ -- 204
 warning$ -- 0
 while$ -- 109
 width$ -- 29
-write$ -- 389
+write$ -- 408
+(There were 4 warnings)
