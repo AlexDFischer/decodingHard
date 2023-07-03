@@ -1,5 +1,5 @@
 \newcommand{\etalchar}[1]{$^{#1}$}
-\begin{thebibliography}{FMMC12}
+\begin{thebibliography}{BATB{\etalchar{+}}21}
 
 \bibitem[AB09]{AroraBarak}
 Sanjeev Arora and Boaz Barak.
@@ -16,6 +16,15 @@ H{\'e}ctor Bombin, Ruben~S Andrist, Masayuki Ohzeki, Helmut~G Katzgraber, and
 \newblock URL: \url{https://arxiv.org/abs/1202.1852}, \href
   {https://doi.org/10.1103/PhysRevX.2.021004}
   {\path{doi:10.1103/PhysRevX.2.021004}}.
+
+\bibitem[BATB{\etalchar{+}}21]{xzzx}
+J~Pablo Bonilla~Ataides, David~K Tuckett, Stephen~D Bartlett, Steven~T Flammia,
+  and Benjamin~J Brown.
+\newblock The xzzx surface code.
+\newblock {\em Nature communications}, 12(1):2172, 2021.
+\newblock URL: \url{https://arxiv.org/abs/2009.07851}, \href
+  {https://doi.org/10.1038/s41467-021-22274-1}
+  {\path{doi:10.1038/s41467-021-22274-1}}.
 
 \bibitem[BK98]{surfaceCodeBoundaryBravyiKitaev}
 Sergey~B Bravyi and A~Yu Kitaev.
@@ -181,6 +190,14 @@ Ashley~M Stephens.
 \newblock URL: \url{https://arxiv.org/abs/1311.5003}, \href
   {https://doi.org/10.1103/PhysRevA.89.022321}
   {\path{doi:10.1103/PhysRevA.89.022321}}.
+
+\bibitem[TBF18]{tuckett2018ultrahighThresholdBiasedNoise}
+David~K Tuckett, Stephen~D Bartlett, and Steven~T Flammia.
+\newblock Ultrahigh error threshold for surface codes with biased noise.
+\newblock {\em Physical review letters}, 120(5):050505, 2018.
+\newblock URL: \url{https://arxiv.org/abs/1708.08474}, \href
+  {https://doi.org/10.1103/PhysRevLett.120.050505}
+  {\path{doi:10.1103/PhysRevLett.120.050505}}.
 
 \bibitem[Val79]{valiant1979permanent}
 Leslie~G Valiant.

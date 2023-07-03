@@ -17,45 +17,45 @@ Warning--I'm ignoring Google2022suppressing's extra "url" field
 Warning--I'm ignoring wootton2012samplingDecoderSurfaceCode's extra "url" field
 --line 652 of file ../bib/bib.bib
 Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
-You've used 26 entries,
+You've used 28 entries,
             3307 wiz_defined-function locations,
-            919 strings with 12446 characters,
-and the built_in function-call counts, 15747 in all, are:
-= -- 1692
-> -- 697
+            935 strings with 12943 characters,
+and the built_in function-call counts, 17017 in all, are:
+= -- 1825
+> -- 761
 < -- 5
-+ -- 230
-- -- 226
-* -- 1150
-:= -- 2297
-add.period$ -- 105
-call.type$ -- 26
-change.case$ -- 186
-chr.to.int$ -- 26
-cite$ -- 26
-duplicate$ -- 429
-empty$ -- 1321
-format.name$ -- 251
-if$ -- 3846
++ -- 253
+- -- 248
+* -- 1253
+:= -- 2486
+add.period$ -- 113
+call.type$ -- 28
+change.case$ -- 202
+chr.to.int$ -- 28
+cite$ -- 28
+duplicate$ -- 461
+empty$ -- 1423
+format.name$ -- 274
+if$ -- 4151
 int.to.chr$ -- 1
 int.to.str$ -- 0
-missing$ -- 27
-newline$ -- 160
-num.names$ -- 78
-pop$ -- 257
+missing$ -- 29
+newline$ -- 172
+num.names$ -- 84
+pop$ -- 277
 preamble$ -- 1
-purify$ -- 213
+purify$ -- 231
 quote$ -- 0
-skip$ -- 1009
+skip$ -- 1085
 stack$ -- 0
-substring$ -- 657
-swap$ -- 72
+substring$ -- 702
+swap$ -- 78
 text.length$ -- 5
 text.prefix$ -- 4
 top$ -- 0
-type$ -- 204
+type$ -- 220
 warning$ -- 0
-while$ -- 109
-width$ -- 29
-write$ -- 408
+while$ -- 117
+width$ -- 32
+write$ -- 440
 (There were 4 warnings)

@@ -19,9 +19,26 @@
 \usepackage{cuted} % adds the strip environment that forces equations to take up 2 columns
 
 \usepackage{amsthm}
+%% this removes the parentheses from the optional title in theorems.
+% eg this makes theorems look like "Theorem 1 Pythagorean Theorem"
+% instead of "Theorem 1 (Pythagorean Theorem)
+% this also makes the optional title bold in definitions
+\makeatletter
+\def\thmhead@plain#1#2#3{%
+	\thmname{#1}\thmnumber{\@ifnotempty{#1}{ }\@upn{#2}}%
+	\thmnote{ {\the\thm@notefont#3}}}
+\let\thmhead\thmhead@plain
+\def\th@definition{%
+	\thm@notefont{}% same as heading font
+	\normalfont % body font
+}
+\makeatother
+
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
 \newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
 
 \include{qmMacros}
 \newcommand{\orr}{\mathrm{OR}}
@@ -283,20 +300,18 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 	
 	For example, although the standard minimum weight perfect matching decoder\cite{topologicalQuantumMemory} is only optimal (in the sense of finding the most likely error given the syndrome measurements) for independent $X$ and $Z$ errors, we can still use the matching decoder to achieve fault-tolerance with other types of noise\cite{stephens2014faultTolerance}. While there are several improvements that can be made to the matching decoder that make it work better in other scenarios (e.g., with depolarizing noise\cite{yuan2022modifiedMatching}, or to approximately solve maximum likelihood decoding instead of maximum probability error decoding\cite{criger2018multiPathSummation}), it is only known to be exactly optimal in the case of independent $X$ and $Z$ noise. Wootton and Loss\cite{wootton2012samplingDecoderSurfaceCode} give a Monte Carlo based algorithm for decoding with depolarizing noise that approximates coset probabilities by randomly sampling errors, which outperforms the matching decoder for depolarizing noise. Bravyi, Suchara and Vargo\cite{BSV14} showed how to exactly solve maximum likelihood decoding for independent $X$ and $Z$ noise, and introduced a tensor network decoder that approximates the maximum likelihood decoder for any Pauli noise model. Although they give no rigorous proof that their decoder exactly solves or even approximately solves maximum likelihood decoding in any cases, they give an intuitive physics argument that their decoder should approximate maximum likelihood decoding well and numerically show that it outperforms the matching decoder. The union-find decoder\cite{unionFindDecoder} is another decoder that is only proven to be optimal in a specific scenario (for weight $\leq\frac{d-1}{2}$ errors, where $d$ is the distance of the code used) but is still numerically shown to work well in other scenarios.
 	
+	While much of the early work on decoders for quantum codes focused on simple noise models such as depolarizing noise or independent $X$ and $Z$ errors, much of the recent work on decoders, especially for surface codes, has focused on taking advantage of information about exactly what noise occurs on the quantum computer. This is because (1) quantum computers will not under simple noise such as depolarizing noise or independent $X$ and $Z$ errors, and (2) more irregular noise (or ``biased noise'' as it is commonly referred to), combined with decoders that take advantage of information about the bias in the noise, can actually result in better error thresholds than those for simple noise models\cite{tuckett2018ultrahighThresholdBiasedNoise}\cite{xzzx}. Therefore it is natural to consider decoding algorithms that take as their input not only a set of syndrome measurements, but also a noise model.
+	
 	With all these decoders that are not always optimal but are often excellent approximations, this raises the question of when exactly we can and cannot have good decoding algorithms. Can we find a decoder that is always optimal for all noise models? If not, can we find a decoder that always approximates the solution well for all noise models? Here, we show that the answer to these questions is no (modulo the common complexity theory assumptions $\text{P}\neq\text{NP}$ and $\text{FP}\neq\text{\#P}$).
 	\subsection{Summary of results}
-		We consider noise models where every qubit is acted upon independently by a Pauli noise channel,
-		\begin{align*}
-			\mathcal E(\rho)=(1-p_X-p_Y-p_Z)\rho+p_X X\rho X + p_Y Y\rho Y + p_Z Z\rho Z.
-		\end{align*}
-		In general the probabilities $p_X$, $p_Y$, $p_Z$ will be different for each qubit. We prove 2 theorems about the hardness of decoding the surface code with this simple but general class of noise models.
+		We consider noise models where every qubit $i$ has a Pauli $X$ error with probability $p_X^{(i)}$, a Pauli $Y$ error with probability $p_Y^{(i)}$, a Pauli $Z$ error with probability $p_Z^{(i)}$, and no error with probability $1-p_X^{(i)}-p_Y^{(i)}-p_Z^{(i)}$. In general the probabilities $p_X^{(i)}$, $p_Y^{(i)}$, $p_Z^{(i)}$ will be different for each qubit location $i$. We prove 2 theorems about the hardness of decoding the surface code with this simple but general class of noise models, which we call single-qubit, site-dependent Pauli noise.
 		\begin{restatable*}{theorem}{mpeHardTheorem}
 			\label{mpeHardTheorem}
-			Maximum Probability Error (MPE) decoding the surface code with general Pauli noise is NP-hard.
+			Maximum Probability Error (MPE) decoding the surface code with single-qubit, site-dependent Pauli noise is NP-hard.
 		\end{restatable*}
 		\begin{restatable*}{theorem}{mlHardTheorem}
 			\label{mlHardTheorem}
-			Maximum Likelihood (ML) decoding the surface code with general Pauli noise is \#P-hard.
+			Maximum Likelihood (ML) decoding the surface code with single-qubit, site-dependent Pauli noise is \#P-hard.
 		\end{restatable*}
 	
 		We prove the Theorem \ref{mpeHardTheorem} by reducing directly from SAT. The strategy of the reduction is to construct a noise model that simulates a boolean formula in the sense that there is one possible error for each possible setting of the input variables for the boolean formula. We set the error probabilities such that errors corresponding to satisfying assignments of the formula have higher probabilities than errors corresponding to unsatisfying assignments of the formula, so a MPE decoder will find an error corresponding to a satisfying assignment of the formula, if one exists.
@@ -313,7 +328,15 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 			There exists a constant $c$ such that approximate ML decoding with approximation factor $M(\ell)=2^{\ell^c}$ is NP-hard, where $\ell$ is the number of qubits in the surface code instance.
 		\end{restatable*}
 	
-		This means that although many decoders typically approximate the problem they are trying to solve very well, they cannot hope to approximate the problem in all scenarios (\ie for all noise models and for all sets of syndrome measurements). Here the approximation measures are the probability of the error found (for Corollary \ref{mpeApproxHardCorollary}) and the coset probability of the coset found (for Corollary \ref{mlApproxHardCorollary}). These results consider approximation factors that are a function of the number of qubits in the surface code instance inputted to the decoder. If the approximation measures are $-\log$ probabilities (which is a common metric that decoders work with), instead of just probabilities, then these results translate into hardness of approximation results for polynomial approximation ratios, not exponential.
+		This means that although many decoders typically approximate the problem they are trying to solve very well, they cannot hope to approximate the problem in all scenarios (\ie for all noise models and for all sets of syndrome measurements). Here the approximation measures are the probability of the error found (for Corollary \ref{mpeApproxHardCorollary}) and the coset probability of the coset found (for Corollary \ref{mlApproxHardCorollary}). These results consider approximation factors that are a function of the number of qubits in the surface code instance inputted to the decoder. If the approximation measures are $\log$ probabilities (which is a common metric that decoders work with), instead of just probabilities, then these results translate into hardness of approximation results for polynomial approximation factors, not exponential.
+		
+		In Section \ref{regNoiseSection}, we show that we maintain the hardness results of Theorem \ref{mpeHardTheorem} and Corollary \ref{mpeApproxHardCorollary} if we restrict all the error probabilities to be either 0, or some constant $p$, which we can choose to by any constant in $(0, 0.25)$. We also show that we maintain the hardness result of Theorem \ref{mlHardTheorem} if we restrict the error probabilities to be either 0, $\frac{1}{2}$, $\frac{1}{3}$, or $\frac{1}{4}$, although we lose the hardness of approximation result Corollary \ref{mlApproxHardCorollary} in this case.
+	\subsection{Related Work}
+		Decoding general stabilizer codes is known to be NP-hard for MPE decoding and \#P-hard for ML decoding. Hsieh and Le Gall\cite{npHardnessDecodingQuantumHsiehLeGall11} show that ML decoding for general stabilizer codes is NP-hard when every qubit has independent $X$ and $Z$ errors with some fixed probability by reducing from the problem of decoding classical binary linear codes, which is also known to be NP-hard\cite{classicalDecodingHard78}. Kuo and Lu\cite{hardnessDecodingDepolarizingKuoLu12} showed that MPE and ML decoding of stabilizer codes remains NP-hard with depolarizing noise. Iyer and Poulin strengthened both of those previous results by showing that ML decoding of stabilizer codes is actually \#P-hard, not merely NP-hard. \#P is the complexity class of function problems that count the number of accepting paths for a nondeterministic Turing machine. The canonical complete problem for \#P is \#SAT: counting the number of satisfying assignments of a boolean formula.
+		
+		The above results show that decoding general stabilizer codes is hard by embedding a hard computational problem into the set of stabilizers and syndrome measurements for a quantum code. They show that an optimal decoding algorithm that works for any quantum stabilizer code can be used to solve NP-hard (or \#P-hard) problems. Our results on the hardness of decoding the surface code instead show that an optimal decoding algorithm that only works on the surface code (but importantly, works for any biased Pauli noise model) can be used to solve NP-hard (or \#P-hard) problems. We need the biased Pauli noise ingredient for our results; because we don't have freedom to choose stabilizers in a way that cleverly encodes a hard computational problem, we instead choose a Pauli noise model (and set of syndrome measurements) that encodes a hard computational problem in our reduction.
+		
+		Decoding the surface code is known to be closely related computing partition functions of Ising models, which is known to be \#P-hard\cite{JerrumSinclair93IsingApproximation}. Specifically, the coset probability of an error is exactly the partition function of an Ising model constructed from that error and the noise model\cite{topologicalQuantumMemory,topologicalCodesDepolarizationResilience,ChubbFlammiaStatMechSurfaceCode}. So computing partition functions allows one to determine which error coset has maximum coset probability, \ie to do Maximum Likelihood (ML) decoding. However, this does not directly imply any hardness results for ML decoding, since the task for ML decoding is merely to decide which error coset has the greatest coset probability (\ie which partition function out of several related ones is the greatest), rather than to exactly compute any coset probabilities.
 \section{Background}
 	\subsection{The surface code}
 		Here we review the surface code concepts necessary to understand our reduction. We do not provide a comprehensive introduction to the surface code; see \cite{surfaceCodeReviewFowler} for an excellent overview.
@@ -366,8 +389,19 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 				\label{boundaryConditionStrings}
 			\end{subfigure}
 		\end{figure*}
+	\subsection{Noise Models}
+		While many complicated types of noise are possible on quantum computers, here we focus on the restricted class of \textbf{single-qubit, site-dependent Pauli noise}. Single qubit Pauli noise means that every qubit $i$ has a Pauli $X$ error with probability $p_X^{(i)}$, a Pauli $Y$ error with probability $p_Y^{(i)}$, a Pauli $Z$ error with probability $p_Z^{(i)}$, and no error with probability $1-p_X^{(i)}-p_Y^{(i)}-p_Z^{(i)}$. Site-dependent means that the probabilities $p_X^{(i)}$, $p_Y^{(i)}$, $p_Z^{(i)}$ may be different for each qubit $i$. Equivalently, we may think of each qubit $i$ as undergoing the quantum channel,
+		\begin{align*}
+			\mathcal E^{(i)}(\rho)=(1-p_X^{(i)}-p_Y^{(i)}-p_Z^{(i)})\rho
+			+p_X^{(i)} X\rho X + p_Y^{(i)} Y\rho Y + p_Z^{(i)} Z\rho Z.
+		\end{align*}
+	
+		When we refer to a \textbf{noise model}, we mean a list of probabilities $p_X^{(i)}$, $p_Y^{(i)}$, $p_Z^{(i)}$ for each qubit $i$. Because we are restricting ourselves to this class of noise models, all errors we consider in this paper will be Pauli operators.
 	\subsection{Maximum Probability Error (MPE) decoding versus Maximum Likelihood (ML) decoding}
-		In classical error correction, the decoding task is to find an error (ie, a set of bits that were flipped) that is consistent with the received corrupted codeword, then reverse that error by flipping those same bits. The analogous decoding strategy with quantum error correction is, given a set of syndrome measurements and a noise model (\ie an algorithm to compute probabilities of errors), find the highest probability error $E$ consistent with those syndrome measurements, then reverse that error. This decoding strategy is known as \textbf{Maximum Probability Error (MPE)} decoding.
+		In classical error correction, the decoding task is to find an error (ie, a set of bits that were flipped) that is consistent with the received corrupted codeword, then reverse that error by flipping those same bits. The analogous decoding strategy with quantum error correction is, given a set of syndrome measurements and a noise model (\ie an algorithm to compute probabilities of errors), find the highest probability error $E$ consistent with those syndrome measurements, then reverse that error. This decoding strategy is known as maximum probability error decoding.
+		\begin{definition}[Maximum Probability Error (MPE) decoding]
+			Given a surface code instance, a set of syndrome measurements, and a noise model, find the highest probability Pauli error consistent with those syndrome measurements.
+		\end{definition}
 		
 		However, maximizing the probability of that single error $E$ ignores the fact that there are many errors other than $E$ that are logically equivalent to $E$ and thus have the same correction as $E$. Specifically, given a quantum code with stabilizer group $\mathcal S$, for any error $E$, the coset of the stabilizer group $E\mathcal{S}$ is the set of all errors that are logically equivalent to $E$, \ie are the same up to a stabilizer and thus share the same correction.
 		
@@ -375,7 +409,12 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 		\begin{align}
 			p(E\mathcal S)=\sum_{E'\in E\mathcal S}p(E')\label{cosetProbability}
 		\end{align}
-		where $p(E')$ is the probability of the Pauli error $E'$ occurring. \eqref{cosetProbability} is called the \textbf{coset probability}. The task of the \textbf{Maximum Likelihood (ML)} decoder is to find an error $E$ that maximizes that coset probability $p(E\mathcal S)$. Finding an error that maximizes $p(E\mathcal S)$ is equivalent to finding an error that maximizes the probability that we end up doing the right correction, because $E\mathcal S$ is the set of all errors that have logically equivalent corrections to $E$. This is the sense in which the ML decoder is optimal---it maximizes the probability that we do the right correction.
+		where $p(E')$ is the probability of the Pauli error $E'$ occurring. \eqref{cosetProbability} is called the \textbf{coset probability}. The task of the maximum likelihood decoder is to find an error $E$ that maximizes that coset probability $p(E\mathcal S)$.
+		\begin{definition}[Maximum Likelihood (ML) decoder]
+			Given a surface code instance with stabilizer group $\mathcal S$, a set of syndrome measurements, and a noise model, find a Pauli error $E$ consistent with the syndrome measurements that maximizes the coset probability $p(E\mathcal S)$.
+		\end{definition}
+		
+		Finding an error that maximizes $p(E\mathcal S)$ is equivalent to finding an error that maximizes the probability that we end up doing the right correction, because $E\mathcal S$ is the set of all errors that have logically equivalent corrections to $E$. This is the sense in which the ML decoder is optimal---it maximizes the probability that we do the right correction.
 		
 		Recall that the normalizer of $\mathcal S$, $N(\mathcal S)$, is generated by $\mathcal S$ and the logical operators of the code $\lx_i$ and $\lz_i$. For surface codes with one logical qubit, which are what we work with in this paper, the normalizer is $N(\mathcal S)=\gen{S, \lx, \lz}$. For any error $E$ that is consistent the syndrome measurements, the coset $EN(\mathcal S)$ is the set of all errors consistent with the syndrome measurements. Since $N(\mathcal S)=\gen{S, \lx, \lz}=\mathcal S\cup\lx\mathcal S\cup\lz\mathcal S\cup\lx\lz\mathcal S$ (up to some global phases), the coset $EN(\mathcal S)$ is $E\mathcal S\cup E\bar X\mathcal S\cup E\bar Z\mathcal S\cup E\bar X\bar Z\mathcal S$.
 		
@@ -386,12 +425,6 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 		Another special case where MPE decoding can be solved exactly is low weight errors with depolarizing noise. With depolarizing noise, the maximum probability Pauli error is the minimum weight Pauli error. the Union-Find decoder\cite{unionFindDecoder} finds the maximum probability error for depolarizing noise when the error is know to have weight $\leq\frac{d-1}{2}$, where $d$ is the distance of the surface code instance being considered.
 		
 		Our reduction outputs noise models with explicitly non-independent $X$ and $Z$ errors, and outputs syndrome measurements such that errors consistent with those syndromes have weight $>\frac{d-1}{2}$. This means all known decoders are not guaranteed to exactly solve MPE or ML decoding for the instances outputted by our reduction.
-	\subsection{Related Work}
-		Decoding general stabilizer codes is known to be NP-hard for MPE decoding and \#P-hard for ML decoding. Hsieh and Le Gall\cite{npHardnessDecodingQuantumHsiehLeGall11} show that ML decoding for general stabilizer codes is NP-hard when every qubit has independent $X$ and $Z$ errors with some fixed probability by reducing from the problem of decoding classical binary linear codes, which is also known to be NP-hard\cite{classicalDecodingHard78}. Kuo and Lu\cite{hardnessDecodingDepolarizingKuoLu12} showed that MPE and ML decoding of stabilizer codes remains NP-hard with depolarizing noise. Iyer and Poulin strengthened both of those previous results by showing that ML decoding of stabilizer codes is actually \#P-hard, not merely NP-hard. \#P is a complexity class of function problems that count the number of accepting paths for a nondeterministic Turing machine. The canonical complete problem for \#P is \#SAT: counting the number of satisfying assignments of a boolean formula.
-		
-		The above results show that decoding general stabilizer codes is hard by embedding a hard computational problem into the set of stabilizers and syndrome measurements for a quantum code. They show that an optimal decoding algorithm that works for any quantum stabilizer code can be used to solve NP-hard (or \#P-hard) problems. Our results on the hardness of decoding the surface code instead show that an optimal decoding algorithm that only works on the surface code (but importantly, works for any biased Pauli noise model) can be used to solve NP-hard (or \#P-hard) problems. We need the biased Pauli noise ingredient for our results; because we don't have freedom to choose stabilizers in a way that cleverly encodes a hard computational problem, we instead choose a Pauli noise model (and set of syndrome measurements) that encodes a hard computational problem in our reduction.
-		
-		Decoding the surface code is known to be closely related computing partition functions of Ising models, which is known to be \#P-hard\cite{JerrumSinclair93IsingApproximation}. Specifically, the coset probability of an error is exactly the partition function of an Ising model constructed from that error and the noise model\cite{topologicalQuantumMemory,topologicalCodesDepolarizationResilience,ChubbFlammiaStatMechSurfaceCode}. So computing partition functions allows one to determine which error coset has maximum coset probability, \ie to do Maximum Likelihood (ML) decoding. However, this does not directly imply any hardness results for ML decoding, since the task for ML decoding is merely to decide which error coset has the greatest coset probability (\ie which partition function out of several related ones is the greatest), rather than to exactly compute any coset probabilities.
 \section{Reduction from SAT to Maximum Probability Error (MPE) decoding}
 	In this section we prove our first main theorem.
 	\mpeHardTheorem
@@ -741,7 +774,7 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 			
 			This means approximate ML decoding is NP-hard if $M(\ell)=O\left(2^{n^{1-\epsilon}}\right)$ for some $\epsilon>0$. Since $\ell$ is $n^{O(1)}$, or equivalently $n$ is $\ell^{{O(1)}}$ (since we can assume we are dealing with boolean formulas with total size upper bounded by some polynomial in the number of variables), this means there is some constant $c$ such that approximate ML decoding is NP-hard if the approximation ratio $M(\ell)$ is O$\left(2^{n^c}\right)$.
 		\end{proof}
-\section{Hardness of decoding with more regular noise models}
+\section{Hardness of decoding with more regular noise models} \label{regNoiseSection}
 	The noise models outputted by our reduction are contrived and unphysical. This raises the question, what can we say about the hardness of decoding the surface code with more natural, physically realistic noise models? Here, ``natural'' could mean the error probabilities don't vary too much between qubits, or the error probabilities are never too small or large.
 	
 	In the ML reduction, the topmost qubit of the output wire is ``special'', as the probability of that $X$ error takes on special values. If we don't make that qubit special and instead give it an error probability of $\frac{1}{2}$, like all other qubits with one possible error, then maximum likelihood decoding applied to the resulting noise model can be used to decide Majority-SAT, the problem of deciding whether a boolean formula has more satisfying or unsatisfying assignments. Since an oracle for Majority-SAT can be used to solve \#SAT (\cite{AroraBarak} Lemma 17.7 proves this), surface code decoding is still \#P-hard even if we restrict all qubits to have error probabilities 0, $\frac{1}{2}$, $\frac{1}{3}$, or $\frac{1}{4}$ and don't have a special qubit with more specific error probabilities. However, we then lose the hardness of approximation result Corollary \ref{mlApproxHardCorollary}. This is because an approximate ML decoder with constant approximation ratio $M$ will only be able to decide the BPP-complete promise problem of whether a boolean formula has at least $2^n\frac{M}{M+1}$ satisfying assignments or at most $2^n\frac{1}{M+1}$ satisfying assignments, promised that one of those is the case.
