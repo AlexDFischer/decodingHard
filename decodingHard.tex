@@ -330,7 +330,7 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 	
 		This means that although many decoders typically approximate the problem they are trying to solve very well, they cannot hope to approximate the problem in all scenarios (\ie for all noise models and for all sets of syndrome measurements). Here the approximation measures are the probability of the error found (for Corollary \ref{mpeApproxHardCorollary}) and the coset probability of the coset found (for Corollary \ref{mlApproxHardCorollary}). These results consider approximation factors that are a function of the number of qubits in the surface code instance inputted to the decoder. If the approximation measures are $\log$ probabilities (which is a common metric that decoders work with), instead of just probabilities, then these results translate into hardness of approximation results for polynomial approximation factors, not exponential.
 		
-		In Section \ref{regNoiseSection}, we show that we maintain the hardness results of Theorem \ref{mpeHardTheorem} and Corollary \ref{mpeApproxHardCorollary} if we restrict all the error probabilities to be either 0, or some constant $p$, which we can choose to by any constant in $(0, 0.25)$. We also show that we maintain the hardness result of Theorem \ref{mlHardTheorem} if we restrict the error probabilities to be either 0, $\frac{1}{2}$, $\frac{1}{3}$, or $\frac{1}{4}$, although we lose the hardness of approximation result Corollary \ref{mlApproxHardCorollary} in this case.
+		In Section \ref{regNoiseSection}, we show that we maintain the hardness results of Theorem \ref{mpeHardTheorem} and Corollary \ref{mpeApproxHardCorollary} if we restrict all the error probabilities to be either 0, or some constant $p$, which we can choose to be any constant in $(0, 0.25)$. We also show that we maintain the hardness result of Theorem \ref{mlHardTheorem} if we restrict the error probabilities to be either 0, $\frac{1}{2}$, $\frac{1}{3}$, or $\frac{1}{4}$, although we lose the hardness of approximation result Corollary \ref{mlApproxHardCorollary} in this case.
 	\subsection{Related Work}
 		Decoding general stabilizer codes is known to be NP-hard for MPE decoding and \#P-hard for ML decoding. Hsieh and Le Gall\cite{npHardnessDecodingQuantumHsiehLeGall11} show that ML decoding for general stabilizer codes is NP-hard when every qubit has independent $X$ and $Z$ errors with some fixed probability by reducing from the problem of decoding classical binary linear codes, which is also known to be NP-hard\cite{classicalDecodingHard78}. Kuo and Lu\cite{hardnessDecodingDepolarizingKuoLu12} showed that MPE and ML decoding of stabilizer codes remains NP-hard with depolarizing noise. Iyer and Poulin strengthened both of those previous results by showing that ML decoding of stabilizer codes is actually \#P-hard, not merely NP-hard. \#P is the complexity class of function problems that count the number of accepting paths for a nondeterministic Turing machine. The canonical complete problem for \#P is \#SAT: counting the number of satisfying assignments of a boolean formula.
 		
@@ -486,7 +486,7 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 		\caption{Any boolean formula can be viewed as a boolean circuit with a layer of fan-out gates on the input wires, then some wire crossings, then AND, OR, and NOT gates without any wire crossings. This is because the part of the circuit graph above the fan-out gates is a tree, and all trees are planar.}\label{booleanCircuit}
 	\end{figure*}
 
-	Now we describe our notation for writing down noise models and errors. We consider Pauli noise models where every qubit has specific probabilities $p_X$, $p_Y$, $p_Z$ of $X$, $Y$, and $Z$ errors respectively. In all the figures in this paper, drawing red (bold-faced) operators on a qubit means we are referring to a specific error. Drawing purple (non-bold) operators on a qubit means we are referring to a noise model---that is, the list of probabilities $p_X$, $p_Y$, $p_Z$ for each qubit. If we draw a single operator (eg $X$) on a qubit when describing a noise model, that means that that error occurs with the fixed probability $p$, and no error occurs with probability $1-p$. The exact value of $p$ isn't important for this reduction, but for concreteness we set $p=0.1$ for the remainder of this section. If we draw multiple operators on a qubit (eg if we draw $X,Z$, or if we draw $X,Y,Z$), that means that each of those operators can occur as an error, each with probability $p$, and no error occurs with probability $1-2p$ or $1-3p$. If we draw a noise model on a surface code without a boundary, it is to be understood that it is only a segment of our construction and will be stitched together with the other gadgets.
+	Now we describe our notation for writing down noise models and errors. We consider Pauli noise models where every qubit has specific probabilities $p_X$, $p_Y$, $p_Z$ of $X$, $Y$, and $Z$ errors respectively. In all the figures in this paper, drawing red (bold-faced) operators on a qubit means we are referring to a specific error. Drawing purple (non-bold) operators on a qubit means we are referring to a noise model---that is, the list of probabilities $p_X$, $p_Y$, $p_Z$ for each qubit. If we draw a single operator (eg $X$) on a qubit when describing a noise model, that means that that error occurs with the fixed probability $p$, and no error occurs with probability $1-p$. Our results hold if $p$ is any constant in $(0, 0.25)$. If we draw multiple operators on a qubit (eg if we draw $X,Z$, or if we draw $X,Y,Z$), that means that each of those operators can occur as an error, each with probability $p$, and no error occurs with probability $1-2p$ or $1-3p$. If we draw a noise model on a surface code without a boundary, it is to be understood that it is only a segment of our construction and will be stitched together with the other gadgets.
 	
 	Now we can define the first gadget in our reduction, the variable gadget, which is in \figref{variableGadget}. In this gadget the noise model means there will either be one string of $X$ errors starting at the bottom boundary and continuing up to the rest of the circuit, or no errors at all in this gadget. If the string of $X$ errors goes up to the rest of the circuit, then that variable is true, and if there is no such string of $X$ errors, then that variable is false. In general a wire in this reduction will be a string of possible $X$ errors---if there actually are $X$ errors present in that string in the error, then that wire is true, otherwise the wire is false.
 	
@@ -777,38 +777,51 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 \section{Hardness of decoding with more regular noise models} \label{regNoiseSection}
 	The noise models outputted by our reduction are contrived and unphysical. This raises the question, what can we say about the hardness of decoding the surface code with more natural, physically realistic noise models? Here, ``natural'' could mean the error probabilities don't vary too much between qubits, or the error probabilities are never too small or large.
 	
-	In the ML reduction, the topmost qubit of the output wire is ``special'', as the probability of that $X$ error takes on special values. If we don't make that qubit special and instead give it an error probability of $\frac{1}{2}$, like all other qubits with one possible error, then maximum likelihood decoding applied to the resulting noise model can be used to decide Majority-SAT, the problem of deciding whether a boolean formula has more satisfying or unsatisfying assignments. Since an oracle for Majority-SAT can be used to solve \#SAT (\cite{AroraBarak} Lemma 17.7 proves this), surface code decoding is still \#P-hard even if we restrict all qubits to have error probabilities 0, $\frac{1}{2}$, $\frac{1}{3}$, or $\frac{1}{4}$ and don't have a special qubit with more specific error probabilities. However, we then lose the hardness of approximation result Corollary \ref{mlApproxHardCorollary}. This is because an approximate ML decoder with constant approximation ratio $M$ will only be able to decide the BPP-complete promise problem of whether a boolean formula has at least $2^n\frac{M}{M+1}$ satisfying assignments or at most $2^n\frac{1}{M+1}$ satisfying assignments, promised that one of those is the case.
-	
-	\begin{figure}
-		\centering\includegraphics[width=4in]{homogeneousMPE}
-		\centering\begin{tikzpicture}
-			
-			\draw[draw=black,line width=1pt] (0,0) rectangle ++(15,10);
-			
-			%% original MPE reduction
-			\draw[draw=black,line width=1pt] (0,0) rectangle ++(5,3);
-			
-			\draw (1, 0) -- (1, 1);
-			\draw (2, 0) -- (2, 1);
-			\node at (3, 0.5) {$\cdots$};
-			\draw (4, 0) -- (4, 1);
-			\draw[draw=black,line width=1pt] (0.5,1) rectangle ++(4,1);
-			\node at (2.5, 1.5) {circuit};
-			\draw (2.5, 2) -- (2.5, 3);
-			\node at (3.5, 2.5) {$\longleftarrow$ output};
-			\node[align=center] at (7.5, 2) {$\longleftarrow$ original MPE reduction; \\ uses $\ell$ qubits};
-			
-			%% new part of reduction
-			\draw (2.5, 3) -- (2.5, 4);
-			\node at (2.5, 4.5) {NOT};
-			\draw[draw=black,line width=1pt] (2,4) rectangle ++(1,1);
-			\draw (2.5, 5) -- (2.5, 6);
-			
-		\end{tikzpicture}
-		\caption{A modification of the reduction (as outlined in \figref{reductionOverview}) that lets all qubits have the same probabilities for possible errors $p$, instead of the one special qubit with error probability $1-p^{\ell}$. \todo make this into a real figure if this result is worthy of making it into the paper.}\label{homogeneousMPE}
-	\end{figure}
-	
-	We can also modify the MPE reduction so that the topmost qubit of the output wire doesn't have the physically unrealistic error rate $1-p^{\ell}$. This modification is in \figref{homogeneousMPE}. The modification adds a NOT gate on the output wire and an $\ell$-FAN-OUT gate (\ie a gate that makes $\ell$ copies of its input), where $\ell$ is the number of qubits used in the unmodified version of the reduction as outlined in \figref{reductionOverview}. These extra gadgets mean that the probabilities of errors corresponding to unsatisfying assignments pick up the term $p^{O(\ell)}$, and errors corresponding to satisfying assignments pick up the term $\left(1-p^{O(\ell)}\right)$. This means we can still lower bound the probability of any error corresponding to a satisfying assignment by the probability of any error corresponding to an unsatisfying assignment as we did in the proof of Theorem \ref{mpeHardTheorem}. With this modification we can still get the hardness of approximation result for MPE decoding by using a $\left(-\log_p(M(\ell))+\ell\right)$-FAN-OUT gate instead of a $\ell$-FAN-OUT gate. \todo this explanation is a little terse---elaborate more if we include it in final version
+	\subsection{More regular noise models for MPE reduction}
+		\begin{figure}
+			\centering\begin{tikzpicture}
+				
+				\draw[draw=black,line width=1pt] (0,0) rectangle ++(5,8);
+				
+				%% original MPE reduction
+				\draw[draw=black,line width=1pt] (0.1,0.1) rectangle ++(4.8,2.8);
+				
+				\draw (1, 0) -- (1, 1);
+				\draw (2, 0) -- (2, 1);
+				\node at (3, 0.5) {$\cdots$};
+				\draw (4, 0) -- (4, 1);
+				\draw[draw=black,line width=1pt] (0.5,1) rectangle ++(4,1);
+				\node at (2.5, 1.5) {circuit};
+				\draw (2.5, 2) -- (2.5, 3);
+				\node at (3.5, 2.5) {$\longleftarrow$ output};
+				\node[align=center] at (1.25, 3.75) {original MPE \\ reduction; \\ uses $\ell$ qubits \\ $\downarrow$};
+				
+				%% new part of reduction
+				\draw (2.5, 3) -- (2.5, 5);
+				\node at (2.5, 5.5) {NOT};
+				\draw[draw=black,line width=1pt] (2,5) rectangle ++(1,1);
+				\draw (2.5, 6) -- (2.5, 8);
+				
+				\node[align=center] at (1, 7) {length $2\ell$ \\ wire};
+				\draw (2.3, 6.1) -- (2.1, 6.1) -- (2.1, 7.9) -- (2.3, 7.9);
+				\draw (2.1, 7) -- (1.8, 7);
+			\end{tikzpicture}
+			\caption{A modification of the reduction (as outlined in \figref{reductionOverview}) that lets all qubits have the same probabilities for possible errors $p$, instead of the one special qubit with error probability $1-p^{\ell}$.}\label{homogeneousMPE}
+		\end{figure}
+		
+		We can also modify the MPE reduction so that the topmost qubit of the output wire doesn't have the physically unrealistic error rate $1-p^{\ell}$. This modification is in \figref{homogeneousMPE}. The modification adds a NOT gate on the output wire and a length $2\ell$ wire onto the original output wire, where $\ell$ is the number of qubits used in the unmodified version of the reduction as outlined in \figref{reductionOverview}. This modification means that the probability of any error corresponding to a satisfying assignment picks up a $(1-p)^{2\ell}$ term, and the probability of any error corresponding to an unsatisfying assignment picks up a $p^{2\ell}$ term.
+		
+		This means we can lower bound the probability of any error corresponding to a satisfying assignment by
+		\begin{align*}
+			\pr{\text{error corresp.~to satisfying assignment}}\geq p^{\ell}(1-p)^{2\ell}
+			=p^{\ell}\left((1-p)^2\right)^{\ell}
+			> p^{\ell}p^{\ell}
+			=p^{2\ell}.
+		\end{align*}
+		Here we used the fact that $p\in(0,0.25)\implies (1-p)^2>p$. The probability of any error corresponding to an unsatisfying assignment is trivially upper bounded by $p^{2\ell}$. This means that any error corresponding to a satisfying assignment will have a higher probability than any error corresponding to an unsatisfying assignment. Thus MPE decoding in this setting is still NP-hard.
+		
+	\subsection{More regular noise models for ML reduction}
+		In the ML reduction, the topmost qubit of the output wire is ``special'', as the probability of that $X$ error takes on special values. If we don't make that qubit special and instead give it an error probability of $\frac{1}{2}$, like all other qubits with one possible error, then maximum likelihood decoding applied to the resulting noise model can be used to decide Majority-SAT, the problem of deciding whether a boolean formula has more satisfying or unsatisfying assignments. Since an oracle for Majority-SAT can be used to solve \#SAT (\cite{AroraBarak} Lemma 17.7 proves this), surface code decoding is still \#P-hard even if we restrict all qubits to have error probabilities 0, $\frac{1}{2}$, $\frac{1}{3}$, or $\frac{1}{4}$ and don't have a special qubit with more specific error probabilities. However, we then lose the hardness of approximation result Corollary \ref{mlApproxHardCorollary}. This is because an approximate ML decoder with constant approximation ratio $M$ will only be able to decide the BPP-complete promise problem of whether a boolean formula has at least $2^n\frac{M}{M+1}$ satisfying assignments or at most $2^n\frac{1}{M+1}$ satisfying assignments, promised that one of those is the case.
 	
 	Although these minor modifications to the reductions do make the resulting noise models slightly more homogeneous, they still result in many qubits in the reduction having 0 error probability, which is clearly physically unrealistic. Therefore we leave it as an open problem whether one can show any hardness results for decoding with physically realistic noise models. Even for simple depolarizing noise there are no known optimal decoders. Can we get any hardness results for noise models as simple as depolarizing noise?
 
