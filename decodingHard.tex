@@ -1,4 +1,6 @@
-\documentclass[a4paper]{article}
+\documentclass[a4paper,onecolumn,11pt]{quantumarticle}
+
+\pdfoutput=1 % quantumarticle document class wants this, and the arxiv recommends it
 
 \usepackage{amsmath}
 \usepackage{amsfonts}
@@ -10,7 +12,7 @@
 \usepackage{tikz}
 \usepackage{subcaption}
 \usepackage{ifthen}
-\usepackage{tgadventor}
+%\usepackage{tgadventor}
 \usepackage[T1]{fontenc}
 \usepackage[title]{appendix} % make appendices have titles like "Appendix A"
 \usepackage{thmtools,thm-restate} % allow you to restate theorems, lemmas etc without renumbering them, with restatable environment
@@ -284,8 +286,9 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 \begin{document}
 \maketitle
 
-\section*{Abstract}
+\begin{abstract}
 	Consider the problem of decoding the surface code where the noise model is Pauli noise with a different set of probabilities $p_X$, $p_Y$, $p_Z$ of Pauli errors assigned to each qubit. We prove computational hardness results for several decoding problems under this simple but general class of noise models. Specifically, we show that Maximum Probability Error (MPE) decoding is NP-hard, and Maximum Likelihood (ML) decoding is \#P-hard. We reduce directly from SAT for MPE decoding, and from \#SAT for ML decoding, by constructing a noise model that simulates a boolean formula. We also give hardness of approximation results for MPE and ML decoding.
+\end{abstract}
 
 \tableofcontents
 
@@ -830,12 +833,13 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 	Although these minor modifications to the reductions do make the resulting noise models slightly more homogeneous, they still result in many qubits in the reduction having 0 error probability, which is clearly physically unrealistic. Therefore we leave it as an open problem whether one can show any hardness results for decoding with physically realistic noise models. Even for simple depolarizing noise there are no known optimal decoders. Can we get any hardness results for noise models as simple as depolarizing noise?
 
 \section{Conclusion and discussion}
+	
 	\todo
 	
 \section{Acknowledgments}
 	\todo
 
-\bibliographystyle{alphaurl}
+\bibliographystyle{quantum}
 \bibliography{../bib/bib}{}
 
 \pagebreak

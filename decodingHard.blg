@@ -1,61 +1,46 @@
 This is BibTeX, Version 0.99d (TeX Live 2022)
 Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: decodingHard.aux
-The style file: alphaurl.bst
-Reallocated glb_str_ptr (elt_size=4) to 20 items from 10.
-Reallocated global_strs (elt_size=200001) to 20 items from 10.
-Reallocated glb_str_end (elt_size=4) to 20 items from 10.
-Reallocated singl_function (elt_size=4) to 100 items from 50.
-Reallocated singl_function (elt_size=4) to 100 items from 50.
+The style file: quantum.bst
 Database file #1: ../bib/bib.bib
-Warning--I'm ignoring topologicalQuantumMemory's extra "url" field
---line 363 of file ../bib/bib.bib
-Warning--I'm ignoring ZuchongzhiSurfaceCodeExperiment21's extra "url" field
---line 540 of file ../bib/bib.bib
-Warning--I'm ignoring Google2022suppressing's extra "url" field
---line 553 of file ../bib/bib.bib
-Warning--I'm ignoring wootton2012samplingDecoderSurfaceCode's extra "url" field
---line 652 of file ../bib/bib.bib
-Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
 You've used 28 entries,
-            3307 wiz_defined-function locations,
-            935 strings with 12943 characters,
-and the built_in function-call counts, 17017 in all, are:
-= -- 1825
-> -- 761
-< -- 5
-+ -- 253
-- -- 248
-* -- 1253
-:= -- 2486
-add.period$ -- 113
+            2733 wiz_defined-function locations,
+            878 strings with 12044 characters,
+and the built_in function-call counts, 14597 in all, are:
+= -- 1344
+> -- 331
+< -- 1
++ -- 225
+- -- 93
+* -- 797
+:= -- 1884
+add.period$ -- 107
 call.type$ -- 28
-change.case$ -- 202
-chr.to.int$ -- 28
+change.case$ -- 98
+chr.to.int$ -- 0
 cite$ -- 28
-duplicate$ -- 461
-empty$ -- 1423
-format.name$ -- 274
-if$ -- 4151
-int.to.chr$ -- 1
-int.to.str$ -- 0
-missing$ -- 29
-newline$ -- 172
-num.names$ -- 84
-pop$ -- 277
+duplicate$ -- 591
+empty$ -- 1736
+format.name$ -- 93
+if$ -- 3640
+int.to.chr$ -- 0
+int.to.str$ -- 28
+missing$ -- 245
+newline$ -- 165
+num.names$ -- 28
+pop$ -- 115
 preamble$ -- 1
-purify$ -- 231
+purify$ -- 0
 quote$ -- 0
-skip$ -- 1085
+skip$ -- 743
 stack$ -- 0
-substring$ -- 702
-swap$ -- 78
-text.length$ -- 5
-text.prefix$ -- 4
+substring$ -- 1697
+swap$ -- 105
+text.length$ -- 1
+text.prefix$ -- 0
 top$ -- 0
-type$ -- 220
+type$ -- 0
 warning$ -- 0
 while$ -- 117
-width$ -- 32
-write$ -- 440
-(There were 4 warnings)
+width$ -- 30
+write$ -- 326
