@@ -46,6 +46,10 @@
 \newcommand{\orr}{\mathrm{OR}}
 \newcommand{\andd}{\mathrm{AND}}
 \newcommand{\nott}{\mathrm{NOT}}
+\newcommand{\p}{\mathrm{P}}
+\newcommand{\np}{\mathrm{NP}}
+\newcommand{\fp}{\mathrm{FP}}
+\newcommand{\sharpP}{\mathrm{\#P}}
 
 \newcommand{\todo}{{\Large\textcolor{red}{\textbf{TODO}}}}
 
@@ -830,11 +834,14 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 	\subsection{More regular noise models for ML reduction}
 		In the ML reduction, the topmost qubit of the output wire is ``special'', as the probability of that $X$ error takes on special values. If we don't make that qubit special and instead give it an error probability of $\frac{1}{2}$, like all other qubits with one possible error, then maximum likelihood decoding applied to the resulting noise model can be used to decide Majority-SAT, the problem of deciding whether a boolean formula has more satisfying or unsatisfying assignments. Since an oracle for Majority-SAT can be used to solve \#SAT (\cite{AroraBarak} Lemma 17.7 proves this), surface code decoding is still \#P-hard even if we restrict all qubits to have error probabilities 0, $\frac{1}{2}$, $\frac{1}{3}$, or $\frac{1}{4}$ and don't have a special qubit with more specific error probabilities. However, we then lose the hardness of approximation result Corollary \ref{mlApproxHardCorollary}. This is because an approximate ML decoder with constant approximation ratio $M$ will only be able to decide the BPP-complete promise problem of whether a boolean formula has at least $2^n\frac{M}{M+1}$ satisfying assignments or at most $2^n\frac{1}{M+1}$ satisfying assignments, promised that one of those is the case.
 	
-	Although these minor modifications to the reductions do make the resulting noise models slightly more homogeneous, they still result in many qubits in the reduction having 0 error probability, which is clearly physically unrealistic. Therefore we leave it as an open problem whether one can show any hardness results for decoding with physically realistic noise models. Even for simple depolarizing noise there are no known optimal decoders. Can we get any hardness results for noise models as simple as depolarizing noise?
+	Although these minor modifications to the reductions do make the resulting noise models slightly more homogeneous, they still result in many qubits in the reduction having 0 error probability, which is clearly physically unrealistic. We leave it as an open problem whether one can show any hardness results for decoding with more physically realistic noise models.
 
 \section{Conclusion and discussion}
+	We have shown computational hardness results for MPE decoding and ML decoding of the surface code, and for approximate versions of those problems. Therefore no decoding algorithm can always solve, or even always approximate, MPE or ML decoding for all possible noise models and syndrome measurements (modulo the standard computational complexity assumptions $\p\neq\np$ and $\fp\neq\sharpP$). This provides some explanation as to why there are very few special cases where any surface code decoding algorithms are known to be optimal or approximately optimal in any rigorous sense.
 	
-	\todo
+	These no-go results are not actually bad news for quantum computing. We know that we can achieve fault tolerance with the imperfect decoders we have now. This is because the current decoders get the right answer almost all of the time---\ie on almost all sets of syndrome measurements with physically reasonable noise models. The specific syndrome measurements and noise models that we have shown defeat all decoders are unlikely and physically unrealistic enough that they will not interfere with fault tolerant quantum computation in practice.
+	
+	Indeed, the main shortcoming of our work is that the noise models outputted by our reductions are contrived and physically unrealistic. No real qubits will ever have 0 error rate, as is the case with most of the qubits in our reduction. An interesting open problem is to establish hardness results for surface code decoding with more realistic noise models. Even for simple depolarizing noise there are no known optimal decoders. Can we get any hardness results for noise models as simple as depolarizing noise? Or can we further characterize the special cases where we do have provably optimal decoders for the surface code?
 	
 \section{Acknowledgments}
 	\todo
