@@ -58,11 +58,11 @@
 \definecolor{syndromeColor}{rgb}{0, 0, 0} % black
 
 \tikzset{
-	noiseStyle/.style={text=noiseColor,font=\small\sffamily}
+	noiseStyle/.style={text=noiseColor,font=\scriptsize\sffamily}
 }
 
 \tikzset{
-	errorStyle/.style={text=errorColor,font=\large\sffamily, node font=\bfseries}
+	errorStyle/.style={text=errorColor,font=\normalsize\sffamily, node font=\bfseries}
 }
 
 \tikzset{
@@ -74,7 +74,7 @@ labelStyle/.style={align=center,text=labelColor,font=\small}
 }
 
 \tikzset{
-syndromeStyle/.style={text=syndromeColor,font=\small}
+syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 }
 
 %%%%%
@@ -146,7 +146,7 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 \newcommand{\andGadget}{
 \surfaceCodeCheckerboard{30}{27}{false}{false}{false}
 
-\node at (12.5, 19.5) {$-1$};
+\node[syndromeStyle] at (12.5, 19.5) {$-1$};
 
 %%%%% y1
 \node at (12,21) [noiseStyle] {Y};
@@ -154,7 +154,7 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 %%%%% output wire
 \foreach \y in {22,23} \node at (12,\y) [noiseStyle] {Z};
 \draw[draw=black,line width=1pt] (10,23.3) rectangle ++(4,1.35);
-\node [labelStyle] at (12, 24) {convert to \\ $X$ string};
+\node [labelStyle,font=\scriptsize] at (12, 24) {convert to \\ $X$ string};
 \foreach \y in {25,26} \node at (12,\y) [noiseStyle] {X};
 
 \node [labelStyle] at (12, 26.5) {output wire};
@@ -176,7 +176,7 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 %%%%% input wire 1: branch 2  from x1 to convert to z string gadget
 %%%%% including z string that comes out left of that gadget and zigzags
 \draw[draw=black,line width=1pt] (6.5, 11.5) rectangle ++(5, 6);
-\node [labelStyle] at (7, 18.3) {this is a convert to \\ $Z$ string gadget};
+\node [labelStyle] at (7, 18.4) {this is a convert to \\ $Z$ string gadget};
 
 \foreach \x in {4,...,9} \node at (\x, 9) [noiseStyle] {X};
 \foreach \y in {10,11,12} \node at (10,\y) [noiseStyle] {X};
@@ -197,7 +197,7 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 \node at (12,4) [noiseStyle] {X};
 \node at (12,3) [noiseStyle] {X,Z};
 \foreach \y in {2,1} \node at (12,\y) [noiseStyle] {X};
-\node [labelStyle] at (9, 0.5) {to bottom boundary $\downarrow$};
+\node [labelStyle] at (8.4, 0.5) {to bottom boundary $\downarrow$};
 
 \foreach \x in {9,...,4} \node at (\x, 12) [noiseStyle] {Z};
 \foreach \x in {1,2} \node at (\x,12) [noiseStyle] {Z};
@@ -217,14 +217,14 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 \node at (12,5) [noiseStyle] {Y};
 \foreach \x in {11,...,4} \node at (\x,5) [noiseStyle] {Z};
 \foreach \x in {2,1} \node at (\x,5) [noiseStyle] {Z};
-\node [labelStyle] at (0, 5.5) {to left boundary \\ $\longleftarrow$};
+\node [labelStyle] at (-0.2, 5.5) {to left boundary \\ $\longleftarrow$};
 
 %%%%% upper left Z string to boundary
 \node at (12,20) [noiseStyle] {Z};
 \node at (10,22) [noiseStyle] {Z};
 \node at (9,23) [noiseStyle] {Z};
 \foreach \x in {8,7,6} \node at (\x,23) [noiseStyle] {Z};
-\node [labelStyle] at (2.8, 23) {to left boundary $\longleftarrow$};
+\node [labelStyle] at (2.2, 23) {to left boundary $\longleftarrow$};
 
 %%%%% input wire 2: branch 1 to y1
 \node [labelStyle] at (24, -0.5) {input 2};
@@ -261,7 +261,7 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 \node at (13, 3) [noiseStyle] {Z};
 \foreach \x in {11,...,4} \node at (\x, 3) [noiseStyle] {Z};
 \foreach \x in {2,1} \node at (\x, 3) [noiseStyle] {Z};
-\node [labelStyle] at (0, 3.5) {to left boundary \\ $\longleftarrow$};
+\node [labelStyle] at (-0.2, 3.5) {to left boundary \\ $\longleftarrow$};
 
 \foreach \x in {17,18} \node at (\x, 14) [noiseStyle] {X};
 \foreach \y in {15,16} \node at (19,\y) [noiseStyle] {X};
@@ -272,7 +272,7 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 \node at (14,4) [noiseStyle] {X};
 \foreach \y in {2,1} \node at (14,\y) [noiseStyle] {X};
 
-\node [labelStyle] at (17, 0.5) {$\downarrow$ to bottom boundary};
+\node [labelStyle] at (17.6, 0.5) {$\downarrow$ to bottom boundary};
 }
 \newcommand{\figref}[1]{Fig.~\ref{#1}}
 \newcommand{\appref}[1]{Appendix \ref{#1}}
@@ -704,13 +704,13 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 		Clearly, if there is a string of $X$ errors going up from the bottom of the gadget, then there will be no string of $X$ errors going up above the $-1$ syndrome measurement. And if there is no string of $X$ errors going up from the bottom of the gadget, then there will be a string of $X$ errors going up above the $-1$ syndrome measurement.
 	\subsection{AND gadget}
 		\begin{figure*}
-			\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+			\centering\begin{tikzpicture}[x=0.45cm,y=0.45cm]
 				\andGadget
 			\end{tikzpicture}
 			\caption{The AND gadget.}\label{andGadget}
 		\end{figure*}
 	
-		The AND gadget, given in \figref{andGadget}, is complicated, and we save the explanation for how it works for \appref{andGadgetAnalysis}. The 4 possible errors for this gadget (corresponding to the 4 possible values of the 2 input wires) are given in \figref{andGadgetPossibleErrors}.
+		The AND gadget, given in \figref{andGadget}, is complicated, and we save the explanation for how it works for \appref{andGadgetAnalysis}. The 4 possible errors for this gadget (corresponding to the 4 possible values of the 2 input wires) are given in \figref{andGadgetPossibleErrors} in \appref{andGadgetAnalysis}.
 	\subsection{Putting it all together: spacing between the gadgets}
 		When we stitch all these gadgets together, we need to leave enough space for all the relevant $X$ and $Z$ strings to cross each other and go to the boundary. Each gadget has a constant number of strings leaving it that go to the boundary, and the number of gadgets is given by some polynomial in the number of variables and clauses. Therefore we only need to add a polynomial amount of space between all the gadgets to leave space for all those strings to have space to cross each other and go to the boundary. Thus we can stitch together all these gadgets and get a surface code instance with syndrome measurements and a noise model with total size that is bounded by some polynomial in the number of clauses and variables. This completes the reduction.
 	\subsection{Hardness of approximate MPE decoding}
@@ -851,7 +851,7 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 	
 	\begin{figure*}
 		\begin{subfigure}{\textwidth}
-			\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+			\centering\begin{tikzpicture}[x=0.45cm,y=0.45cm]
 				\andGadget
 				\node at (12, 20) [errorStyle] {Z};
 				\node at (11, 21) [errorStyle] {Z};
@@ -862,7 +862,7 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 		\end{subfigure}
 	\end{figure*}\begin{figure*}\ContinuedFloat
 		\begin{subfigure}{\textwidth}
-			\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+			\centering\begin{tikzpicture}[x=0.45cm,y=0.45cm]
 				\andGadget
 				\foreach \y in {0,...,4} \node at (3, \y) [errorStyle] {X};
 				\node at (3, 5) [errorStyle] {Y};
@@ -905,7 +905,7 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 		\end{subfigure}
 	\end{figure*}\begin{figure*}\ContinuedFloat
 		\begin{subfigure}{\textwidth}
-			\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+			\centering\begin{tikzpicture}[x=0.45cm,y=0.45cm]
 				\andGadget
 				\foreach \y in {0,1,2} \node at (24, \y) [errorStyle] {X};
 				\node at (24, 3) [errorStyle] {Y};
@@ -939,7 +939,7 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 		\end{subfigure}
 	\end{figure*}\begin{figure*}\ContinuedFloat
 		\begin{subfigure}{\textwidth}
-				\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+				\centering\begin{tikzpicture}[x=0.45cm,y=0.45cm]
 				\andGadget
 				\foreach \y in {0,...,21} \node at (3, \y) [errorStyle] {X};
 				\foreach \x in {4,...,11} \node at (\x, 21) [errorStyle] {X};
@@ -958,7 +958,7 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 		\caption{The 4 possible errors in the AND gadget. We will prove that these are the only 4 possible errors.}\label{andGadgetPossibleErrors}
 	\end{figure*}
 	\begin{figure*}
-		\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+		\centering\begin{tikzpicture}[x=0.45cm,y=0.45cm]
 			\andGadget
 			
 			\node [locationLabelStyle] at (10, 25) {Y1};
@@ -1115,7 +1115,7 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 	The NOT gadget is similarly trivial. When its input is changed, the change in the error for that gadget is a string of $X$ errors that starts at the bottom of that gadget (\ie comes from the bottom boundary) and continues upwards to the rest of the circuit. The AND gadget, however, has more complicated behavior when one or both of its inputs is changed, and it requires case analysis. We consider the case when its left input variable is changed; essentially the same argument applies if its right input variable is changed. This case breaks down into 2 sub-cases---the case when the right input variable is true, and the case when the right input variable is false. If both inputs are changed, the resulting change in the error for this gadget is the combination of error changes that would happen if the left input were changed then the right input were changed.
 	\subsection{Case 1: left input variables is changed, right input variable is false}
 		\begin{figure}
-			\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+			\centering\begin{tikzpicture}[x=0.45cm,y=0.45cm]
 				\andGadget
 				
 				%%%%% upper left Z string to boundary
@@ -1170,7 +1170,7 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 		\figref{andGadgetChangeFalse} shows the change in the error for an AND gadget when the left input's value is changed and the right input is false.  This is the operation that would have to be applied to change between the error in \figref{andGadgetFF} and \figref{andGadgetTF}, up to a global phase. This change in the error is a combination of an $X$ string that starts at the left input (\ie comes from the bottom boundary) and ends at the bottom boundary, and a $Z$ string that starts and ends at the left boundary. This change does not affect the output of this AND gadget.
 	\subsection{Case 2: left input variables is changed, right input variable is true}
 		\begin{figure}
-			\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+			\centering\begin{tikzpicture}[x=0.45cm,y=0.45cm]
 				\andGadget
 				
 				%%%%% y1
@@ -1186,9 +1186,8 @@ syndromeStyle/.style={text=syndromeColor,font=\small}
 				\foreach \y in {20,22,23} \node at (12,\y) [errorStyle] {Z};
 				\foreach \y in {25,26} \node at (12,\y) [errorStyle] {X};
 				
-				% the following 2 nodes don't have the style errorStyle, but rather that style with a smaller font, because the large font looks obnoxious
-				\node [errorStyle,font=\sffamily] at (5, 24) {Z string to left boundary $\longleftarrow$};
-				\node [errorStyle,font=\sffamily] at (19.5, 24) {$\searrow$ X string to bottom boundary};
+				\node [errorStyle] at (4, 24) {Z string to left boundary $\longleftarrow$};
+				\node [errorStyle] at (20.5, 24) {$\searrow$ X string to bottom boundary};
 				
 				%%%%% input wire 2: branch 1 to y1
 				\foreach \y in {9,...,12} \node at (24, \y) [errorStyle] {X};
