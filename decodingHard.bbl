@@ -93,7 +93,7 @@ Yaping Yuan and Chung-Chin Lu.
   depolarizing channels''~(2022).
 \newblock  \href{http://arxiv.org/abs/2202.11239}{arXiv:2202.11239}.
 
-\bibitem{criger2018multiPathSummation}
+\bibitem{multiPathSummationCriger2018}
 Ben Criger and Imran Ashraf.
 \newblock ``Multi-path summation for decoding 2d topological codes''.
 \newblock \href{https://dx.doi.org/10.22331/q-2018-10-19-102}{Quantum {\bf 2},
@@ -207,5 +207,12 @@ Sanjeev Arora and Boaz Barak.
 \newblock ``Computational complexity: a modern approach''.
 \newblock \href{https://dx.doi.org/10.1017/CBO9780511804090}{Cambridge
   University Press}. ~(2009).
+
+\bibitem{beliefPropagationQuantumPoulin2008}
+David Poulin and Yeojin Chung.
+\newblock ``On the iterative decoding of sparse quantum codes''.
+\newblock \href{https://dx.doi.org/10.5555/2016985.2016993}{Quantum Info.
+  Comput. {\bf 8}, 987–1000}~(2008).
+\newblock  \href{http://arxiv.org/abs/0801.1241}{arXiv:0801.1241}.
 
 \end{thebibliography}
