@@ -311,7 +311,7 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 	
 	With all these decoders that are not always optimal but are often excellent approximations, this raises the question of when exactly we can and cannot have good decoding algorithms. Can we find a decoder that is always optimal for all noise models? If not, can we find a decoder that always approximates the solution well for all noise models? Here, we show that the answer to these questions is no (modulo the common complexity theory assumptions $\text{P}\neq\text{NP}$ and $\text{FP}\neq\text{\#P}$).
 	\subsection{Summary of results}
-		We consider noise models where every qubit $i$ has a Pauli $X$ error with probability $p_X^{(i)}$, a Pauli $Y$ error with probability $p_Y^{(i)}$, a Pauli $Z$ error with probability $p_Z^{(i)}$, and no error with probability $1-p_X^{(i)}-p_Y^{(i)}-p_Z^{(i)}$. In general the probabilities $p_X^{(i)}$, $p_Y^{(i)}$, $p_Z^{(i)}$ will be different for each qubit location $i$. We prove 2 theorems about the hardness of decoding the surface code with this simple but general class of noise models, which we call single-qubit, site-dependent Pauli noise.
+		We consider noise models where every qubit $j$ has a Pauli $X$ error with probability $p_X^{(j)}$, a Pauli $Y$ error with probability $p_Y^{(j)}$, a Pauli $Z$ error with probability $p_Z^{(j)}$, and no error with probability $1-p_X^{(j)}-p_Y^{(j)}-p_Z^{(j)}$. In general the probabilities $p_X^{(j)}$, $p_Y^{(j)}$, $p_Z^{(j)}$ will be different for each qubit location $j$. We prove 2 theorems about the hardness of decoding the surface code with this simple but general class of noise models, which we call single-qubit, site-dependent Pauli noise.
 		\begin{restatable*}{theorem}{mpeHardTheorem}
 			\label{mpeHardTheorem}
 			Maximum Probability Error (MPE) decoding the surface code with single-qubit, site-dependent Pauli noise is NP-hard.
@@ -397,13 +397,13 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 			\end{subfigure}
 		\end{figure*}
 	\subsection{Noise Models}
-		While many types of noise are possible on quantum computers, here we focus on the restricted class of \textbf{single-qubit, site-dependent Pauli noise}. Single qubit Pauli noise means that every qubit $i$ has a Pauli $X$ error with probability $p_X^{(i)}$, a Pauli $Y$ error with probability $p_Y^{(i)}$, a Pauli $Z$ error with probability $p_Z^{(i)}$, and no error with probability $1-p_X^{(i)}-p_Y^{(i)}-p_Z^{(i)}$. Site-dependent means that the probabilities $p_X^{(i)}$, $p_Y^{(i)}$, $p_Z^{(i)}$ may be different for each qubit $i$. Equivalently, we may think of each qubit $i$ as undergoing the quantum channel,
+		While many types of noise are possible on quantum computers, here we focus on the restricted class of \textbf{single-qubit, site-dependent Pauli noise}. Single qubit Pauli noise means that every qubit $j$ has a Pauli $X$ error with probability $p_X^{(j)}$, a Pauli $Y$ error with probability $p_Y^{(j)}$, a Pauli $Z$ error with probability $p_Z^{(j)}$, and no error with probability $1-p_X^{(j)}-p_Y^{(j)}-p_Z^{(j)}$. Site-dependent means that the probabilities $p_X^{(j)}$, $p_Y^{(j)}$, $p_Z^{(j)}$ may be different for each qubit $j$. Equivalently, we may think of each qubit $j$ as undergoing the quantum channel,
 		\begin{align*}
-			\mathcal E^{(i)}(\rho)=(1-p_X^{(i)}-p_Y^{(i)}-p_Z^{(i)})\rho
-			+p_X^{(i)} X\rho X + p_Y^{(i)} Y\rho Y + p_Z^{(i)} Z\rho Z.
+			\mathcal E^{(j)}(\rho)=(1-p_X^{(j)}-p_Y^{(j)}-p_Z^{(j)})\rho
+			+p_X^{(j)} X\rho X + p_Y^{(j)} Y\rho Y + p_Z^{(j)} Z\rho Z.
 		\end{align*}
 	
-		When we refer to a \textbf{noise model}, we mean a list of probabilities $p_X^{(i)}$, $p_Y^{(i)}$, $p_Z^{(i)}$ for each qubit $i$. Because we are restricting ourselves to this class of noise models, all errors we consider in this paper will be Pauli operators.
+		When we refer to a \textbf{noise model}, we mean a list of probabilities $p_X^{(j)}$, $p_Y^{(j)}$, $p_Z^{(j)}$ for each qubit $j$. Because we are restricting ourselves to this class of noise models, all errors we consider in this paper will be Pauli operators.
 	\subsection{Maximum Probability Error (MPE) decoding versus Maximum Likelihood (ML) decoding}
 		In classical error correction, the decoding task is to find an error (ie, a set of bits that were flipped) that is consistent with the received corrupted codeword, then reverse that error by flipping those same bits. The analogous decoding strategy with quantum error correction is, given a set of syndrome measurements and a noise model (\ie an algorithm to compute probabilities of errors), find the highest probability error $E$ consistent with those syndrome measurements, then reverse that error. This decoding strategy is known as maximum probability error decoding.
 		\begin{definition}[Maximum Probability Error (MPE) decoding]
