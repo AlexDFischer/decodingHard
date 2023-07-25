@@ -46,6 +46,8 @@
 \newcommand{\orr}{\mathrm{OR}}
 \newcommand{\andd}{\mathrm{AND}}
 \newcommand{\nott}{\mathrm{NOT}}
+\newcommand{\true}{\mathrm{TRUE}}
+\newcommand{\false}{\mathrm{FALSE}}
 \newcommand{\p}{\mathrm{P}}
 \newcommand{\np}{\mathrm{NP}}
 \newcommand{\fp}{\mathrm{FP}}
@@ -437,10 +439,12 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 	\mpeHardTheorem
 	We reduce directly from SAT. Before we give the reduction from SAT to MPE decoding, we review some facts about SAT and explain our graphical notation for writing down noise models.
 	
-	SAT (boolean formula satisfiability) is the canonical NP-complete problem; it is the problem of determining whether a boolean formula made of AND, OR, and NOT gates has an assignment of true/false values to the variables that makes the formula output true. We can think of any boolean formula as a boolean circuit consisting of a layer of fan-out gates on the input wires, then the relevant AND, OR, and NOT gates on top of that layer. Without loss of generality, we can assume that no wires cross each other above the layer of fan-out gates; this is because the circuit graph of the part of the circuit above the fan-out gates is a tree, and all trees are planar. See \figref{booleanCircuit} for an example. The planarity of this part of the circuit is important because we will have to carefully argue how we can handle the wire crossings immediately above the fan-out gates.
+	SAT (boolean formula satisfiability) is the problem of determining whether a boolean formula made of AND, OR, and NOT gates has an assignment of true/false values to the variables that makes the formula output true. For example, the boolean formula $(x_1\vee x_2)\wedge(\bar x_2\vee x_3)\wedge(\bar x_1\vee \bar x_3)$\footnote{Recall $\wedge=\andd$, $\vee=\orr$, $\bar x=\nott(x)$.} is satisfiable because one can assign the input variables the values $x_1=\true$, $x_2=\false$, $x_3=\false$. SAT is the canonical NP-complete problem\cite{cook71complexityTheoremProvingProcedures}. This means that all problems in the class NP can be efficiently transformed into a SAT problem, and thus an efficient algorithm for SAT implies efficient algorithms for every problem in NP.
+	
+	We can think of any boolean formula as a boolean circuit consisting of a layer of FAN-OUT gates after the input wires, then the relevant AND, OR, and NOT gates after that layer. Without loss of generality, we can assume that no wires cross each other after the layer of FAN-OUT gates; this is because the circuit graph of the part of the circuit after the FAN-OUT gates is a tree (it is the parse tree of the boolean formula), and all trees are planar. See \figref{booleanCircuit} for an example. The planarity of this part of the circuit is important because we will have to carefully argue how we can handle the wire crossings after the FAN-OUT gates.
 	
 	\begin{figure*}
-		\centering\begin{tikzpicture}
+		\centering\begin{tikzpicture}[x=0.8cm,y=0.8cm]
 			%% input layer
 			\node at (-3, 0) {input wires:};
 			\node at (0, 0) {$v_1$};
@@ -471,7 +475,7 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 			\draw (4, 3) -- (4, 4);
 			\draw (6, 3) -- (6, 4);
 			
-			\node[align=left] at (-3, 3) {FAN-OUT gates + \\ wire crossings:};
+			\node[align=left] at (-3.5, 3) {FAN-OUT gates + \\ wire crossings:};
 			
 			%% and/or/not gates
 			\node [align=center] at (2.5, 5) {AND, OR, and NOT gates \\ (without wire crossings)};
@@ -479,7 +483,7 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 			\draw[draw=black,line width=1pt] (-1.5,4) rectangle ++(8,2);
 			
 			%% output wire
-			\draw (2.5, 6) -- (2.5, 7);
+			\draw (2.5, 6) -- (2.5, 7.25);
 			\node at (2.5, 7.5) {output wire};
 			
 			%% example fan-out gate
@@ -488,79 +492,91 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 			\draw (9, 2) -- (8, 2) -- (8, 3);
 			\draw (9, 2) -- (9, 3);
 			\draw (9, 2) -- (10, 2) -- (10, 3);
-			\node at (11, 2) {= FAN-OUT};
+			\node at (11.5, 2) {= FAN-OUT};
 		\end{tikzpicture}
-		\caption{Any boolean formula can be viewed as a boolean circuit with a layer of fan-out gates on the input wires, then some wire crossings, then AND, OR, and NOT gates without any wire crossings. This is because the part of the circuit graph above the fan-out gates is a tree, and all trees are planar.}\label{booleanCircuit}
+		\caption{Any boolean formula can be viewed as a boolean circuit with a layer of FAN-OUT gates on the input wires, then some wire crossings, then AND, OR, and NOT gates without any wire crossings. This is because the part of the circuit graph above the FAN-OUT gates is a tree, and all trees are planar.}\label{booleanCircuit}
 	\end{figure*}
 
-	Now we describe our notation for writing down noise models and errors. We consider Pauli noise models where every qubit has specific probabilities $p_X$, $p_Y$, $p_Z$ of $X$, $Y$, and $Z$ errors respectively. In all the figures in this paper, drawing red (bold-faced) operators on a qubit means we are referring to a specific error. Drawing purple (non-bold) operators on a qubit means we are referring to a noise model---that is, the list of probabilities $p_X$, $p_Y$, $p_Z$ for each qubit. If we draw a single operator (\eg $X$) on a qubit when describing a noise model, that means that that error occurs with the fixed probability $p$, and no error occurs with probability $1-p$. Our results hold if $p$ is any constant in $(0, 0.25]$. If we draw multiple operators on a qubit (\eg if we draw $X,Z$, or if we draw $X,Y,Z$), that means that each of those operators can occur as an error, each with probability $p$, and no error occurs with probability $1-2p$ or $1-3p$. If we draw a noise model on a surface code without a boundary, it is to be understood that it is only a segment of our construction and will be stitched together with the other gadgets.
+	Now we describe our notation for writing down noise models and errors. We consider Pauli noise models where every qubit $j$ has specific probabilities $p^{(j)}_X$, $p^{(j)}_Y$, $p^{(j)}_Z$ of $X$, $Y$, and $Z$ errors respectively. In all the figures in this paper, drawing red (bold-faced) operators on a qubit means we are writing down a specific Pauli error. Drawing purple (non-bold) operators on a qubit means we are writing down a noise model---that is, the list of probabilities $p^{(j)}_X$, $p^{(j)}_Y$, $p^{(j)}_Z$ for each qubit. If we draw a single operator (\eg $X$) on a qubit when describing a noise model, that means that that error occurs with the fixed probability $p$, and no error occurs with probability $1-p$. Our results hold if $p$ is any fixed constant in $(0, 0.25]$. If we draw multiple operators on a qubit (\eg if we draw $X,Z$, or if we draw $X,Y,Z$), that means that each of those operators can occur as an error, each with probability $p$, and no error occurs with probability $1-2p$ or $1-3p$. If we draw a noise model on a surface code without a boundary, it is to be understood that it is only a segment of our construction and will be stitched together with the other gadgets.
 	
-	Now we can define the first gadget in our reduction, the variable gadget, which is in \figref{variableGadget}. In this gadget the noise model means there will either be one string of $X$ errors starting at the bottom boundary and continuing up to the rest of the circuit, or no errors at all in this gadget. If the string of $X$ errors goes up to the rest of the circuit, then that variable is true, and if there is no such string of $X$ errors, then that variable is false. In general a wire in this reduction will be a string of possible $X$ errors---if there actually are $X$ errors present in that string in the error, then that wire is true, otherwise that wire is false.
+	\subsection{Overview of the reduction}
+		Our reduction is a polynomial time algorithm that takes as input a SAT instance with $n$ variables, and outputs a surface code instance, noise model, and set of syndrome measurements with the following properties:
+		\begin{itemize}
+			\item There are exactly $2^n$ Pauli errors with nonzero probability consistent with the given syndrome measurements: one for each setting of the $n$ variables of the boolean formula.
+			\item For any Pauli error with nonzero probability consistent with the given syndrome measurements, it is easy (\ie can be done in polynomial time) to tell whether that error corresponds to a satisfying or unsatisfying assignment of the variables of the boolean formula.
+			\item The noise model is such that the maximum probability error consistent with the given syndromes is always an error corresponding to a satisfying assignment of the variables of the boolean formula, if such an assignment exists.
+		\end{itemize}
 	
-	\begin{figure*}
-		\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
-			\surfaceCodeCheckerboard{5}{5}{false}{false}{false}
-			
-			%% bottom 2 boundary stabilizers
-			\foreach \x in {0,2} {
-				\filldraw[draw=xStabColor,fill=xStabColor]
-				(\x, 0) arc (-180:0:0.5) -- cycle;
-			}
-			
-			\foreach \y in {0,...,4} \node at (2, \y) [noiseStyle] {X};
-			
-		\end{tikzpicture}
-		\caption{The variable gadget. The noise model given means that either there is one string of $X$ errors starting at the bottom boundary and continuing up (which corresponds to the variable being true), or there are no errors (which corresponds to the variable being false).}\label{variableGadget}
-	\end{figure*}
+		This reduction means one could use an oracle for MPE decoding to solve SAT in polynomial time by transforming the SAT instance into a decoding problem instance, finding a MPE for that instance, and outputting satisfiable/unsatisfiable depending on whether the error returned by the decoder corresponds to a satisfying or unsatisfying assignment of the formula. Therefore MPE decoding is NP hard.
+		
+		Here we only concern ourselves with Turing reductions (\ie using an oracle for MPE decoding to solve SAT in polynomial time), rather than many-one/Karp reductions (\ie transforming a SAT instance into decoding problem instance with the same yes/no answer). This is because MPE decoding is most naturally thought of as a function problem (outputting a Pauli error), rather than a yes/no decision problem. While one could formulate MPE decoding as a yes/no decision problem\footnote{For example, the yes/no decision problem ``given a surface code instance, a noise model, and set of syndrome measurements, does there exist a Pauli error consistent with the syndromes with probability $\geq p'$?'' is an NP-complete decision problem that is polynomial-time equivalent to the function problem of actually finding a MPE, provided that there are some reasonable technical restrictions on the error probabilities.}, we choose to only think about the more natural function problem version of MPE, for clarity.
 	
-	With this initial gadget defined, we can give the main idea of the reduction before diving in to the rest of the details. See \figref{reductionOverview}---in that figure, the ``gadgets that simulate the circuit'' are AND, OR, NOT, and FAN-OUT gates that express the boolean formula as a circuit, as in \figref{booleanCircuit}. The idea is that the topmost possible $X$ error in the output wire of the circuit is so likely (and it not appearing is so unlikely) that it forces the maximum probability error to correspond to a satisfying assignment of the circuit, if such a satisfying assignment exists. Therefore a MPE decoder can be used to solve SAT, which establishes MPE decoding as NP-hard.
-	
-	\begin{figure*}
-		\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
-			\surfaceCodeCheckerboard{13}{10}{false}{false}{true}
-			
-			% variables
-			\foreach \x in {2, 4, 6, 10} {
-				\foreach \y in {0,...,3} {
-					\node at (\x, \y) [noiseStyle] {X};
+		With this high-level overview of the reduction in mind, we can now define the first gadget in our reduction, the variable gadget, which is in \figref{variableGadget}. In this gadget the noise model means there will either be one string of $X$ errors starting at the bottom boundary and continuing up to the rest of the construction, or no errors at all in this gadget. If the string of $X$ errors goes up to the rest of the circuit, then that variable is true, and if there is no such string of $X$ errors, then that variable is false. In general a ``wire'' in this reduction will be a string of possible $X$ errors---if there actually are $X$ errors present in that string in the error, then that wire is true, otherwise that wire is false.
+		
+		\begin{figure*}
+			\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+				\surfaceCodeCheckerboard{5}{5}{false}{false}{false}
+				
+				%% bottom 2 boundary stabilizers
+				\foreach \x in {0,2} {
+					\filldraw[draw=xStabColor,fill=xStabColor]
+					(\x, 0) arc (-180:0:0.5) -- cycle;
 				}
-			}
-			\foreach \x in {1,2,3} {
-				\node at (2*\x, -0.75) [labelStyle] {$v_\x$};
-			}
-			
-			\node at (8, -0.75) [labelStyle] {$\cdots$};
-			\node at (10, -0.75) [labelStyle] {$v_n$};
-			
-			%% gadets that simulate the circuit
-			\draw[draw=black,line width=1pt] (1.5,3.5) rectangle ++(9,2);
-			\node at (6, 4.5) [labelStyle] {Gadgets that simulate \\ the circuit};
-			
-			%% output wire
-			\foreach \y in {6,...,9} \node at (5, \y) [noiseStyle] {X};
-			\node at (7.5, 7.5) [labelStyle] {$\leftarrow$ output wire};
-			\node at (5.5, 10) [labelStyle] {this $X$ error occurs with probability $1-p^{\ell}$, where $\ell=$ \# of qubits in the code \\ $\swarrow$};
-		\end{tikzpicture}
-		\caption{Overview of the reduction. In general there will be larger spacing between the variable gadgets than the finite spacing shown here. The ``gadgets that simulate the circuit'' are AND, OR, NOT, and FAN-OUT gates that express any boolean formula as in \figref{booleanCircuit}.}\label{reductionOverview}
-	\end{figure*}
-
-	To make this notion precise, note that the probability of any error corresponding to a satisfying assignment of the circuit is lower bounded by
-%	\begin{strip}
-		\begin{align*}
-			& p^{\text{\# of qubits with an error, except topmost qubit of output wire}} \\
-			\times & (1-p)^{\text{\# of qubits without an error, and 1 error was possible, except topmost qubit of output wire}} \\
-			\times & (1-2p)^{\text{\# of qubits without an error, and 2 errors were possible}} \\
-			\times & (1-3p)^{\text{\# of qubits without an error, and 3 errors were possible}} \\
-			\times & \left(1-p^{\ell}\right) \\
-			\geq & \left(1-p^{\ell}\right) p^{\ell-1} \\
-			> & p^{\ell}.
-		\end{align*}
-%	\end{strip}
-	And the probability of any error corresponding to an unsatisfying assignment of the circuit is at most $p^{\ell}$, since the lack of presence of an $X$ error at the top of the output wire causes a $p^{\ell}$ term to appear in the probability of such an error. Therefore, any satisfying assignment of the circuit will correspond to an error with higher probability than any error corresponding to an unsatisfying assignment of the circuit. Therefore a MPE decoder will find an error corresponding to a satisfying assignment of the circuit, if one exists.
+				
+				\foreach \y in {0,...,4} \node at (2, \y) [noiseStyle] {X};
+				
+			\end{tikzpicture}
+			\caption{The variable gadget. The noise model given means that either there is one string of $X$ errors starting at the bottom boundary and continuing up (which corresponds to the variable being true), or there are no errors (which corresponds to the variable being false).}\label{variableGadget}
+		\end{figure*}
+		
+		With this initial gadget defined, we can now give a more detailed overview of the reduction before diving in to the rest of the gadget constructions. See \figref{reductionOverview}---in that figure, the ``gadgets that simulate the circuit'' are AND, OR, NOT, and FAN-OUT gates that express the boolean formula as a circuit, as in \figref{booleanCircuit}. The idea is that the topmost possible $X$ error in the output wire of the circuit is so likely (and it not appearing is so unlikely) that it forces the maximum probability error to correspond to a satisfying assignment of the circuit, if such a satisfying assignment exists.
+		
+		\begin{figure*}
+			\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+				\surfaceCodeCheckerboard{13}{10}{false}{false}{true}
+				
+				% variables
+				\foreach \x in {2, 4, 6, 10} {
+					\foreach \y in {0,...,3} {
+						\node at (\x, \y) [noiseStyle] {X};
+					}
+				}
+				\foreach \x in {1,2,3} {
+					\node at (2*\x, -0.75) [labelStyle] {$v_\x$};
+				}
+				
+				\node at (8, -0.75) [labelStyle] {$\cdots$};
+				\node at (10, -0.75) [labelStyle] {$v_n$};
+				
+				%% gadets that simulate the circuit
+				\draw[draw=black,line width=1pt] (1.5,3.5) rectangle ++(9,2);
+				\node at (6, 4.5) [labelStyle] {Gadgets that simulate \\ the circuit};
+				
+				%% output wire
+				\foreach \y in {6,...,9} \node at (5, \y) [noiseStyle] {X};
+				\node at (7.5, 7.5) [labelStyle] {$\leftarrow$ output wire};
+				\node at (5.5, 10) [labelStyle] {this $X$ error occurs with probability $1-p^{\ell}$, where $\ell=$ \# of qubits in the code \\ $\swarrow$};
+			\end{tikzpicture}
+			\caption{Overview of the reduction. In general there will be larger spacing between the variable gadgets than the finite spacing shown here. The ``gadgets that simulate the circuit'' are AND, OR, NOT, and FAN-OUT gates that express any boolean formula as in \figref{booleanCircuit}.}\label{reductionOverview}
+		\end{figure*}
 	
-	This establishes what ingredients we need to construct to complete the reduction. We need gadgets for AND, OR, NOT, and FAN-OUT gates, and for the wire crossings above the FAN-OUT gates. Recall that OR gates can be constructed from AND gates and NOT gates, because $\orr(x,y)=\nott(\andd(\nott(x),\nott(y)))$, so really all we need is AND, NOT, and FAN-OUT gates, and wire crossings. The remainder of this section is constructing these gadgets and arguing how they can be stitched together in order to complete the proof that MLE decoding is NP hard.
-	
-	Before we construct those gadgets, we construct 2 gadgets used as ingredients in the other gadgets. These are the ``convert to $Z$ ($X$) string'' and ``$X/Z$ wire crossing'' gadgets.
+		To make this notion precise, let $\ell$ denote the number of qubits in the surface code instance outputted by the reduction, and note that the probability of any error corresponding to a satisfying assignment of the circuit is lower bounded by
+	%	\begin{strip}
+			\begin{align*}
+				& p^{\text{\# of qubits with an error, except topmost qubit of output wire}} \\
+				\times & (1-p)^{\text{\# of qubits without an error, and 1 error was possible, except topmost qubit of output wire}} \\
+				\times & (1-2p)^{\text{\# of qubits without an error, and 2 errors were possible}} \\
+				\times & (1-3p)^{\text{\# of qubits without an error, and 3 errors were possible}} \\
+				\times & \left(1-p^{\ell}\right) \\
+				\geq & \left(1-p^{\ell}\right) p^{\ell-1} \\
+				> & p^{\ell}.
+			\end{align*}
+	%	\end{strip}
+		And the probability of any error corresponding to an unsatisfying assignment of the circuit is at most $p^{\ell}$, since the lack of presence of an $X$ error at the top of the output wire causes a $p^{\ell}$ term to appear in the probability of such an error. Therefore, any satisfying assignment of the circuit will correspond to an error with higher probability than any error corresponding to an unsatisfying assignment of the circuit. Therefore a MPE decoder will always find an error corresponding to a satisfying assignment of the circuit, if one exists. Since it is easy to determine whether an error corresponds to a satisfying or unsatisfying assignment of the circuit (by looking at the output wire), this means an oracle for MPE decoding can be used to solve SAT in polynomial time, which establishes MPE decoding as NP hard.
+		
+		This establishes what ingredients we need to construct to complete the reduction. We need gadgets for AND, OR, NOT, and FAN-OUT gates, and for the wire crossings above the FAN-OUT gates. Recall that OR gates can be constructed from AND gates and NOT gates, because $\orr(x,y)=\nott(\andd(\nott(x),\nott(y)))$, so really all we need is AND, NOT, and FAN-OUT gates, and wire crossings. The remainder of this section is constructing these gadgets and arguing how they can be stitched together in order to complete the proof that MPE decoding is NP hard.
+		
+		Before we construct those gadgets, we construct 2 gadgets used as ingredients in the other gadgets. These are the ``convert to $Z$ ($X$) string'' and ``$X/Z$ wire crossing'' gadgets.
 	\subsection{Convert to $Z$ string gadget}
 		\begin{figure*}
 			\begin{subfigure}{0.45\textwidth}
@@ -771,7 +787,7 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 		Thus if we have a maximum likelihood decoding algorithm, we can exactly determine the number of satisfying assignments for any boolean formula by doing $O(n)$ rounds of binary search on $r$, where $n$ is the number of variables in the formula. Thus maximum likelihood decoding is \#P-hard.
 	\end{proof}
 	
-	Note that this reduction involves multiple calls to an oracle which can perform maximum likelihood decoding, rather than outputting a single instance of a ML decoding problem where the answer to that ML decoding problem encodes the answer to another \#P-hard problem. Therefore this is a Turing reduction (also known as a Cook reduction), not a many-one reduction/Karp reduction, as is the preferred standard for hardness proofs. However, Turing reductions are common for \#P-hardness proofs. For example, both Leslie Valiant's original proof that computing the permanent is \#P-hard\cite{valiant1979permanent}, and Iyer and Poulin's result that ML decoding of general stabilizer codes is \#P-hard\cite{hardnessStabilizerCodesIyerPoulin15}, used Turing reductions.
+	Note that this reduction involves multiple calls to an oracle which can perform maximum likelihood decoding, rather than outputting a single instance of a ML decoding problem where the answer to that ML decoding problem encodes the answer to another \#P-hard problem. Therefore this is a Turing reduction (also known as a Cook reduction), not a many-one/Karp reduction, as is the preferred standard for hardness proofs. However, Turing reductions are common for \#P-hardness proofs. For example, both Leslie Valiant's original proof that computing the permanent is \#P-hard\cite{valiant1979permanent}, and Iyer and Poulin's result that ML decoding of general stabilizer codes is \#P-hard\cite{hardnessStabilizerCodesIyerPoulin15}, used Turing reductions.
 	
 	\subsection{Hardness of approximate ML decoding}
 		As with MPE decoding, we can strengthen this result to show that even approximate ML decoding is hard. Here, we use the fact that \#SAT is hard to approximate to within any nontrivial exponential factor. Specifically, for boolean formulas with $n$ variables, and for all $\epsilon>0$, it is NP-hard to approximate the number of solutions to such formulas with approximation ratio $2^{n^{1-\epsilon}}$\cite{hardApproxCounting}.

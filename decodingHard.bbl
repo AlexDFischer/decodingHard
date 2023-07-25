@@ -183,6 +183,15 @@ Christopher~T Chubb and Steven~T Flammia.
   Henri Poincar{\'e} D {\bf 8}, 269--321}~(2021).
 \newblock  \href{http://arxiv.org/abs/1809.10704}{arXiv:1809.10704}.
 
+\bibitem{cook71complexityTheoremProvingProcedures}
+Stephen~A. Cook.
+\newblock ``The complexity of theorem-proving procedures''.
+\newblock In Proceedings of the Third Annual ACM Symposium on Theory of
+  Computing.
+\newblock \href{https://dx.doi.org/10.1145/800157.805047}{Page 151–158}.
+\newblock STOC '71New York, NY, USA~(1971). Association for Computing
+  Machinery.
+
 \bibitem{valiant1979permanent}
 Leslie~G Valiant.
 \newblock ``The complexity of computing the permanent''.
