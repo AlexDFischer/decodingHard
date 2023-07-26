@@ -79,34 +79,6 @@ Eric Dennis, Alexei Kitaev, Andrew Landahl, and John Preskill.
 \newblock
   \href{http://arxiv.org/abs/quant-ph/0110143}{arXiv:quant-ph/0110143}.
 
-\bibitem{stephens2014faultTolerance}
-Ashley~M Stephens.
-\newblock ``Fault-tolerant thresholds for quantum error correction with the
-  surface code''.
-\newblock \href{https://dx.doi.org/10.1103/PhysRevA.89.022321}{Physical Review
-  A {\bf 89}, 022321}~(2014).
-\newblock  \href{http://arxiv.org/abs/1311.5003}{arXiv:1311.5003}.
-
-\bibitem{yuan2022modifiedMatching}
-Yaping Yuan and Chung-Chin Lu.
-\newblock ``A modified mwpm decoding algorithm for quantum surface codes over
-  depolarizing channels''~(2022).
-\newblock  \href{http://arxiv.org/abs/2202.11239}{arXiv:2202.11239}.
-
-\bibitem{multiPathSummationCriger2018}
-Ben Criger and Imran Ashraf.
-\newblock ``Multi-path summation for decoding 2d topological codes''.
-\newblock \href{https://dx.doi.org/10.22331/q-2018-10-19-102}{Quantum {\bf 2},
-  102}~(2018).
-\newblock  \href{http://arxiv.org/abs/1709.02154}{arXiv:1709.02154}.
-
-\bibitem{wootton2012samplingDecoderSurfaceCode}
-James~R Wootton and Daniel Loss.
-\newblock ``High threshold error correction for the surface code''.
-\newblock \href{https://dx.doi.org/10.1103/PhysRevLett.109.160503}{Physical
-  review letters {\bf 109}, 160503}~(2012).
-\newblock  \href{http://arxiv.org/abs/1202.4316}{arXiv:1202.4316}.
-
 \bibitem{BSV14}
 Sergey Bravyi, Martin Suchara, and Alexander Vargo.
 \newblock ``Efficient algorithms for maximum likelihood decoding in the surface
@@ -114,28 +86,6 @@ Sergey Bravyi, Martin Suchara, and Alexander Vargo.
 \newblock \href{https://dx.doi.org/10.1103/PhysRevA.90.032326}{Physical Review
   A {\bf 90}, 032326}~(2014).
 \newblock  \href{http://arxiv.org/abs/1405.4883}{arXiv:1405.4883}.
-
-\bibitem{unionFindDecoder}
-Nicolas Delfosse and Naomi~H Nickerson.
-\newblock ``Almost-linear time decoding algorithm for topological codes''.
-\newblock \href{https://dx.doi.org/10.22331/q-2021-12-02-595}{Quantum {\bf 5},
-  595}~(2021).
-\newblock  \href{http://arxiv.org/abs/1709.06218}{arXiv:1709.06218}.
-
-\bibitem{tuckett2018ultrahighThresholdBiasedNoise}
-David~K Tuckett, Stephen~D Bartlett, and Steven~T Flammia.
-\newblock ``Ultrahigh error threshold for surface codes with biased noise''.
-\newblock \href{https://dx.doi.org/10.1103/PhysRevLett.120.050505}{Physical
-  review letters {\bf 120}, 050505}~(2018).
-\newblock  \href{http://arxiv.org/abs/1708.08474}{arXiv:1708.08474}.
-
-\bibitem{xzzx}
-J~Pablo Bonilla~Ataides, David~K Tuckett, Stephen~D Bartlett, Steven~T Flammia,
-  and Benjamin~J Brown.
-\newblock ``The xzzx surface code''.
-\newblock \href{https://dx.doi.org/10.1038/s41467-021-22274-1}{Nature
-  communications {\bf 12}, 2172}~(2021).
-\newblock  \href{http://arxiv.org/abs/2009.07851}{arXiv:2009.07851}.
 
 \bibitem{npHardnessDecodingQuantumHsiehLeGall11}
 Min-Hsiu Hsieh and Fran{\c{c}}ois Le~Gall.
@@ -161,6 +111,20 @@ Kao-Yueh Kuo and Chung-Chin Lu.
 \newblock IEEE~(2012).
 \newblock  \href{http://arxiv.org/abs/1306.5173}{arXiv:1306.5173}.
 
+\bibitem{hardnessStabilizerCodesIyerPoulin15}
+Pavithran Iyer and David Poulin.
+\newblock ``Hardness of decoding quantum stabilizer codes''.
+\newblock \href{https://dx.doi.org/10.1109/TIT.2015.2422294}{IEEE Transactions
+  on Information Theory {\bf 61}, 5209--5223}~(2015).
+\newblock  \href{http://arxiv.org/abs/1310.3235}{arXiv:1310.3235}.
+
+\bibitem{multiPathSummationCriger2018}
+Ben Criger and Imran Ashraf.
+\newblock ``Multi-path summation for decoding 2d topological codes''.
+\newblock \href{https://dx.doi.org/10.22331/q-2018-10-19-102}{Quantum {\bf 2},
+  102}~(2018).
+\newblock  \href{http://arxiv.org/abs/1709.02154}{arXiv:1709.02154}.
+
 \bibitem{JerrumSinclair93IsingApproximation}
 Mark Jerrum and Alistair Sinclair.
 \newblock ``Polynomial-time approximation algorithms for the ising model''.
@@ -183,6 +147,13 @@ Christopher~T Chubb and Steven~T Flammia.
   Henri Poincar{\'e} D {\bf 8}, 269--321}~(2021).
 \newblock  \href{http://arxiv.org/abs/1809.10704}{arXiv:1809.10704}.
 
+\bibitem{unionFindDecoder}
+Nicolas Delfosse and Naomi~H Nickerson.
+\newblock ``Almost-linear time decoding algorithm for topological codes''.
+\newblock \href{https://dx.doi.org/10.22331/q-2021-12-02-595}{Quantum {\bf 5},
+  595}~(2021).
+\newblock  \href{http://arxiv.org/abs/1709.06218}{arXiv:1709.06218}.
+
 \bibitem{cook71complexityTheoremProvingProcedures}
 Stephen~A. Cook.
 \newblock ``The complexity of theorem-proving procedures''.
@@ -197,13 +168,6 @@ Leslie~G Valiant.
 \newblock ``The complexity of computing the permanent''.
 \newblock \href{https://dx.doi.org/10.1016/0304-3975(79)90044-6}{Theoretical
   computer science {\bf 8}, 189--201}~(1979).
-
-\bibitem{hardnessStabilizerCodesIyerPoulin15}
-Pavithran Iyer and David Poulin.
-\newblock ``Hardness of decoding quantum stabilizer codes''.
-\newblock \href{https://dx.doi.org/10.1109/TIT.2015.2422294}{IEEE Transactions
-  on Information Theory {\bf 61}, 5209--5223}~(2015).
-\newblock  \href{http://arxiv.org/abs/1310.3235}{arXiv:1310.3235}.
 
 \bibitem{hardApproxCounting}
 Dan Roth.
