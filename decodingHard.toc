@@ -5,7 +5,7 @@
 \contentsline {subsection}{\numberline {2.2}Noise Models}{6}{subsection.2.2}%
 \contentsline {subsection}{\numberline {2.3}Maximum Probability Error (MPE) decoding versus Maximum Likelihood (ML) decoding}{6}{subsection.2.3}%
 \contentsline {section}{\numberline {3}Reduction from SAT to Maximum Probability Error (MPE) decoding}{8}{section.3}%
-\contentsline {subsection}{\numberline {3.1}Overview of the reduction}{9}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.1}Overview of the reduction}{8}{subsection.3.1}%
 \contentsline {subsection}{\numberline {3.2}Convert to $Z$ string gadget}{11}{subsection.3.2}%
 \contentsline {subsection}{\numberline {3.3}$X/Z$ wire crossing gadget}{11}{subsection.3.3}%
 \contentsline {subsection}{\numberline {3.4}FAN-OUT gadget}{13}{subsection.3.4}%
