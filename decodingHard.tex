@@ -849,7 +849,7 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 				\draw (2.3, 4.1) -- (2.1, 4.1) -- (2.1, 5.9) -- (2.3, 5.9);
 				\draw (2.1, 5) -- (1.8, 5);
 			\end{tikzpicture}
-			\caption{A modification of the reduction (as outlined in \figref{reductionOverview}) that lets all qubits have the same probabilities for possible errors (0 or $p$), instead of the one special qubit with error probability $1-p^{\ell}$.}\label{homogeneousMPE}
+			\caption{A modification of the reduction (as outlined in \figref{reductionOverview}) that lets all qubits have the same probabilities for possible errors (0 or $p$), instead of having one special qubit with error probability $1-p^{\ell}$.}\label{homogeneousMPE}
 		\end{figure}
 		
 		We can modify the MPE reduction so that the topmost qubit of the output wire doesn't have the physically unrealistic error rate $1-p^{\ell}$. This modification is in \figref{homogeneousMPE}. The modification adds a NOT gate on the output wire and a length $2\ell$ wire onto the original output wire, where $\ell$ is the number of qubits used in the unmodified version of the reduction as outlined in \figref{reductionOverview}. This modification means that the probability of any error corresponding to a satisfying assignment picks up a $(1-p)^{2\ell}$ term, and the probability of any error corresponding to an unsatisfying assignment picks up a $p^{2\ell}$ term.
