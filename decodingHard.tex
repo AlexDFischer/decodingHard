@@ -814,7 +814,7 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 			This means approximate ML decoding is NP-hard if $M(\ell)=O\left(2^{n^{1-\epsilon}}\right)$ for some $\epsilon>0$. Since $\ell$ is $n^{O(1)}$, or equivalently $n$ is $\ell^{{O(1)}}$ (since we can assume we are dealing with boolean formulas with total size upper bounded by some polynomial in the number of variables), this means there is some constant $c$ such that approximate ML decoding is NP-hard if the approximation ratio $M(\ell)$ is O$\left(2^{\ell^c}\right)$.
 		\end{proof}
 \section{Hardness of decoding with more regular noise models} \label{regNoiseSection}
-	The noise models outputted by our reduction are contrived and unphysical. This raises the question, what can we say about the hardness of decoding the surface code with more natural, physically realistic noise models? Here, ``natural'' could mean the error probabilities don't vary too much between qubits, or the error probabilities are never too small or large.
+	The noise models outputted by our reduction are contrived and unphysical. This raises the question, what can we say about the hardness of decoding the surface code with more natural, physically realistic noise models? Here, ``natural'' could mean the error probabilities don't vary too much between qubits, or the error probabilities are never too small or large. In this section we make a small step towards hardness results with more natural noise models by doing away with the ``special'' top qubit of the output wire that has different error probabilities than the rest of the qubits.
 	
 	\subsection{More regular noise models for MPE reduction}
 		\begin{figure}
@@ -863,6 +863,18 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 		\end{align*}
 		Here we used the fact that $p\in(0,0.25]\implies (1-p)^2>p$. The probability of any error corresponding to an unsatisfying assignment is trivially upper bounded by $p^{2\ell}$. This means that any error corresponding to a satisfying assignment will have a higher probability than any error corresponding to an unsatisfying assignment. Thus MPE decoding in this setting remains NP-hard.
 		
+		We can maintain the hardness of approximation result for any exponential approximation factor $M(\ell)$ by giving that wire length $2\ell+2\log_p\frac{1}{M(\ell)}$, instead of length $\ell$. Then the probability of any error corresponding to an unsatisfying assignment is upper bounded by
+		\begin{align*}
+			p^{2\ell+2\log_p\frac{1}{M(\ell)}}
+			=p^{2\ell}\frac{1}{M(\ell)^2}.
+		\end{align*}
+		And the probability of any error corresponding to a satisfying assignment is lower bounded by
+		\begin{align*}
+			p^{\ell}(1-p)^{2\ell+2\log_p\frac{1}{M(\ell)}}
+			>p^{\ell}p^{\ell+\log_p\frac{1}{M(\ell)}}
+			=p^{2\ell}\frac{1}{M(\ell)}.
+		\end{align*}
+		Therefore a $M(\ell)$ approximate MPE decoder will still always find an error corresponding to a satisfying assignment, if one exists.
 	\subsection{More regular noise models for ML reduction}
 		In the ML reduction, the topmost qubit of the output wire is ``special'', as the probability of that $X$ error takes on special values. If we don't make that qubit special and instead give it an error probability of $\frac{1}{2}$, like all other qubits with one possible error, then ML decoding applied to the resulting noise model can be used to decide Majority-SAT, the problem of deciding whether a boolean formula has more satisfying or unsatisfying assignments. Since an oracle for Majority-SAT can be used to solve \#SAT (\cite{AroraBarak} Lemma 17.7 proves this), surface code decoding is still \#P-hard even if we restrict all qubits to have error probabilities 0, $\frac{1}{2}$, $\frac{1}{3}$, or $\frac{1}{4}$ and don't have a special qubit with more specific error probabilities. However, we then lose the hardness of approximation result Corollary \ref{mlApproxHardCorollary}. This is because an approximate ML decoder with constant approximation ratio $M$ will only be able to solve the BPP-complete promise problem of deciding whether a boolean formula has at least $2^n\frac{M}{M+1}$ satisfying assignments or at most $2^n\frac{1}{M+1}$ satisfying assignments, promised that one of those is the case.
 	

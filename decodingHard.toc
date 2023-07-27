@@ -17,9 +17,9 @@
 \contentsline {subsection}{\numberline {4.1}Hardness of approximate ML decoding}{17}{subsection.4.1}%
 \contentsline {section}{\numberline {5}Hardness of decoding with more regular noise models}{17}{section.5}%
 \contentsline {subsection}{\numberline {5.1}More regular noise models for MPE reduction}{18}{subsection.5.1}%
-\contentsline {subsection}{\numberline {5.2}More regular noise models for ML reduction}{18}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.2}More regular noise models for ML reduction}{19}{subsection.5.2}%
 \contentsline {section}{\numberline {6}Conclusion and discussion}{19}{section.6}%
-\contentsline {section}{\numberline {7}Acknowledgments}{19}{section.7}%
+\contentsline {section}{\numberline {7}Acknowledgments}{20}{section.7}%
 \contentsline {section}{\numberline {A}Case analysis of the AND gadget}{22}{appendix.1.A}%
 \contentsline {subsection}{\numberline {A.1}Case 1: all 3 locations have $Z$ errors}{22}{subsection.1.A.1}%
 \contentsline {subsection}{\numberline {A.2}Case 2: of those 3 possible $Z$ errors, only location Z1 has a $Z$ error}{27}{subsection.1.A.2}%
