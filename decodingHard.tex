@@ -656,10 +656,10 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 				\end{tikzpicture}
 				\caption{The gadget that converts a $Z$ string as input to an $X$ string as output.}\label{gadgetConvertZ2X}
 			\end{subfigure}
-			\caption{Two gadgets to convert between $X$ and $Z$ strings. These gadgets result in 2 other strings that will have to be routed to the appropriate boundary when stitching all the gadgets together.}\label{xzConvertGadget}
+			\caption{Two gadgets to convert between $X$ and $Z$ strings.  The only 2 Pauli errors with nonzero probability consistent with the syndromes are: either all the depicted errors are present, or none of the errors are present. These gadgets result in 2 other strings that will have to be routed to the appropriate boundary when stitching all the gadgets together.}\label{xzConvertGadget}
 		\end{figure*}
 	
-		Strings of $Z$ errors that act as wires in the circuit, instead of strings of $X$ errors, will be useful. So we have a gadget to convert an $X$ string to a $Z$ string them in \figref{gadgetConvertX2Z}. Clearly iff there is a string of $X$ errors coming up the input wire, there will be a string of $Z$ errors coming out the top of this gadget (as well as an extra $X$ string and $Z$ string that have to be routed to the appropriate boundaries). The gadget in \figref{gadgetConvertZ2X} works similarly, but converts an input $Z$ string to an $X$ string.
+		Strings of $Z$ errors that act as wires in the circuit, instead of strings of $X$ errors, will be useful. So we have 2 gadgets to convert between them in \figref{gadgetConvertX2Z}. In these gadgets, the only 2 Pauli errors with nonzero probability consistent with the syndrome measurements (all syndromes are $+1$) are: either all the depicted errors are present, or none of the errors are present. These gadgets result in an extra $X$ string and $Z$ string that have to be routed to the appropriate boundaries.
 		
 		Note that these gadgets contain \emph{non-independent $X$ and $Z$ error probabilities} for some qubits: specifically, the qubits where a $Y$ error is possible but not an $X$ nor $Z$ error. This non-independence of $X$ and $Z$ errors means that known decoders are not guaranteed to find the most likely error.
 	\subsection{$X/Z$ wire crossing gadget}
