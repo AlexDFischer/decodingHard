@@ -87,6 +87,12 @@ Sergey Bravyi, Martin Suchara, and Alexander Vargo.
   A {\bf 90}, 032326}~(2014).
 \newblock  \href{http://arxiv.org/abs/1405.4883}{arXiv:1405.4883}.
 
+\bibitem{surfaceCodeDecodersReview23}
+Antonio deMarti iOlius, Patricio Fuentes, Román Orús, Pedro~M. Crespo, and
+  Josu~Etxezarreta Martinez.
+\newblock ``Decoding algorithms for surface codes''~(2023).
+\newblock  \href{http://arxiv.org/abs/2307.14989}{arXiv:2307.14989}.
+
 \bibitem{npHardnessDecodingQuantumHsiehLeGall11}
 Min-Hsiu Hsieh and Fran{\c{c}}ois Le~Gall.
 \newblock ``Np-hardness of decoding quantum error-correction codes''.
@@ -109,6 +115,13 @@ Kao-Yueh Kuo and Chung-Chin Lu.
   Applications.
 \newblock Pages 208--211.
 \newblock IEEE~(2012).
+\newblock  \href{http://arxiv.org/abs/1306.5173}{arXiv:1306.5173}.
+
+\bibitem{hardnessDecodingDepolarizingKuoLu20}
+Kao-Yueh Kuo and Chung-Chin Lu.
+\newblock ``On the hardnesses of several quantum decoding problems''.
+\newblock \href{https://dx.doi.org/10.1007/s11128-020-02622-8}{Quantum
+  Information Processing {\bf 19}, 1--17}~(2020).
 \newblock  \href{http://arxiv.org/abs/1306.5173}{arXiv:1306.5173}.
 
 \bibitem{hardnessStabilizerCodesIyerPoulin15}
