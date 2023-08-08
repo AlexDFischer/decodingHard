@@ -516,12 +516,13 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 	Now we describe our notation for writing down noise models and errors. We consider Pauli noise models where every qubit $j$ has specific probabilities $p^{(j)}_X$, $p^{(j)}_Y$, $p^{(j)}_Z$ of $X$, $Y$, and $Z$ errors respectively. In all the figures in this paper, drawing red (bold-faced) operators on a qubit means we are writing down a specific Pauli error. Drawing purple (non-bold) operators on a qubit means we are writing down a noise model---that is, the list of probabilities $p^{(j)}_X$, $p^{(j)}_Y$, $p^{(j)}_Z$ for each qubit. If we draw a single operator (\eg $X$) on a qubit when describing a noise model, that means that that error occurs with the fixed probability $p$, and no error occurs with probability $1-p$. Our results hold if $p$ is any fixed constant in $(0, 0.25]$. If we draw multiple operators on a qubit (\eg if we draw $X,Z$, or if we draw $X,Y,Z$), that means that each of those operators can occur as an error, each with probability $p$, and no error occurs with probability $1-2p$ or $1-3p$. If we draw a noise model on a surface code without a boundary, it is to be understood that it is only a segment of our construction and will be stitched together with the other gadgets.
 	
 	\subsection{Overview of the reduction}
+		\label{overviewReductionSection}
 		Our reduction is a polynomial time algorithm that takes as input a SAT instance with $n$ variables, and outputs a surface code instance, noise model, and set of syndrome measurements with the following properties:
-		\begin{itemize}
-			\item There are exactly $2^n$ Pauli errors with nonzero probability consistent with the given syndrome measurements: one for each setting of the $n$ variables of the boolean formula.
-			\item For any Pauli error with nonzero probability consistent with the given syndrome measurements, it is easy (\ie can be done in polynomial time) to tell whether that error corresponds to a satisfying or unsatisfying assignment of the variables of the boolean formula.
-			\item The noise model is such that the maximum probability error consistent with the given syndromes is always an error corresponding to a satisfying assignment of the variables of the boolean formula, if such an assignment exists.
-		\end{itemize}
+		\begin{enumerate}
+			\item There are exactly $2^n$ Pauli errors with nonzero probability consistent with the given syndrome measurements: one for each setting of the $n$ variables of the boolean formula.\label{propertyErrorsAssignments}
+			\item For any Pauli error with nonzero probability consistent with the given syndrome measurements, it is easy (\ie can be done in polynomial time) to tell whether that error corresponds to a satisfying or unsatisfying assignment of the variables of the boolean formula.\label{propertyTellSatisfying}
+			\item The noise model is such that the maximum probability error consistent with the given syndromes is always an error corresponding to a satisfying assignment of the variables of the boolean formula, if such an assignment exists.\label{propertyRigged}
+		\end{enumerate}
 	
 		This reduction means one could use an oracle for MPE decoding to solve SAT in polynomial time by transforming the SAT instance into a decoding problem instance, finding a MPE for that instance, and outputting satisfiable/unsatisfiable depending on whether the error returned by the decoder corresponds to a satisfying or unsatisfying assignment of the formula. Therefore MPE decoding is NP hard.
 		
@@ -577,17 +578,17 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 		\end{figure*}
 	
 		To make this notion precise, let $\ell$ denote the number of qubits in the surface code instance outputted by the reduction, and note that the probability of any error corresponding to a satisfying assignment of the circuit is lower bounded by
-	%	\begin{strip}
-			\begin{align*}
+		\begin{align}
+			\begin{split}
 				& p^{\text{\# of qubits with an error, except topmost qubit of output wire}} \\
 				\times & (1-p)^{\text{\# of qubits without an error, and 1 error was possible, except topmost qubit of output wire}} \\
 				\times & (1-2p)^{\text{\# of qubits without an error, and 2 errors were possible}} \\
 				\times & (1-3p)^{\text{\# of qubits without an error, and 3 errors were possible}} \\
 				\times & \left(1-p^{\ell}\right) \\
 				\geq & \left(1-p^{\ell}\right) p^{\ell-1} \\
-				> & p^{\ell}.
-			\end{align*}
-	%	\end{strip}
+				> & p^{\ell}.\label{riggedProbabilities}
+			\end{split}
+		\end{align}
 		And the probability of any error corresponding to an unsatisfying assignment of the circuit is at most $p^{\ell}$, since the lack of presence of an $X$ error at the top of the output wire causes a $p^{\ell}$ term to appear in the probability of such an error. Therefore, any satisfying assignment of the circuit will correspond to an error with higher probability than any error corresponding to an unsatisfying assignment of the circuit. Therefore a MPE decoder will always find an error corresponding to a satisfying assignment of the circuit, if one exists. Since it is easy to determine whether an error corresponds to a satisfying or unsatisfying assignment of the circuit (by looking at the output wire), this means an oracle for MPE decoding can be used to solve SAT in polynomial time, which establishes MPE decoding as NP hard.
 		
 		This establishes what ingredients we need to construct to complete the reduction. We need gadgets for AND, OR, NOT, and FAN-OUT gates, and for the wire crossings above the FAN-OUT gates. Recall that OR gates can be constructed from AND gates and NOT gates, because $\orr(x,y)=\nott(\andd(\nott(x),\nott(y)))$, so really all we need is AND, NOT, and FAN-OUT gates, and wire crossings. The remainder of this section is constructing these gadgets and arguing how they can be stitched together in order to complete the proof that MPE decoding is NP hard.
@@ -750,12 +751,14 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 	
 		The AND gadget, given in \figref{andGadget}, is complicated, and we save the explanation for how it works for \appref{andGadgetAnalysis}. The 4 possible errors for this gadget (corresponding to the 4 possible values of the 2 input wires) are given in \figref{andGadgetPossibleErrors} in \appref{andGadgetAnalysis}.
 	\subsection{Putting it all together: spacing between the gadgets}
-		When we stitch all these gadgets together, we need to leave enough space for all the relevant $X$ and $Z$ strings to cross each other and go to the boundary. Each gadget has a constant number of strings leaving it that go to the boundary, and the number of gadgets is given by some polynomial in the number of variables and clauses in the formula. Therefore we only need to add a polynomial amount of space between all the gadgets to leave space for all those strings to have space to cross each other and go to the boundary. Thus we can stitch together all these gadgets and get a surface code instance with syndrome measurements and a noise model with total size that is bounded by some polynomial in the number of clauses and variables in the formula. This completes the reduction.
+		When we stitch all these gadgets together, we need to leave enough space for all the relevant $X$ and $Z$ strings to cross each other and go to the boundary. Each gadget has a constant number of strings leaving it that go to the boundary, and the number of gadgets is given by some polynomial in the number of variables and clauses in the formula. Therefore we only need to add a polynomial amount of space between all the gadgets to leave space for all those strings to have space to cross each other and go to the boundary. Thus we can stitch together all these gadgets and get a surface code instance with syndrome measurements and a noise model with total size that is bounded by some polynomial in the number of clauses and variables in the formula.
+		
+		Once we stitch all the gadgets together, we have constructed a noise model and set of syndrome measurements that satisfies properties \ref{propertyErrorsAssignments}, \ref{propertyTellSatisfying}, and \ref{propertyRigged} from Section \ref{overviewReductionSection}. Property \ref{propertyErrorsAssignments} is satisfied because the $n$ variable gadgets (each with their own binary choice of error present or not present) give $2^n$ possible errors, and all of the other gadgets in the circuit above the variable gadgets have their error present uniquely determined by their input, so those $2^n$ errors are the only possible errors. Property \ref{propertyTellSatisfying} is satisfied because we can tell whether an error corresponds to a satisfying or unsatisfying assignment by looking at whether $X$ errors are present in the output wire. Property \ref{propertyRigged} is satisfied because of the argument in Section \ref{overviewReductionSection} starting at \eqref{riggedProbabilities}. This completes the reduction.
 	\subsection{Hardness of approximate MPE decoding}
 		Our proof admits a straightforward generalization that establishes the hardness of approximate decoding. Here, \textbf{approximate MPE decoding} is the task of finding an error with probability at least $\frac{p'}{M}$, where $p'$ is the probability of the maximum probability error, and $M>1$ is the approximation factor. Here we consider $M$ to be a function of $\ell$, the number of qubits in the surface code instance, rather than $n$, to avoid confusion as we use $n$ to denote the number of variables in the boolean formula.
 		\mpeApproxHardCorollary
 		\begin{proof}
-			For the sake of contradiction, assume we have a decoder that is guaranteed to output an error with probability at least $\frac{p'}{M(\ell)}$, where $p'$ is the probability of the maximum probability error, $M$ is some function always greater than 1 that grows at most exponentially fast, and $\ell$ is the number of qubits in the surface code instance. Then replace the probability $1-p^{\ell}$ in \figref{reductionOverview} with $1-\frac{p^{\ell}}{M(\ell)}$. This real number can be written down with a number of bits that is polynomial in $\ell$ (and thus polynomial in the size of the original boolean formula). Then the probability of any error corresponding to a satisfying assignment of the circuit is lower bounded by
+			For the sake of contradiction, assume we have a decoder that is guaranteed to output an error with probability at least $\frac{p'}{M(\ell)}$, where $p'$ is the probability of the maximum probability error, $M$ is some function always greater than 1 that grows at most exponentially fast (\ie $2^{\ell^{O(1)}}$), and $\ell$ is the number of qubits in the surface code instance. Then replace the probability $1-p^{\ell}$ in \figref{reductionOverview} with $1-\frac{p^{\ell}}{M(\ell)}$. This real number can be written down with a number of bits that is polynomial in $\ell$ (and thus polynomial in the size of the original boolean formula). Then the probability of any error corresponding to a satisfying assignment of the circuit is lower bounded by
 			\begin{align*}
 				\left(1-\frac{p^{\ell}}{M(\ell)}\right) p^{\ell-1}>p^{\ell}.
 			\end{align*}
