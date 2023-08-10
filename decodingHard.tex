@@ -515,6 +515,44 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 
 	Now we describe our notation for writing down noise models and errors. We consider Pauli noise models where every qubit $j$ has specific probabilities $p^{(j)}_X$, $p^{(j)}_Y$, $p^{(j)}_Z$ of $X$, $Y$, and $Z$ errors respectively. In all the figures in this paper, drawing red (bold-faced) operators on a qubit means we are writing down a specific Pauli error. Drawing purple (non-bold) operators on a qubit means we are writing down a noise model---that is, the list of probabilities $p^{(j)}_X$, $p^{(j)}_Y$, $p^{(j)}_Z$ for each qubit. If we draw a single operator (\eg $X$) on a qubit when describing a noise model, that means that that error occurs with the fixed probability $p$, and no error occurs with probability $1-p$. Our results hold if $p$ is any fixed constant in $(0, 0.25]$. If we draw multiple operators on a qubit (\eg if we draw $X,Z$, or if we draw $X,Y,Z$), that means that each of those operators can occur as an error, each with probability $p$, and no error occurs with probability $1-2p$ or $1-3p$. If we draw a noise model on a surface code without a boundary, it is to be understood that it is only a segment of our construction and will be stitched together with the other gadgets.
 	
+	\begin{figure}
+		\begin{subfigure}{0.45\textwidth}
+			\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+				\surfaceCodeCheckerboard{5}{5}{false}{false}{true}
+				\node at (0, 1) [noiseStyle] {X};
+				\node at (1, 1) [noiseStyle] {Y,Z};
+				\node at (3, 1) [noiseStyle] {X,Y,Z};
+				
+				\node at (0, 3) [noiseStyle] {Z};
+				\node at (1, 3) [noiseStyle] {Y,X};
+				\node at (3, 3) [noiseStyle] {X,Y,Z};
+			\end{tikzpicture}
+			\caption{An example of our graphical notation for writing down noise models, which in this paper are just probability distributions of Pauli errors. For every operator drawn on a qubit, that error occurs on that qubit with the probability $p$, which we can choose to be any fixed constant in $(0,0.25]$. If no operators are drawn on a qubit, then errors have 0 probability on that qubit. The error for each individual qubit is independent.}\label{exampleNoiseModel}
+		\end{subfigure}
+		\hspace{0.1\textwidth}
+		\begin{subfigure}{0.45\textwidth}
+			\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+				\surfaceCodeCheckerboard{5}{5}{false}{false}{true}
+				\node at (0, 1) [noiseStyle] {X};
+				\node at (1, 1) [noiseStyle] {Y,Z};
+				\node at (3, 1) [noiseStyle] {X,Y,Z};
+				
+				\node at (0, 3) [noiseStyle] {Z};
+				\node at (1, 3) [noiseStyle] {Y,X};
+				\node at (3, 3) [noiseStyle] {X,Y,Z};
+				
+				\node at (0, 1) [errorStyle] {X};
+				
+				\node at (1, 1) [errorStyle] {Y};
+				
+				\node at (3, 1) [errorStyle] {X};
+			\end{tikzpicture}
+			\caption{An example of an error that could occur with this noise model. We denote errors with bold red letters, and often draw them on top of the noise model, as done here. This error occurs with probability $p^3(1-p)(1-2p)(1-3p)$. Here we do not draw the syndrome measurements that result from this error.}\label{exampleErrorNoiseModel}
+		\end{subfigure}
+	\end{figure}
+
+	We give an example of a noise model using our graphical notation in \figref{exampleNoiseModel}. There are 6 qubits with 1, 2, or 3 Pauli errors possible, each with probability $p$, and all other qubits have 0 probability of error. \figref{exampleErrorNoiseModel} shows one possible error that could result from this noise model (we do not draw the syndrome measurements caused by this error). There we draw the error with red, bold-faced letters, on top of the noise model, which we often do to make it easier to visualize what possible errors could arise from a noise model. That error occurs with probability $p^3(1-p)(1-2p)(1-3p)$. This is because there are 3 qubits with an error (each of which happens with probability $p$), one qubit with one possible error that does not have an error occur (this occurs with probability $1-p$), one qubit with two possible errors that does not have an error occur (this occurs with probability $1-2p$), and one qubit with three possible errors that does not have an error occur (this occurs with probability $1-3p$).
+	
 	\subsection{Overview of the reduction}
 		\label{overviewReductionSection}
 		Our reduction is a polynomial time algorithm that takes as input a SAT instance with $n$ variables, and outputs a surface code instance, noise model, and set of syndrome measurements with the following properties:
