@@ -194,11 +194,13 @@ Sanjeev Arora and Boaz Barak.
 \newblock \href{https://dx.doi.org/10.1017/CBO9780511804090}{Cambridge
   University Press}. ~(2009).
 
-\bibitem{beliefPropagationQuantumPoulin2008}
-David Poulin and Yeojin Chung.
-\newblock ``On the iterative decoding of sparse quantum codes''.
-\newblock \href{https://dx.doi.org/10.5555/2016985.2016993}{Quantum Info.
-  Comput. {\bf 8}, 987–1000}~(2008).
-\newblock  \href{http://arxiv.org/abs/0801.1241}{arXiv:0801.1241}.
+\bibitem{fragileBoundariesSurfaceCodeBeliefMatching}
+Oscar Higgott, Thomas~C. Bohdanowicz, Aleksander Kubica, Steven~T. Flammia, and
+  Earl~T. Campbell.
+\newblock ``Improved decoding of circuit noise and fragile boundaries of
+  tailored surface codes''.
+\newblock \href{https://dx.doi.org/10.1103/PhysRevX.13.031007}{Phys. Rev. X
+  {\bf 13}, 031007}~(2023).
+\newblock  \href{http://arxiv.org/abs/2203.04948}{arXiv:2203.04948}.
 
 \end{thebibliography}

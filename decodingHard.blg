@@ -5,24 +5,24 @@ The style file: quantum.bst
 Database file #1: ../bib/bib.bib
 You've used 27 entries,
             2733 wiz_defined-function locations,
-            876 strings with 11972 characters,
-and the built_in function-call counts, 14066 in all, are:
-= -- 1309
-> -- 320
+            875 strings with 12078 characters,
+and the built_in function-call counts, 13979 in all, are:
+= -- 1296
+> -- 329
 < -- 2
-+ -- 209
-- -- 90
-* -- 759
-:= -- 1805
++ -- 212
+- -- 93
+* -- 762
+:= -- 1801
 add.period$ -- 105
 call.type$ -- 27
 change.case$ -- 91
 chr.to.int$ -- 0
 cite$ -- 27
 duplicate$ -- 570
-empty$ -- 1654
-format.name$ -- 90
-if$ -- 3524
+empty$ -- 1632
+format.name$ -- 93
+if$ -- 3495
 int.to.chr$ -- 0
 int.to.str$ -- 27
 missing$ -- 236
@@ -32,9 +32,9 @@ pop$ -- 113
 preamble$ -- 1
 purify$ -- 0
 quote$ -- 0
-skip$ -- 737
+skip$ -- 727
 stack$ -- 0
-substring$ -- 1607
+substring$ -- 1577
 swap$ -- 117
 text.length$ -- 2
 text.prefix$ -- 0
