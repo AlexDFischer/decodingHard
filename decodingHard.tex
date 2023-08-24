@@ -10,7 +10,7 @@
 \usepackage{url} % this lets bibtex put the url in citations with the alphaurl style
 \usepackage{bm}
 \usepackage{tikz}
-\usepackage{subcaption}
+\usepackage[subrefformat=parens]{subcaption}
 \usepackage{ifthen}
 %\usepackage{tgadventor}
 \usepackage[T1]{fontenc}
@@ -296,7 +296,9 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 \maketitle
 
 \begin{abstract}
-	We consider the complexity of surface code decoding where the input to the decoding problem is not only the syndrome measurements, but also a noise model in the form of probabilities of Pauli errors for each qubit. In this setting, we show that Maximum Probability Error (MPE) decoding is NP-hard, and Maximum Likelihood (ML) decoding is \#P-hard. We reduce directly from SAT for MPE decoding, and from \#SAT for ML decoding, by showing how to construct a noise model that encodes the satisfiability properties of a boolean formula. We also give hardness of approximation results for MPE and ML decoding.
+	Real quantum computers will be subject to complicated, qubit-dependent noise, instead of simple noise such as constant depolarizing noise. We would like our decoders to use this information about the specific noise present in order to decode better. This leads us to consider the complexity of surface code decoding where the input to the decoding problem is not only the syndrome measurements, but also a noise model in the form of probabilities of Pauli errors for each qubit.
+	
+	In this setting, we show that Maximum Probability Error (MPE) decoding is NP-hard, and Maximum Likelihood (ML) decoding is \#P-hard. We reduce directly from SAT for MPE decoding, and from \#SAT for ML decoding, by showing how to construct a noise model that encodes the satisfiability properties of a boolean formula. We also give hardness of approximation results for MPE and ML decoding. These are worst-case hardness result that do not say anything about the empirical fact that many surface code decoders are correct in the average case (\ie for most sets of syndrome measurements and for most reasonable noise models).
 \end{abstract}
 
 \tableofcontents
@@ -369,47 +371,49 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 		
 		The standard choice of logical operators for these boundary conditions is that the logical $\lx$ operator is a string of $X$ errors running from the top to the bottom boundary, and the logical $\lz$ operator is a string of $Z$ errors running from the left to the right boundary.
 		\begin{figure*}
-			\begin{subfigure}{0.4\textwidth}
+			\begin{subfigure}{0.5\textwidth}
 				\begin{center}
 					\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+						\surfaceCodeCheckerboard{5}{5}{true}{true}{true}
+						
 						%% X stabilizer
-						\draw[fill=xStabColor, draw=black] (0, 6.5) rectangle ++(1,1);
-						\foreach \x in {0,1} \foreach \y in {6.5,7.5} {
+						\draw[fill=xStabColor, draw=black] (5.5, 0.5) rectangle ++(1,1);
+						\foreach \x in {5.5, 6.5} \foreach \y in {.5, 1.5} {
 							\node at (\x,\y) [circle,fill=black, inner sep=2pt] {};
 						}
-						\node at (3.5, 7) [labelStyle] {$= X$ stabilizer};
+						\node at (9, 1) [labelStyle] {$= X$ stabilizer};
 						
 						
 						%% Z stabilizer
-						\draw[fill=zStabColor, draw=black] (0, 5) rectangle ++(1,1);
-						\foreach \x in {0,1} \foreach \y in {5,6} {
+						\draw[fill=zStabColor, draw=black] (5.5, 2.5) rectangle ++(1,1);
+						\foreach \x in {5.5, 6.5} \foreach \y in {2.5, 3.5} {
 							\node at (\x,\y) [circle,fill=black, inner sep=2pt] {};
 						}
-						\node at (3.5, 5.5) [labelStyle] {$= Z$ stabilizer};
-						
-						\surfaceCodeCheckerboard{5}{5}{true}{true}{true}
+						\node at (9, 3) [labelStyle] {$= Z$ stabilizer};
 					\end{tikzpicture}
 				\end{center}
-				\caption{The surface code with the boundary conditions we use. Qubits are at the intersections of lines. The blue (darker) faces are $Z$ stabilizers and the green (lighter) faces are $X$ stabilizers. The boundary consists of 2-qubit stabilizers: $X$ stabilizers on the bottom and top boundaries, $Z$ stabilizers on the left and right boundaries.}
-				\label{surfaceCodeDef}
-			\end{subfigure}\hspace{0.1\textwidth}
-			\begin{subfigure}{0.4\textwidth}
-				\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
-					\surfaceCodeCheckerboard{5}{5}{false}{false}{true}
-					\node at (3.5, 3.5) [syndromeStyle] {$-1$};
-					\node at (1.5, 2.5) [syndromeStyle] {$-1$};
-					
-					%% X errors
-					\foreach \y in {0,...,3}
-					\node [errorStyle] at (3, \y) {X};
-					
-					%% Z errors
-					\foreach \x in {0,1}
-					\node [errorStyle] at (\x, 3) {Z};
-				\end{tikzpicture}
-				\caption{This choice of boundary conditions has an important consequence. Strings of $X$ errors can run to the top or bottom boundary without having a $-1$ syndrome measurement at the end of the string. Likewise, strings of $Z$ errors can run to the left or right boundary without having a $-1$ syndrome measurement at the end of the string. Red labels are a possible error consistent with these 2 syndromes.}
-				\label{boundaryConditionStrings}
+				\caption{}\label{surfaceCodeDef}
+			\end{subfigure} %
+			%\hspace{0.1\textwidth} %
+			\begin{subfigure}{0.5\textwidth}
+				\begin{center}
+					\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+						\surfaceCodeCheckerboard{5}{5}{false}{false}{true}
+						\node at (3.5, 3.5) [syndromeStyle] {$-1$};
+						\node at (1.5, 2.5) [syndromeStyle] {$-1$};
+						
+						%% X errors
+						\foreach \y in {0,...,3}
+						\node [errorStyle] at (3, \y) {X};
+						
+						%% Z errors
+						\foreach \x in {0,1}
+						\node [errorStyle] at (\x, 3) {Z};
+					\end{tikzpicture}
+				\end{center}
+				\caption{}\label{boundaryConditionStrings}
 			\end{subfigure}
+			\caption{\subref{surfaceCodeDef} The surface code with the boundary conditions we use. Qubits are at the intersections of lines. The blue (darker) faces are $Z$ stabilizers and the green (lighter) faces are $X$ stabilizers. The boundary consists of 2-qubit stabilizers: $X$ stabilizers on the bottom and top boundaries, $Z$ stabilizers on the left and right boundaries. \subref{boundaryConditionStrings} This choice of boundary conditions has an important consequence. Strings of $X$ errors can run to the top or bottom boundary without having a $-1$ syndrome measurement at the end of the string. Likewise, strings of $Z$ errors can run to the left or right boundary without having a $-1$ syndrome measurement at the end of the string. Red labels are a possible error consistent with these 2 syndromes.}
 		\end{figure*}
 	\subsection{Noise Models}
 		While many types of noise are possible on quantum computers, here we focus on the restricted class of \textbf{single-qubit, site-dependent Pauli noise}. Single qubit Pauli noise means that every qubit $j$ has a Pauli $X$ error with probability $p_X^{(j)}$, a Pauli $Y$ error with probability $p_Y^{(j)}$, a Pauli $Z$ error with probability $p_Z^{(j)}$, and no error with probability $1-p_X^{(j)}-p_Y^{(j)}-p_Z^{(j)}$. Site-dependent means that the probabilities $p_X^{(j)}$, $p_Y^{(j)}$, $p_Z^{(j)}$ may be different for each qubit $j$. Equivalently, we may think of each qubit $j$ as undergoing the quantum channel,
@@ -516,7 +520,7 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 	Now we describe our notation for writing down noise models and errors. We consider Pauli noise models where every qubit $j$ has specific probabilities $p^{(j)}_X$, $p^{(j)}_Y$, $p^{(j)}_Z$ of $X$, $Y$, and $Z$ errors respectively. In all the figures in this paper, drawing red (bold-faced) operators on a qubit means we are writing down a specific Pauli error. Drawing purple (non-bold) operators on a qubit means we are writing down a noise model---that is, the list of probabilities $p^{(j)}_X$, $p^{(j)}_Y$, $p^{(j)}_Z$ for each qubit. If we draw a single operator (\eg $X$) on a qubit when describing a noise model, that means that that error occurs with the fixed probability $p$, and no error occurs with probability $1-p$. Our results hold if $p$ is any fixed constant in $(0, 0.25]$. If we draw multiple operators on a qubit (\eg if we draw $X,Z$, or if we draw $X,Y,Z$), that means that each of those operators can occur as an error, each with probability $p$, and no error occurs with probability $1-2p$ or $1-3p$. If we draw a noise model on a surface code without a boundary, it is to be understood that it is only a segment of our construction and will be stitched together with the other gadgets.
 	
 	\begin{figure}
-		\begin{subfigure}{0.45\textwidth}
+		\begin{subfigure}{0.5\textwidth}
 			\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
 				\surfaceCodeCheckerboard{5}{5}{false}{false}{true}
 				\node at (0, 1) [noiseStyle] {X};
@@ -527,10 +531,9 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 				\node at (1, 3) [noiseStyle] {Y,X};
 				\node at (3, 3) [noiseStyle] {X,Y,Z};
 			\end{tikzpicture}
-			\caption{An example of our graphical notation for writing down noise models, which in this paper are just probability distributions of Pauli errors. For every operator drawn on a qubit, that error occurs on that qubit with the probability $p$, which we can choose to be any fixed constant in $(0,0.25]$. If no operators are drawn on a qubit, then errors have 0 probability for that qubit. The errors for different qubits are independent.}\label{exampleNoiseModel}
+			\caption{}\label{exampleNoiseModel}
 		\end{subfigure}
-		\hspace{0.1\textwidth}
-		\begin{subfigure}{0.45\textwidth}
+		\begin{subfigure}{0.5\textwidth}
 			\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
 				\surfaceCodeCheckerboard{5}{5}{false}{false}{true}
 				\node at (0, 1) [noiseStyle] {X};
@@ -547,9 +550,9 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 				
 				\node at (3, 1) [errorStyle] {X};
 			\end{tikzpicture}
-			\caption{An example of an error that could occur with this noise model. We denote errors with bold red letters, and often draw them on top of the noise model, as done here. This error occurs with probability $p^3(1-p)(1-2p)(1-3p)$. Here we do not draw the syndrome measurements that result from this error.}\label{exampleErrorNoiseModel}
+			\caption{}\label{exampleErrorNoiseModel}
 		\end{subfigure}
-		\caption{Examples of our graphical notation for noise models (which are just probability distributions of errors) and for specific errors.}
+		\caption{\subref{exampleNoiseModel} An example of our graphical notation for writing down noise models, which in this paper are just probability distributions of Pauli errors. For every operator drawn on a qubit, that error occurs on that qubit with the probability $p$, which we can choose to be any fixed constant in $(0,0.25]$. If no operators are drawn on a qubit, then errors have 0 probability for that qubit. The errors for different qubits are independent. \subref{exampleErrorNoiseModel} An example of an error that could occur with this noise model. We denote errors with bold red letters, and often draw them on top of the noise model, as done here. This error occurs with probability $p^3(1-p)(1-2p)(1-3p)$. Here we do not draw the syndrome measurements that result from this error.}
 	\end{figure}
 
 	We give an example of a noise model using our graphical notation in \figref{exampleNoiseModel}. There are 6 qubits with 1, 2, or 3 Pauli errors possible, each with probability $p$, and all other qubits have 0 probability of error. \figref{exampleErrorNoiseModel} shows one possible error that could result from this noise model (we do not draw the syndrome measurements caused by this error). There we draw the error with red, bold-faced letters, on top of the noise model, which we often do to make it easier to visualize what possible errors could arise from a noise model. That error occurs with probability $p^3(1-p)(1-2p)(1-3p)$. This is because there are 3 qubits with an error (each of which happens with probability $p$), one qubit with one possible error that does not have an error occur (this occurs with probability $1-p$), one qubit with two possible errors that does not have an error occur (this occurs with probability $1-2p$), and one qubit with three possible errors that does not have an error occur (this occurs with probability $1-3p$).
@@ -593,7 +596,6 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 		We give a special probability to the topmost possible $X$ error in the output wire of the circuit. We set this probability such that that error appearing is so likely (and it not appearing is so unlikely) that it forces the maximum probability error to correspond to a satisfying assignment of the circuit, if such a satisfying assignment exists.
 		
 		\begin{figure*}
-			\vspace{-12pt} % otherwise the bottom of the caption spills over into the hline above the page number
 			\begin{subfigure}{\textwidth}
 				\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
 					\surfaceCodeCheckerboard{13}{10}{false}{false}{true}
@@ -621,9 +623,10 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 					\node at (5.5, 10) [labelStyle] {this $X$ error occurs with probability $1-p^{\ell}$, where $\ell=$ \# of qubits in the code \\ $\swarrow$};
 				\end{tikzpicture}
 				\caption{Overview of the noise model and syndrome measurements outputted by the reduction. In general there will be larger spacing between the variable gadgets than the finite spacing shown here. The ``gadgets that simulate the circuit'' are AND, OR, NOT, and FAN-OUT gates that express any boolean formula as in \figref{booleanCircuit}.}\label{reductionOverview}
+				\vspace{0.25cm}
 			\end{subfigure}
 		
-			\begin{subfigure}{\textwidth}
+			\begin{subfigure}{0.45\textwidth}
 				\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
 					\surfaceCodeCheckerboard{13}{10}{false}{false}{true}
 					
@@ -647,7 +650,6 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 					%% output wire
 					\foreach \y in {6,...,9} \node at (5, \y) [noiseStyle] {X};
 					\node at (7.5, 7.5) [labelStyle] {$\leftarrow$ output wire};
-					\node at (5.5, 10) [labelStyle] {this $X$ error occurs with probability $1-p^{\ell}$, where $\ell=$ \# of qubits in the code \\ $\swarrow$};
 					
 					%% actual errors
 					\foreach \x in {2,6}
@@ -656,10 +658,10 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 					\foreach \y in {6,...,9} \node at (5, \y) [errorStyle] {X};
 					
 				\end{tikzpicture}
-				\caption{The reduction along with a hypothetical example of an error corresponding to a satisfying assignment of the formula. If the presence of $X$ errors at the bottom of the reduction is chosen in a way that corresponds to choosing values of the variables so they satisfy the formula, then the output wire will have $X$ errors present, which means it is ``true''.}\label{reductionOverviewSatisfyingAssignment}
+				\caption{A hypothetical error corresponding to a satisfying assignment of the formula. If the presence of $X$ errors in the variable gadgets is chosen in a way that corresponds to choosing values of the variables so they satisfy the formula, then the output wire will have $X$ errors present.}\label{reductionOverviewSatisfyingAssignment}
 			\end{subfigure}
-		
-			\begin{subfigure}{\textwidth}
+			\hspace{0.1\textwidth}
+			\begin{subfigure}{0.45\textwidth}
 				\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
 					\surfaceCodeCheckerboard{13}{10}{false}{false}{true}
 					
@@ -683,13 +685,12 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 					%% output wire
 					\foreach \y in {6,...,9} \node at (5, \y) [noiseStyle] {X};
 					\node at (7.5, 7.5) [labelStyle] {$\leftarrow$ output wire};
-					\node at (5.5, 10) [labelStyle] {this $X$ error occurs with probability $1-p^{\ell}$, where $\ell=$ \# of qubits in the code \\ $\swarrow$};
 					
 					%% actual errors
 					\foreach \x in {4,10}
 					\foreach \y in {0,...,3} \node at (\x, \y) [errorStyle] {X};
 				\end{tikzpicture}
-				\caption{The reduction along with a hypothetical example of an error corresponding to an unsatisfying assignment of the formula. If the presence of $X$ errors at the bottom of the reduction is chosen in a way that corresponds to choosing values of the variables so they don't satisfy the formula, then the output wire will not have $X$ errors present, which means it is ``false''.}\label{reductionOverviewUnsatisfyingAssignment}
+				\caption{A hypothetical error corresponding to an unsatisfying assignment of the formula. If the presence of $X$ errors in the variable gadgets is chosen in a way that corresponds to choosing values of the variables so they don't satisfy the formula, then the output wire will not have $X$ errors present.}\label{reductionOverviewUnsatisfyingAssignment}
 			\end{subfigure}
 			\caption{Overview of the reduction, with examples of errors corresponding to a satisfying assignment and an unsatisfying assignment.}
 		\end{figure*}
@@ -713,7 +714,7 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 		Before we construct those gadgets, we construct 2 gadgets used as ingredients in the other gadgets. These are the ``convert to $Z$ ($X$) string'' and ``$X/Z$ wire crossing'' gadgets.
 	\subsection{Convert to $Z$ string gadget}
 		\begin{figure*}
-			\begin{subfigure}{0.45\textwidth}
+			\begin{subfigure}{0.5\textwidth}
 				\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
 					\surfaceCodeCheckerboard{7}{9}{false}{false}{false}
 					
@@ -738,13 +739,12 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 					%% string labels
 					\node at (5, -1) [labelStyle] {$\uparrow$ \\ input $X$ string};
 					\node at (5, 9) [labelStyle] {output $Z$ string \\ $\downarrow$};
-					\node at (-0.1, 0) [labelStyle] {this string goes to $\nearrow$ \\ bottom $X$ boundary};
-					\node at (-2.2, 3.3) [labelStyle] {this string goes to \\ left $Z$ boundary $\longrightarrow$};
+					\node at (-0.3, 0) [labelStyle] {this string goes to $\nearrow$ \\ bottom $X$ boundary};
+					\node at (-2.4, 3.3) [labelStyle] {this string goes to \\ left $Z$ boundary $\longrightarrow$};
 				\end{tikzpicture}
-				\caption{The gadget that converts an $X$ string as input to a $Z$ string as output.}\label{gadgetConvertX2Z}
+				\caption{}\label{gadgetConvertX2Z}
 			\end{subfigure}
-			\hspace{0.1\textwidth}
-			\begin{subfigure}{0.45\textwidth}
+			\begin{subfigure}{0.5\textwidth}
 				\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
 					\surfaceCodeCheckerboard{8}{9}{false}{false}{false}
 					
@@ -771,12 +771,12 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 					%% string labels
 					\node at (3, -1) [labelStyle] {$\uparrow$ \\ input $Z$ string};
 					\node at (3, 9) [labelStyle] {output $X$ string \\ $\downarrow$};
-					\node at (6, 1) [labelStyle] {$\downarrow$ \\ to bottom boundary};
-					\node at (-2.2, 6) [labelStyle] {to left boundary $\longleftarrow$};
+					\node at (6, 0.5) [labelStyle] {$\downarrow$ \\ to bottom \\ boundary};
+					\node at (-2.4, 6) [labelStyle] {to left boundary $\longleftarrow$};
 				\end{tikzpicture}
-				\caption{The gadget that converts a $Z$ string as input to an $X$ string as output.}\label{gadgetConvertZ2X}
+				\caption{}\label{gadgetConvertZ2X}
 			\end{subfigure}
-			\caption{Two gadgets to convert between $X$ and $Z$ strings.  The only 2 Pauli errors with nonzero probability consistent with the syndromes are: either all the depicted errors are present, or none of the errors are present. These gadgets result in 2 other strings that will have to be routed to the appropriate boundary when stitching all the gadgets together.}\label{xzConvertGadget}
+			\caption{Two gadgets to convert between $X$ and $Z$ strings. \subref{gadgetConvertX2Z} converts its input $X$ string to a $Z$ string, and \subref{gadgetConvertZ2X} converts $Z$ to $X$. The only 2 Pauli errors with nonzero probability consistent with the syndromes are: either all the depicted errors are present, or none of the errors are present. These gadgets result in 2 other strings that will have to be routed to the appropriate boundary when stitching all the gadgets together.}\label{xzConvertGadget}
 		\end{figure*}
 	
 		Strings of $Z$ errors that act as wires in the circuit, instead of strings of $X$ errors, will be useful. So we have 2 gadgets to convert between them in \figref{gadgetConvertX2Z}. In these gadgets, the only 2 Pauli errors with nonzero probability consistent with the syndrome measurements (all syndromes are $+1$) are: either all the depicted errors are present, or none of the errors are present. These gadgets result in an extra $X$ string and $Z$ string that have to be routed to the appropriate boundaries.
