@@ -714,7 +714,7 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 		This establishes what ingredients we need to construct to complete the reduction. We need gadgets for AND, OR, NOT, and FAN-OUT gates, and for the wire crossings above the FAN-OUT gates. Recall that OR gates can be constructed from AND gates and NOT gates, because $\orr(x,y)=\nott(\andd(\nott(x),\nott(y)))$, so really all we need is AND, NOT, and FAN-OUT gates, and wire crossings. The remainder of this section is constructing these gadgets and arguing how they can be stitched together in order to complete the proof that MPE decoding is NP hard.
 		
 		Before we construct those gadgets, we construct 2 gadgets used as ingredients in the other gadgets. These are the ``convert to $Z$ ($X$) string'' and ``$X/Z$ wire crossing'' gadgets.
-	\subsection{Convert to $Z$ string gadget}
+	\subsection{Convert between $X/Z$ string gadgets}
 		\begin{figure*}
 			\begin{subfigure}{0.5\textwidth}
 				\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
@@ -778,10 +778,10 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 				\end{tikzpicture}
 				\caption{}\label{gadgetConvertZ2X}
 			\end{subfigure}
-			\caption{Two gadgets to convert between $X$ and $Z$ strings. \subref{gadgetConvertX2Z} converts its input $X$ string to a $Z$ string, and \subref{gadgetConvertZ2X} converts $Z$ to $X$. The only 2 Pauli errors with nonzero probability consistent with the syndromes are: either all the depicted errors are present, or none of the errors are present. These gadgets result in 2 other strings that will have to be routed to the appropriate boundary when stitching all the gadgets together.}\label{xzConvertGadget}
+			\caption{Two gadgets to convert between $X$ and $Z$ strings. \subref{gadgetConvertX2Z} converts its input $X$ string to a $Z$ string, and \subref{gadgetConvertZ2X} converts $Z$ to $X$. The only 2 Pauli errors with nonzero probability consistent with the syndromes are: either all the depicted errors are present, or none of the errors are present. These gadgets result in 2 other strings that will have to be routed to the appropriate boundary when stitching all the gadgets together.}\label{gadgetsConvertXZ}
 		\end{figure*}
 	
-		Strings of $Z$ errors that act as wires in the circuit, instead of strings of $X$ errors, will be useful. So we have 2 gadgets to convert between them in \figref{gadgetConvertX2Z}. In these gadgets, the only 2 Pauli errors with nonzero probability consistent with the syndrome measurements (all syndromes are $+1$) are: either all the depicted errors are present, or none of the errors are present. These gadgets result in an extra $X$ string and $Z$ string that have to be routed to the appropriate boundaries.
+		Strings of $Z$ errors that act as wires in the circuit, instead of strings of $X$ errors, will be useful. So we have 2 gadgets to convert between them in \figref{gadgetsConvertXZ}. In these gadgets, the only 2 Pauli errors with nonzero probability consistent with the syndrome measurements (all syndromes are $+1$) are: either all the depicted errors are present, or none of the errors are present. These gadgets result in an extra $X$ string and $Z$ string that have to be routed to the appropriate boundaries.
 		
 		Note that these gadgets contain \emph{non-independent $X$ and $Z$ error probabilities} for some qubits: specifically, the qubits where a $Y$ error is possible but not an $X$ nor $Z$ error. This non-independence of $X$ and $Z$ errors means that known decoders are not guaranteed to find the most likely error.
 	\subsection{$X/Z$ wire crossing gadget}
@@ -865,7 +865,7 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 			\centering\begin{tikzpicture}[x=0.45cm,y=0.45cm]
 				\andGadget
 			\end{tikzpicture}
-			\caption{The AND gadget.}\label{andGadget}
+			\caption{The AND gadget. The ``convert to $X$ string'' gadget results in an extra $X$ string coming out of the right of that gadget (not shown for clarity), that will have to be routed to the bottom boundary.}\label{andGadget}
 		\end{figure*}
 	
 		The AND gadget, given in \figref{andGadget}, is complicated, and we save the explanation for how it works for \appref{andGadgetAnalysis}. The 4 possible errors for this gadget (corresponding to the 4 possible values of the 2 input wires) are given in \figref{andGadgetPossibleErrors} in \appref{andGadgetAnalysis}.
@@ -908,29 +908,70 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 			\end{subfigure}
 			\begin{subfigure}{0.8\textwidth}
 				\centering\begin{tikzpicture}
+					\tikzset{
+						extraStringStyle/.style={densely dotted}
+					}
+				
+					% boundary of code
+					\draw[draw=black,line width=1pt] (0, 0) rectangle ++(11, 7);
+					\node at (8, 7.25) {code boundary};
+					
 					% input variables
-					\node at (2, 0) {$x_1$};
-					\draw (2, 0.25) -- (2, 0.75);
-					\node at (8, 0) {$x_2$};
-					\draw (8, 0.25) -- (8, 1.75);
+					\node at (2, -0.25) {$x_1$};
+					\draw (2, 0) -- (2, 0.75);
+					\node at (8, -0.25) {$x_2$};
+					\draw (8, 0) -- (8, 1.75);
 					
-					% fanout gadgets
-					\draw[draw=black,line width=1pt] (1,0.75) rectangle ++(9,0.5);
-					\node at (5.5, 1) {FAN-OUT};
-					\draw[densely dotted] (2.25, 0.75) -- (2.25, 0);
-					\draw[densely dotted] (1, 0.9) -- (0, 0.9);
-					\draw[densely dotted] (1, 1.1) -- (0, 1.1);
+					% fanout gadget 1
+					\draw[draw=black,line width=1pt] (1, 0.75) rectangle ++(6,0.5);
+					\node at (4, 1) {FAN-OUT};
+					\draw[extraStringStyle] (2.25, 0.75) -- (2.25, 0);
+					\foreach \y in {0.9, 1.1} \draw[extraStringStyle] (1, \y) -- (0, \y);
+					\draw[extraStringStyle] (1.5, 0.75) -- (1.5, 0);
+					\draw[extraStringStyle] (6.5, 0.75) -- (6.5, 0);
 					
-					\draw[draw=black,line width=1pt] (2,1.75) rectangle ++(8,0.5);
-					\node at (5, 2) {FAN-OUT};
-					\draw[densely dotted] (8.25, 1.75) -- (8.25, 0);
-					\draw[densely dotted] (2, 1.9) -- (0, 1.9);
-					\draw[densely dotted] (2, 2.1) -- (0, 2.1);
+					% fanout gadget 2
+					\draw[draw=black,line width=1pt] (4, 1.75) rectangle ++(6,0.5);
+					\node at (7, 2) {FAN-OUT};
+					\draw[extraStringStyle] (8.25, 1.75) -- (8.25, 0);
+					\foreach \y in {1.9, 2.1} \draw[extraStringStyle] (4, \y) -- (0, \y);
+					\draw[extraStringStyle] (4.5, 1.75) -- (4.5, 0);
+					\draw[extraStringStyle] (9.5, 1.75) -- (9.5, 0);
+					
+					% and gadget 1, including its input wires
+					\draw (1.5, 1.25) -- (1.5, 2.5) -- (3, 2.5) -- (3, 3);
+					\draw (4.5, 2.25) -- (4.5, 2.5) -- (3.5, 2.5) -- (3.5, 3);
+					\draw[draw=black,line width=1pt] (2.75, 3) rectangle ++(1,0.5);
+					\node at (3.25, 3.25) {AND};
+					\foreach \x in {3.15, 3.35} \draw[extraStringStyle]  (\x, 3) -- (\x, 0);
+					\draw[extraStringStyle] (3.75, 3.25) -- (5, 3.25) -- (5, 0);
+					\foreach \y in {3.15, 3.25, 3.35} \draw[extraStringStyle] (2.75, \y) -- (0, \y);
+					
+					% and gadget 2, including its input wires
+					\draw (6.5, 1.25) -- (6.5, 3) -- (7, 3) -- (7, 4);
+					\draw (9.5, 2.25) -- (9.5, 3) -- (7.5, 3) -- (7.5, 4);
+					\draw[draw=black,line width=1pt] (6.75, 4) rectangle ++(1,0.5);
+					\node at (7.25, 4.25) {AND};
+					\foreach \x in {7.15, 7.35} \draw[extraStringStyle]  (\x, 4) -- (\x, 0);
+					\draw[extraStringStyle] (7.75, 4.25) -- (10.25, 4.25) -- (10.25, 0);
+					\foreach \y in {4.15, 4.25, 4.35} \draw[extraStringStyle] (6.75, \y) -- (0, \y);
+					
+					% and gadget 3
+					\draw (3.25, 3.5) -- (3.25, 5) -- (5.25, 5) -- (5.25, 5.5);
+					\draw (7.25, 4.5) -- (7.25, 5) -- (5.75, 5) -- (5.75, 5.5);
+					\draw[draw=black,line width=1pt] (5, 5.5) rectangle ++(1,0.5);
+					\node at (5.5, 5.75) {AND};
+					\foreach \x in {5.4, 5.6} \draw[extraStringStyle]  (\x, 5.5) -- (\x, 0);
+					\draw[extraStringStyle] (6, 5.75) -- (10.5, 5.75) -- (10.5, 0);
+					\foreach \y in {5.65, 5.75, 5.85} \draw[extraStringStyle] (5, \y) -- (0, \y);
+					
+					% output wire
+					\draw (5.5, 6) -- (5.5, 7);
+					
 				\end{tikzpicture}
 				\caption{}\label{circuitStretched}
-				\todo
 			\end{subfigure}
-			\caption{Our reduction stretches out the circuit horizontally and vertically in order to leave space for the $X$ and $Z$ strings to be routed to the appropriate boundaries. \subref{circuitUnstretched} is the original circuit, and \subref{circuitStretched} is the stretched version of the circuit, with the extra $X$ and $Z$ strings going to the boundaries. In the stretched version of the circuit \subref{circuitStretched}, solid lines are the wires between gadgets, and dashed lines are the extra $X$ and $Z$ strings going to the boundaries. $X$ strings are those that go to the bottom boundary, and $Z$ strings are those that go to the left boundary. Recall that $X$ strings can cross the FAN-OUT gadgets, because the FAN-OUT gadgets (\figref{fanoutGadget}) consist of large horizontal stretches of $Z$ strings that can be crossed by $X$ strings by the $X/Z$ wire crossing gadget (\figref{xzCrossGadget}). This increases the size of the output of the reduction by at most $O(m)$ in both the horizontal and vertical directions (where $m$ is the number of gadgets in the circuit), so at most the polynomial factor $O(m^2)$ in total.}\label{stretchReduction}
+			\caption{Our reduction stretches out the circuit horizontally and vertically in order to leave space for the $X$ and $Z$ strings to be routed to the appropriate boundaries. \subref{circuitUnstretched} is the original circuit, and \subref{circuitStretched} is the stretched version of the circuit embedded in the surface code outputted by the reduction, including the extra $X$ and $Z$ strings going to the boundaries. In the stretched version of the circuit \subref{circuitStretched}, solid lines are the $X$ wires between gadgets, and dashed lines are the extra $X$ and $Z$ strings routed to the boundaries. $X$ strings are those that go to the bottom boundary, and $Z$ strings are those that go to the left boundary. Recall that $X$ strings can cross the FAN-OUT gadgets, because the FAN-OUT gadgets (\figref{fanoutGadget}) consist of large horizontal stretches of $Z$ strings that can be crossed by $X$ strings via the $X/Z$ wire crossing gadget (\figref{xzCrossGadget}). This increases the size of the output of the reduction by at most $O(m)$ in both the horizontal and vertical directions (where $m$ is the number of gadgets in the circuit), so at most the polynomial factor $O(m^2)$ in total.}\label{stretchReduction}
 		\end{figure}
 		
 		Once we stitch all the gadgets together, we have constructed a noise model and set of syndrome measurements that satisfies properties \ref{propertyErrorsAssignments}, \ref{propertyTellSatisfying}, and \ref{propertyRigged} from Section \ref{overviewReductionSection}. Property \ref{propertyErrorsAssignments} is satisfied because the $n$ variable gadgets (each with their own binary choice of error present or not present) give $2^n$ possible errors, and all of the other gadgets in the circuit above the variable gadgets have their error present uniquely determined by their input, so those $2^n$ errors are the only possible errors. Property \ref{propertyTellSatisfying} is satisfied because we can tell whether an error corresponds to a satisfying or unsatisfying assignment by looking at whether $X$ errors are present in the output wire. Property \ref{propertyRigged} is satisfied because of the argument in Section \ref{overviewReductionSection} starting at \eqref{riggedProbabilities}. This completes the reduction.
