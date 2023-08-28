@@ -990,7 +990,7 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 \section{Reduction from \#SAT to Maximum Likelihood (ML) decoding}
 	In this section we prove our second main theorem.
 	\mlHardTheorem
-	We reduce from \#SAT, the problem of counting the number of satisfying assignments of a boolean formula, which is the canonical \#P-complete problem. The strategy of the reduction is to start with the noise model and syndromes outputted by the reduction from Section \ref{mpeHardSection}, and modify the Pauli error probabilities (but not which Pauli errors have nonzero probabilities) so that the maximum likelihood coset depends only on the number of satisfying vs unsatisfying assignments. This lets us do binary search on the number of satisfying assignments to determine that quantity exactly.
+	We reduce from \#SAT, the problem of counting the number of satisfying assignments of a boolean formula, which is the canonical \#P-complete problem. The strategy of the reduction is to start with the noise model and syndromes outputted by the reduction from Section \ref{mpeHardSection}, and modify the Pauli error probabilities (but not which Pauli errors have nonzero probability) so that the maximum likelihood coset depends only on the number of satisfying vs unsatisfying assignments. This lets us do binary search on the number of satisfying assignments to determine that quantity exactly.
 	
 	We modify the error probabilities in the noise model outputted by the reduction from Section \ref{mpeHardSection} in the following way. Instead of giving $X$, $Y$, and $Z$ errors probability 0 or $p$, we give them the following probabilities:
 	\begin{itemize}
