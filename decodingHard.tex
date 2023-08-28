@@ -456,7 +456,7 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 		Another special case where MPE decoding can be solved exactly is low weight errors with depolarizing noise. With depolarizing noise, the maximum probability Pauli error is the minimum weight Pauli error. the Union-Find decoder\cite{unionFindDecoder} finds the maximum probability error for depolarizing noise when the error is known to have weight $\leq\frac{d-1}{2}$, where $d$ is the distance of the surface code instance being considered.
 		
 		Our reduction outputs noise models with explicitly non-independent $X$ and $Z$ errors, and outputs syndrome measurements such that errors consistent with those syndromes have weight $>\frac{d-1}{2}$. This means all known decoders are not guaranteed to exactly solve MPE or ML decoding for the instances outputted by our reduction.
-\section{Reduction from SAT to Maximum Probability Error (MPE) decoding}
+\section{Reduction from SAT to Maximum Probability Error (MPE) decoding} \label{mpeHardSection}
 	In this section we prove our first main theorem.
 	\mpeHardTheorem
 	We reduce directly from SAT. Before we give the reduction from SAT to MPE decoding, we review some facts about SAT and explain our graphical notation for writing down noise models.
@@ -990,7 +990,9 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 \section{Reduction from \#SAT to Maximum Likelihood (ML) decoding}
 	In this section we prove our second main theorem.
 	\mlHardTheorem
-	We reduce from \#SAT, the problem of counting the number of satisfying assignments of a boolean formula, which is the canonical \#P-complete problem. Extending the hardness result from MPE decoding to ML decoding requires modifying the error probabilities in the noise model outputted by the reduction. Instead of giving $X$, $Y$, and $Z$ errors probability 0 or $p$, we give them the following probabilities:
+	We reduce from \#SAT, the problem of counting the number of satisfying assignments of a boolean formula, which is the canonical \#P-complete problem. The strategy of the reduction is to start with the noise model and syndromes outputted by the reduction from Section \ref{mpeHardSection}, and modify the Pauli error probabilities (but not which Pauli errors have nonzero probabilities) so that the maximum likelihood coset depends only on the number of satisfying vs unsatisfying assignments. This lets us do binary search on the number of satisfying assignments to determine that quantity exactly.
+	
+	We modify the error probabilities in the noise model outputted by the reduction from Section \ref{mpeHardSection} in the following way. Instead of giving $X$, $Y$, and $Z$ errors probability 0 or $p$, we give them the following probabilities:
 	\begin{itemize}
 		\item If only one error is possible for a qubit (\eg if we only draw $X$ on a qubit), then that error occurs with probability $\frac{1}{2}$ and no error occurs with probability $\frac{1}{2}$. This excludes the topmost possible $X$ error which is special (we set that probability later).
 		\item If two different errors are possible (\eg if we draw $X,Y$ on a qubit), then each of those errors occurs with probability $\frac{1}{3}$, and no error occurs with probability $\frac{1}{3}$.
