@@ -347,7 +347,7 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 		We also prove 2 hardness of approximation results, which follow from straightforward modifications of the proofs of Theorems \ref{mpeHardTheorem} and \ref{mlHardTheorem}.
 		\begin{restatable*}{corollary}{mpeApproxHardCorollary}
 			\label{mpeApproxHardCorollary}
-			Approximate MPE decoding of the surface code with single-qubit, site-dependent Pauli noise, up to any exponential approximation factor, is NP-hard.
+			Approximate MPE decoding of the surface code with single-qubit, site-dependent Pauli noise, up to any exponential approximation factor (\ie  with approximation factor $O\left(2^{n^c}\right)$ for any constant $c$), is NP-hard.
 		\end{restatable*}
 		\begin{restatable*}{corollary}{mlApproxHardCorollary}
 			\label{mlApproxHardCorollary}
@@ -990,9 +990,11 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 \section{Reduction from \#SAT to Maximum Likelihood (ML) decoding}
 	In this section we prove our second main theorem.
 	\mlHardTheorem
-	We reduce from \#SAT, the problem of counting the number of satisfying assignments of a boolean formula, which is the canonical \#P-complete problem. The strategy of the reduction is to start with the noise model and syndromes outputted by the reduction from Section \ref{mpeHardSection}, and modify the Pauli error probabilities (but not which Pauli errors have nonzero probability) so that the maximum likelihood coset depends only on the number of satisfying vs unsatisfying assignments. This lets us do binary search on the number of satisfying assignments to determine that quantity exactly.
+	We reduce from \#SAT, the canonical \#P-complete problem. \#SAT is the problem of, given a boolean formula with $n$ variables, determine how many assignments of true/false values to the input variables satisfy the formula (\ie make the formula output true), out of the $2^n$ possible assignments. This is more general than the SAT problem, which is merely determining whether that number of satisfying assignments is zero or nonzero. \#SAT (and its associated class of computational problems \#P) is generally thought of as much harder than SAT (and its associated class of computational problems NP).
 	
-	We modify the error probabilities in the noise model outputted by the reduction from Section \ref{mpeHardSection} in the following way. Instead of giving $X$, $Y$, and $Z$ errors probability 0 or $p$, we give them the following probabilities:
+	The strategy of the reduction is as follows. We start with the same noise model and syndromes as those outputted by the reduction in Section \ref{mpeHardSection}. We observe that all errors corresponding to satisfying assignments are in the same coset, as with all errors corresponding to unsatisfying assignments, which are in a different coset. Thus determining which coset has maximum coset probability already seems related to counting satisfying versus unsatisfying assignments. Given any integer $a\in\{0,1,\cdots,2^n\}$, we show how to modify the error probabilities in the noise model (but not which Pauli errors have nonzero probability) so that the maximum likelihood coset is the coset corresponding to satisfying assignments iff the formula has $\geq a$ satisfying assignments. Thus if we have a ML decoder, we can use that to determine whether the formula has $\geq a$ satisfying assignments for any integer $a$. This lets us exactly determine the number of satisfying assignments to any boolean formula using $O(n)$ calls to a ML decoder via binary search: we first try $a=\frac{1}{2}2^n$ to determine whether the formula has $\geq$ or $<\frac{1}{2}2^n$ satisfying assignments, then we try $a=\frac{3}{4}2^n$ in the former case or $a=\frac{1}{4}2^n$ in the latter case, and we continue this process of narrowing down the range of possible numbers of satisfying assignments until we exactly determine how many satisfying assignments the formula has.
+	
+	With this high-level strategy in mind, we can begin constructing the reduction from \#SAT to ML decoding. First, we modify the error probabilities in the noise model outputted by the reduction from Section \ref{mpeHardSection} in the following way. Instead of giving $X$, $Y$, and $Z$ errors probability 0 or $p$, we give them the following probabilities:
 	\begin{itemize}
 		\item If only one error is possible for a qubit (\eg if we only draw $X$ on a qubit), then that error occurs with probability $\frac{1}{2}$ and no error occurs with probability $\frac{1}{2}$. This excludes the topmost possible $X$ error which is special (we set that probability later).
 		\item If two different errors are possible (\eg if we draw $X,Y$ on a qubit), then each of those errors occurs with probability $\frac{1}{3}$, and no error occurs with probability $\frac{1}{3}$.
@@ -1018,13 +1020,13 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 
 	Using this lemma, we can now prove Theorem \ref{mlHardTheorem}.
 	\begin{proof}
-		Let the number of satisfying assignments of the boolean formula be $a$, and let the number of unsatisfying assignments of the formula be $b$. Note that $b=2^n-a$, where $n$ is the number of variables in the formula. Lemma \ref{mlLemma} tells us that the coset of errors with maximum likelihood is $C$ iff $qra\geq q(1-r)b$. This is equivalent to
+		Let the number of satisfying assignments of the boolean formula be $a$, and let the number of unsatisfying assignments of the formula be $b$. Note that $b=2^n-a$, where $n$ is the number of variables in the formula. Lemma \ref{mlLemma} tells us that the coset of errors with maximum likelihood is $C$ iff $qra> q(1-r)b$.\footnote{The maximum likelihood coset is undefined if $qra=q(1-r)b$, because both cosets have the same coset probability in this case. This minor technical issue can be avoided by setting the pivot points in the binary search not to $\frac{a}{2^n}$ for any integer $a$, but rather $\frac{a}{2^n}+\frac{1}{2^{n+1}}$ for any integer $a$.} This is equivalent to
 		\begin{align*}
-			\frac{r}{1-r}&\geq\frac{b}{a} \\
-			\iff \frac{r}{1-r}&\geq\frac{b}{2^n-b} \\
-			\iff \frac{r}{1-r}&\geq\frac{\frac{b}{2^n}}{1-\frac{b}{2^n}}.
+			\frac{r}{1-r}&>\frac{b}{a} \\
+			\iff \frac{r}{1-r}&>\frac{b}{2^n-b} \\
+			\iff \frac{r}{1-r}&>\frac{\frac{b}{2^n}}{1-\frac{b}{2^n}}.
 		\end{align*}
-		Since $\frac{r}{1-r}$ is a strictly increasing function of $r$ when $r\in(0,1)$, this condition is equivalent to $r\geq\frac{b}{2^n}$. Thus by setting $r$ equal to any real number of our choice in $(0,1)$, performing ML decoding, and seeing whether the error returned corresponds to a satisfying or unsatisfying assignment of the formula, we can determine whether the proportion of assignments that don't satisfy the formula is $\geq r$.
+		Since $\frac{r}{1-r}$ is a strictly increasing function of $r$ when $r\in(0,1)$, this condition is equivalent to $r>\frac{b}{2^n}$. Thus by setting $r$ equal to any real number of our choice in $(0,1)$ (which we only need to specify to $n+1$ bits of precision), performing ML decoding, and seeing whether the error returned corresponds to a satisfying or unsatisfying assignment of the formula, we can determine whether the proportion of assignments that don't satisfy the formula is $<r$.
 		
 		Thus if we have a ML decoding algorithm, we can exactly determine the number of satisfying assignments for any boolean formula by doing $O(n)$ rounds of binary search on $r$, where $n$ is the number of variables in the formula. Thus ML decoding is \#P-hard.
 	\end{proof}
