@@ -1,0 +1,39 @@
+\begin{thebibliography}{1}
+
+\bibitem{surfaceCodeBoundaryBravyiKitaev}
+Sergey~B Bravyi and A~Yu Kitaev.
+\newblock ``Quantum codes on a lattice with boundary''~(1998).
+\newblock
+  \href{http://arxiv.org/abs/quant-ph/9811052}{arXiv:quant-ph/9811052}.
+
+\bibitem{topologicalQuantumMemory}
+Eric Dennis, Alexei Kitaev, Andrew Landahl, and John Preskill.
+\newblock ``Topological quantum memory''.
+\newblock \href{https://dx.doi.org/10.1063/1.1499754}{Journal of Mathematical
+  Physics {\bf 43}, 4452--4505}~(2002).
+\newblock
+  \href{http://arxiv.org/abs/quant-ph/0110143}{arXiv:quant-ph/0110143}.
+
+\bibitem{BSV14}
+Sergey Bravyi, Martin Suchara, and Alexander Vargo.
+\newblock ``Efficient algorithms for maximum likelihood decoding in the surface
+  code''.
+\newblock \href{https://dx.doi.org/10.1103/PhysRevA.90.032326}{Physical Review
+  A {\bf 90}, 032326}~(2014).
+\newblock  \href{http://arxiv.org/abs/1405.4883}{arXiv:1405.4883}.
+
+\bibitem{npHardnessDecodingQuantumHsiehLeGall11}
+Min-Hsiu Hsieh and Fran{\c{c}}ois Le~Gall.
+\newblock ``Np-hardness of decoding quantum error-correction codes''.
+\newblock \href{https://dx.doi.org/10.1103/PhysRevA.83.052331}{Physical Review
+  A {\bf 83}, 052331}~(2011).
+\newblock  \href{http://arxiv.org/abs/1009.1319}{arXiv:1009.1319}.
+
+\bibitem{hardnessStabilizerCodesIyerPoulin15}
+Pavithran Iyer and David Poulin.
+\newblock ``Hardness of decoding quantum stabilizer codes''.
+\newblock \href{https://dx.doi.org/10.1109/TIT.2015.2422294}{IEEE Transactions
+  on Information Theory {\bf 61}, 5209--5223}~(2015).
+\newblock  \href{http://arxiv.org/abs/1310.3235}{arXiv:1310.3235}.
+
+\end{thebibliography}

@@ -1,0 +1,468 @@
+\documentclass[a4paper,onecolumn,11pt]{quantumarticle}
+
+\pdfoutput=1 % quantumarticle document class wants this, and the arxiv recommends it
+
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{url} % this lets bibtex put the url in citations with the alphaurl style
+\usepackage{bm}
+\usepackage{tikz}
+\usepackage[subrefformat=parens]{subcaption}
+\usepackage{ifthen}
+%\usepackage{tgadventor}
+\usepackage[T1]{fontenc}
+\usepackage[title]{appendix} % make appendices have titles like "Appendix A"
+\usepackage{thmtools,thm-restate} % allow you to restate theorems, lemmas etc without renumbering them, with restatable environment
+\usepackage{doi} % links to doi
+
+\usepackage{cuted} % adds the strip environment that forces equations to take up 2 columns
+
+\usepackage{amsthm}
+%% this removes the parentheses from the optional title in theorems.
+% eg this makes theorems look like "Theorem 1 Pythagorean Theorem"
+% instead of "Theorem 1 (Pythagorean Theorem)
+% this also makes the optional title bold in definitions
+\makeatletter
+\def\thmhead@plain#1#2#3{%
+	\thmname{#1}\thmnumber{\@ifnotempty{#1}{ }\@upn{#2}}%
+	\thmnote{ {\the\thm@notefont#3}}}
+\let\thmhead\thmhead@plain
+\def\th@definition{%
+	\thm@notefont{}% same as heading font
+	\normalfont % body font
+}
+\makeatother
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+
+\include{qmMacros}
+\newcommand{\orr}{\mathrm{OR}}
+\newcommand{\andd}{\mathrm{AND}}
+\newcommand{\nott}{\mathrm{NOT}}
+\newcommand{\true}{\mathrm{TRUE}}
+\newcommand{\false}{\mathrm{FALSE}}
+\newcommand{\p}{\mathrm{P}}
+\newcommand{\np}{\mathrm{NP}}
+\newcommand{\fp}{\mathrm{FP}}
+\newcommand{\sharpP}{\mathrm{\#P}}
+
+\newcommand{\todo}{{\Large\textcolor{red}{\textbf{TODO}}}}
+
+\definecolor{zStabColor}{rgb}{0.7, 0.7, 0.9} % blue
+\definecolor{xStabColor}{rgb}{0.8, 1.0, 0.8} % light green
+\definecolor{noiseColor}{rgb}{0.8, 0, 0.8} % purple
+\definecolor{errorColor}{rgb}{1.0, 0, 0} % red
+\definecolor{locationLabelColor}{rgb}{1.0, 0.3, 0} % orange
+\definecolor{labelColor}{rgb}{0, 0, 0} % black
+\definecolor{syndromeColor}{rgb}{0, 0, 0} % black
+
+\tikzset{
+	noiseStyle/.style={text=noiseColor,font=\scriptsize\sffamily}
+}
+
+\tikzset{
+	errorStyle/.style={text=errorColor,font=\normalsize\sffamily, node font=\bfseries}
+}
+
+\tikzset{
+locationLabelStyle/.style={text=locationLabelColor,font=\small}
+}
+
+\tikzset{
+labelStyle/.style={align=center,text=labelColor,font=\small}
+}
+
+\tikzset{
+syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
+}
+
+%%%%%
+% 1st argument: width (integer)
+% 2nd argument: height (integer)
+% 3rd argument: whether to draw black lines (boolean)
+% 4th argument: whether to draw qubits as dots (boolean)
+% 5th argument: whether to draw boundary operators (boolean)
+\newcommand{\surfaceCodeCheckerboard}[5]{
+	%% draw square stabilizers
+	\foreach \x in {2,...,#1} {
+		\foreach \y in {2,...,#2} {
+			\pgfmathsetmacro\stabColor{iseven(\x+\y) ? "zStabColor" : "xStabColor"}
+			\pgfmathsetmacro\lineColor{#3 ? "black" : "\stabColor"}
+			\draw[fill=\stabColor, draw=\lineColor] (\x-2, \y-2) rectangle ++(1,1);
+		}
+	}
+	
+	%% draw boundary stabilizers
+	\pgfmathsetmacro{\bool}{#5 ? 1 : 0};
+	\ifthenelse{\bool=1}{
+		%% draw X boundary stabilizers
+		\pgfmathsetmacro\lineColor{#3 ? "black" : "xStabColor"}
+		
+		% bottom arcs
+		\pgfmathsetmacro{\endLoop}{#1-2};
+		\foreach \x in {0,2,...,\endLoop} {
+			\filldraw[draw=\lineColor,fill=xStabColor]
+				(\x, 0) arc (-180:0:0.5) -- cycle;
+		}
+		
+		% top arcs
+		\pgfmathsetmacro{\startLoop}{iseven(#2) ? 0 : 1};
+		\pgfmathsetmacro{\startLoopPlusTwo}{\startLoop+2};
+		\foreach \x in {\startLoop,\startLoopPlusTwo,...,\endLoop} {
+			\filldraw[draw=\lineColor,fill=xStabColor]
+			(\x, #2-1) arc (180:0:0.5) -- cycle; % top arcs
+		}
+		
+		%% draw Z boundary stabilizers
+		\pgfmathsetmacro\lineColor{#3 ? "black" : "zStabColor"}
+		
+		% left arcs
+		\pgfmathsetmacro{\endLoop}{#2-2};
+		\foreach \y in {1,3,...,\endLoop} {
+			\filldraw[draw=\lineColor,fill=zStabColor]
+			(0, \y) arc (90:-90:-0.5) -- cycle;
+		}
+		% right arcs
+		\pgfmathsetmacro{\startLoop}{iseven(#1) ? 1 : 0};
+		\pgfmathsetmacro{\startLoopPlusTwo}{\startLoop+2};
+		\foreach \y in {\startLoop,\startLoopPlusTwo,...,\endLoop} {
+			\filldraw[draw=\lineColor,fill=zStabColor]
+			(#1-1, \y) arc (-90:90:0.5) -- cycle;
+		}
+	}{}
+	
+	%% draw qubits
+	\pgfmathsetmacro{\bool}{#4 ? 1 : 0};
+	\ifthenelse{\bool=1}{
+		\foreach \x in {1,...,#1} {
+			\foreach \y in {1,...,#2} {
+				\node at (\x-1,\y-1) [circle,fill=black, inner sep=2pt] {};
+			}
+		}
+	}{}
+}
+
+\newcommand{\andGadget}{
+\surfaceCodeCheckerboard{30}{27}{false}{false}{false}
+
+\node[syndromeStyle] at (12.5, 19.5) {$-1$};
+
+%%%%% y1
+\node at (12,21) [noiseStyle] {Y};
+
+%%%%% output wire
+\foreach \y in {22,23} \node at (12,\y) [noiseStyle] {Z};
+\draw[draw=black,line width=1pt] (10,23.3) rectangle ++(4,1.35);
+\node [labelStyle,font=\scriptsize] at (12, 24) {convert to \\ $X$ string};
+\foreach \y in {25,26} \node at (12,\y) [noiseStyle] {X};
+
+\node [labelStyle] at (12, 26.5) {output wire};
+
+%%%%% input wire 1: branch 1 to y1
+\node [labelStyle] at (3, -0.5) {input 1};
+\foreach \y in {0,1,2}  \node at (3, \y) [noiseStyle] {X};
+\node at (3, 3) [noiseStyle] {X,Z};
+\node at (3, 4) [noiseStyle] {X};
+\node at (3, 5) [noiseStyle] {X,Y};
+\node at (3, 6) [noiseStyle] {X};
+\node at (3, 7) [noiseStyle] {X,Y};
+\foreach \y in {8,...,11} \node at (3, \y) [noiseStyle] {X};
+\node at (3, 12) [noiseStyle] {X,Z};
+\foreach \y in {13,...,21} \node at (3, \y) [noiseStyle] {X};
+\foreach \x in {4,...,10} \node at (\x, 21) [noiseStyle] {X};
+\node at (11,21) [noiseStyle] {X,Z};
+
+%%%%% input wire 1: branch 2  from x1 to convert to z string gadget
+%%%%% including z string that comes out left of that gadget and zigzags
+\draw[draw=black,line width=1pt] (6.5, 11.5) rectangle ++(5, 6);
+\node [labelStyle] at (7, 18.4) {this is a convert to \\ $Z$ string gadget};
+
+\foreach \x in {4,...,9} \node at (\x, 9) [noiseStyle] {X};
+\foreach \y in {10,11,12} \node at (10,\y) [noiseStyle] {X};
+\node at (10,13) [noiseStyle] {Y};
+\foreach \y in {14,15} \node at (10,\y) [noiseStyle] {Z};
+\node at (10,16) [noiseStyle] {Y};
+\node at (10,17) [noiseStyle] {Z};
+\node at (11,18) [noiseStyle] {Z};
+\node at (12,19) [noiseStyle] {Z};
+
+\foreach \x in {9,8} \node at (\x,13) [noiseStyle] {X};
+\foreach \y in {14,15} \node at (7,\y) [noiseStyle] {X};
+\foreach \x in {8,9} \node at (\x,16) [noiseStyle] {X};
+\node at (11,16) [noiseStyle] {X};
+\node at (12,15) [noiseStyle] {X};
+\foreach \y in {14,...,8} \node at (12,\y) [noiseStyle] {X};
+\node at (12,6) [noiseStyle] {X};
+\node at (12,4) [noiseStyle] {X};
+\node at (12,3) [noiseStyle] {X,Z};
+\foreach \y in {2,1} \node at (12,\y) [noiseStyle] {X};
+\node [labelStyle] at (8.4, 0.5) {to bottom boundary $\downarrow$};
+
+\foreach \x in {9,...,4} \node at (\x, 12) [noiseStyle] {Z};
+\foreach \x in {1,2} \node at (\x,12) [noiseStyle] {Z};
+\foreach \y in {11,...,7} \node at (1,\y) [noiseStyle] {Z};
+\node at (2,7) [noiseStyle] {Z};
+\foreach \x in {4,...,11} \node at (\x,7) [noiseStyle] {Z};
+\node at (12,7) [noiseStyle] {Y};
+\node at (13,7) [noiseStyle] {Z};
+\node at (14,7) [noiseStyle] {X,Z};
+\foreach \x in {15,...,23} \node at (\x,7) [noiseStyle] {Z};
+\node at (25, 7) [noiseStyle] {Z};
+\node at (26, 6) [noiseStyle] {Z};
+\foreach \x in {26,25} \node at (\x,5) [noiseStyle] {Z};
+\foreach \x in {23,...,15} \node at (\x,5) [noiseStyle] {Z};
+\node at (14,5) [noiseStyle] {X,Z};
+\node at (13,5) [noiseStyle] {Z};
+\node at (12,5) [noiseStyle] {Y};
+\foreach \x in {11,...,4} \node at (\x,5) [noiseStyle] {Z};
+\foreach \x in {2,1} \node at (\x,5) [noiseStyle] {Z};
+\node [labelStyle] at (-0.2, 5.5) {to left boundary \\ $\longleftarrow$};
+
+%%%%% upper left Z string to boundary
+\node at (12,20) [noiseStyle] {Z};
+\node at (10,22) [noiseStyle] {Z};
+\node at (9,23) [noiseStyle] {Z};
+\foreach \x in {8,7,6} \node at (\x,23) [noiseStyle] {Z};
+\node [labelStyle] at (2.2, 23) {to left boundary $\longleftarrow$};
+
+%%%%% input wire 2: branch 1 to y1
+\node [labelStyle] at (24, -0.5) {input 2};
+\foreach \y in {0,1,2}  \node at (24, \y) [noiseStyle] {X};
+\node at (24, 3) [noiseStyle] {X,Y};
+\node at (24, 4) [noiseStyle] {X};
+\node at (24, 5) [noiseStyle] {X,Z};
+\node at (24, 6) [noiseStyle] {X};
+\node at (24, 7) [noiseStyle] {X,Z};
+\foreach \y in {8,...,12} \node at (24, \y) [noiseStyle] {X};
+\node at (24, 13) [noiseStyle] {X,Z};
+\foreach \y in {14,...,21} \node at (24, \y) [noiseStyle] {X};
+\foreach \x in {23,...,13} \node at (\x, 21) [noiseStyle] {X};
+
+%%%%% input wire 2: branch 2  from x2 to convert to z string gadget
+%%%%% including z string that comes out right of that gadget and zigzags
+\draw[draw=black,line width=1pt] (14.5, 12.5) rectangle ++(5, 6);
+\node [labelStyle] at (20, 19.3) {this is a convert to \\ $Z$ string gadget};
+
+\foreach \x in {23,...,16} \node at (\x, 9) [noiseStyle] {X};
+\foreach \y in {10,...,13} \node at (16, \y) [noiseStyle] {X};
+\node at (16, 14) [noiseStyle] {Y};
+\foreach \y in {15,16} \node at (16, \y) [noiseStyle] {Z};
+\node at (16, 17) [noiseStyle] {Y};
+\foreach \y in {18,19,20} \node at (16, \y) [noiseStyle] {Z};
+\foreach \x in {15,14,13} \node at (\x, 20) [noiseStyle] {Z};
+
+\foreach \x in {17,...,23} \node at (\x, 13) [noiseStyle] {Z};
+\foreach \x in {25,26,27} \node at (\x, 13) [noiseStyle] {Z};
+\foreach \y in {12,...,3} \node at (28, \y) [noiseStyle] {Z};
+\foreach \x in {27,26,25} \node at (\x, 3) [noiseStyle] {Z};
+\foreach \x in {23,...,15} \node at (\x, 3) [noiseStyle] {Z};
+\node at (14, 3) [noiseStyle] {Y};
+\node at (13, 3) [noiseStyle] {Z};
+\foreach \x in {11,...,4} \node at (\x, 3) [noiseStyle] {Z};
+\foreach \x in {2,1} \node at (\x, 3) [noiseStyle] {Z};
+\node [labelStyle] at (-0.2, 3.5) {to left boundary \\ $\longleftarrow$};
+
+\foreach \x in {17,18} \node at (\x, 14) [noiseStyle] {X};
+\foreach \y in {15,16} \node at (19,\y) [noiseStyle] {X};
+\foreach \x in {18,17} \node at (\x, 17) [noiseStyle] {X};
+\node at (15, 17) [noiseStyle] {X};
+\foreach \y in {16,...,8} \node at (14,\y) [noiseStyle] {X};
+\node at (14,6) [noiseStyle] {X};
+\node at (14,4) [noiseStyle] {X};
+\foreach \y in {2,1} \node at (14,\y) [noiseStyle] {X};
+
+\node [labelStyle] at (17.6, 0.5) {$\downarrow$ to bottom boundary};
+}
+\newcommand{\figref}[1]{Fig.~\ref{#1}}
+\newcommand{\appref}[1]{Appendix \ref{#1}}
+
+%% make sections/subsections numbe like 1.a
+%\renewcommand{\thesubsection}{\thesection.\alph{subsection}}
+
+\title{Hardness results for decoding the surface code with Pauli noise}
+\author{Alex Fischer}
+\author{Akimasa Miyake}
+\affiliation{Department of Physics and Astronomy, Center for Quantum Information and Control,
+	University of New Mexico, Albuquerque, New Mexico 87106, USA}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+	Real quantum computers will be subject to complicated, qubit-dependent noise, instead of simple noise such as constant depolarizing noise. We would like our decoders to use this information about the specific noise present in order to decode better. This leads us to consider the complexity of surface code decoding where the input to the decoding problem is not only the syndrome measurements, but also a noise model in the form of probabilities of Pauli errors for each qubit.
+	
+	In this setting, we show that Maximum Probability Error (MPE) decoding is NP-hard, and Maximum Likelihood (ML) decoding is \#P-hard. We reduce directly from SAT for MPE decoding, and from \#SAT for ML decoding, by showing how to construct a noise model that encodes the satisfiability properties of a boolean formula. We also give hardness of approximation results for MPE and ML decoding. These are worst-case hardness result that do not say anything about the empirical fact that many surface code decoders are correct in the average case (\ie for most sets of syndrome measurements and for most reasonable noise models).
+\end{abstract}
+
+\section{Introduction}
+	The surface code\cite{surfaceCodeBoundaryBravyiKitaev} is one of the most promising candidates for a quantum error correcting code on which to do large scale fault-tolerant quantum computation, due to its high error thresholds and locality of all operations necessary for fault tolerance. Some decoding algorithms for the surface code take as their input not only syndrome measurements but also information about the type of errors present. These biased noise decoding algorithms, as they are called, often assume that every qubit is subject to the same Pauli channel. However, in real quantum computers the noise present may be more complicated than iid Pauli channels on every qubit: in general we expect that each qubit may be subject to different noise. This leads us to consider the problem of decoding the surface code where the input to the computational problem is not only the set of syndrome measurements, but also a noise model in the form of a list of probabilities of single-qubit Pauli errors for each qubit.
+	
+	There are several special cases where there are provably optimal decoding algorithms for the surface code---for example with independent $X$ and $Z$ errors, the matching decoder\cite{topologicalQuantumMemory} is guaranteed to find the maximum probability error, and maximum likelihood can be solved exactly with matchgate circuit simulation\cite{BSV14}. However, for most noise models including simple depolarizing noise, all existing decoding algorithms are not known to be optimal.
+	
+	We explain this state of affairs by proving computational hardness results for Maximum Probability Error (MPE) decoding (finding an error consistent with the syndromes that has maximum probability) and Maximum Likelihood (ML) decoding (finding an error consistent with the syndromes that has maximum coset probability, or equivalently maximum sum of probabilities of logically equivalent errors).
+	\section{Summary of results}
+		We consider the complexity of surface code decoding where every qubit $j$ has a Pauli $X$ error with probability $p_X^{(j)}$, a Pauli $Y$ error with probability $p_Y^{(j)}$, a Pauli $Z$ error with probability $p_Z^{(j)}$, and no error with probability $1-p_X^{(j)}-p_Y^{(j)}-p_Z^{(j)}$. In general the probabilities $p_X^{(j)}$, $p_Y^{(j)}$, $p_Z^{(j)}$ will be different for each qubit location $j$, and they are part of the input to the computational problem along with the set of syndrome measurements. We prove 2 theorems about the worst-case hardness of decoding the surface code with this simple but general class of noise models, which we call single-qubit, site-dependent Pauli noise.
+		\begin{restatable}{theorem}{mpeHardTheorem}
+			\label{mpeHardTheorem}
+			Maximum Probability Error (MPE) decoding the surface code with single-qubit, site-dependent Pauli noise is NP-hard.
+		\end{restatable}
+		\begin{restatable}{theorem}{mlHardTheorem}
+			\label{mlHardTheorem}
+			Maximum Likelihood (ML) decoding the surface code with single-qubit, site-dependent Pauli noise is \#P-hard under Turing reductions.
+		\end{restatable}
+		
+		We also prove 2 hardness of approximation results, which follow from straightforward modifications of the proofs of Theorems \ref{mpeHardTheorem} and \ref{mlHardTheorem}. Here the approximation measures are the probability of the error found (for Corollary \ref{mpeApproxHardCorollary}) and the coset probability of the coset found (for Corollary \ref{mlApproxHardCorollary}).
+		\begin{restatable}{corollary}{mpeApproxHardCorollary}
+			\label{mpeApproxHardCorollary}
+			Approximate MPE decoding of the surface code with single-qubit, site-dependent Pauli noise, up to any exponential approximation factor (\ie  with approximation factor $2^{\ell^c}$ for any constant $c$, where $\ell$ is the number of qubits in the surface code instance), is NP-hard.
+		\end{restatable}
+		\begin{restatable}{corollary}{mlApproxHardCorollary}
+			\label{mlApproxHardCorollary}
+			There exists a constant $c$ such that approximate ML decoding of the surface code with single-qubit, site-dependent Pauli noise, with approximation factor $M(\ell)=2^{\ell^c}$, is NP-hard, where $\ell$ is the number of qubits in the surface code instance.
+		\end{restatable}
+	
+		This means that although many decoders typically approximate the problem they are trying to solve very well, they cannot hope to approximate the problem in all scenarios (\ie for all noise models and for all sets of syndrome measurements).
+		
+		We maintain the hardness results of Theorem \ref{mpeHardTheorem} and Corollary \ref{mpeApproxHardCorollary} if we restrict all the error probabilities to be either 0, or some constant $p$, which we can choose to be any constant in $(0, 0.25]$. We also show that we maintain the hardness result of Theorem \ref{mlHardTheorem} if we restrict the error probabilities to be either 0, $\frac{1}{2}$, $\frac{1}{3}$, or $\frac{1}{4}$, although we lose the hardness of approximation result Corollary \ref{mlApproxHardCorollary} in this case.
+		
+		All of these hardness results are about worst-case hardness, not average-case. Therefore they have nothing to say about the fact that many surface code decoding algorithms tend to work well in practice; in particular, well enough to achieve fault tolerance. In order to achieve fault tolerance it is only required that decoders be correct in the average case, \ie for almost all sets of syndrome measurements with reasonable noise models. Therefore, like all hardness results for practical problems of interest, the consequence of these results is merely to inform our search for surface code decoding algorithms: we need to search for heuristic algorithms that are usually but not always correct, or search for special cases that we can solve exactly.
+		
+		These results about the hardness of surface decoding have a nice correspondence with the known hardness results for decoding general stabilizer codes with independent $X$ and $Z$ errors. Under this noise model, it is known that MPE decoding is NP-hard and ML decoding is \#P-hard\cite{npHardnessDecodingQuantumHsiehLeGall11,hardnessStabilizerCodesIyerPoulin15}.
+\section{Strategy of the reductions}
+	\subsection{Reduction from SAT to MPE decoding}
+		Our reduction is a polynomial time algorithm that takes as input a SAT instance with $n$ variables, and outputs a surface code instance, noise model, and set of syndrome measurements with the following properties:
+		\begin{enumerate}
+			\item There are exactly $2^n$ Pauli errors with nonzero probability consistent with the given syndrome measurements: one for each setting of the $n$ variables of the boolean formula.\label{propertyErrorsAssignments}
+			\item For any Pauli error with nonzero probability consistent with the given syndrome measurements, it is easy (\ie can be done in polynomial time) to tell whether that error corresponds to a satisfying or unsatisfying assignment of the variables of the boolean formula.\label{propertyTellSatisfying}
+			\item The noise model is such that the maximum probability error consistent with the given syndromes is always an error corresponding to a satisfying assignment of the variables of the boolean formula, if such an assignment exists.\label{propertyRigged}
+		\end{enumerate}
+		
+		This reduction means one could use an oracle for MPE decoding to solve SAT in polynomial time by transforming the SAT instance into a decoding problem instance, finding a MPE for that instance, and outputting satisfiable/unsatisfiable depending on whether the error returned by the decoder corresponds to a satisfying or unsatisfying assignment of the formula.
+		
+%		\begin{figure*}
+%			\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+%				\surfaceCodeCheckerboard{5}{5}{false}{false}{false}
+%				
+%				%% bottom 2 boundary stabilizers
+%				\foreach \x in {0,2} {
+%					\filldraw[draw=xStabColor,fill=xStabColor]
+%					(\x, 0) arc (-180:0:0.5) -- cycle;
+%				}
+%				
+%				\foreach \y in {0,...,4} \node at (2, \y) [noiseStyle] {X};
+%				
+%			\end{tikzpicture}
+%			\caption{The variable gadget. The noise model given means that either there is one string of $X$ errors starting at the bottom boundary and continuing up (which corresponds to the variable being true), or there are no errors (which corresponds to the variable being false).}\label{variableGadget}
+%		\end{figure*}
+%		
+%		\begin{figure*}
+%			\begin{subfigure}{\textwidth}
+%				\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+%					\surfaceCodeCheckerboard{13}{10}{false}{false}{true}
+%					
+%					% variables
+%					\foreach \x in {2, 4, 6, 10} {
+%						\foreach \y in {0,...,3} {
+%							\node at (\x, \y) [noiseStyle] {X};
+%						}
+%					}
+%					\foreach \x in {1,2,3} {
+%						\node at (2*\x, -0.75) [labelStyle] {$x_\x$};
+%					}
+%					
+%					\node at (8, -0.75) [labelStyle] {$\cdots$};
+%					\node at (10, -0.75) [labelStyle] {$x_n$};
+%					
+%					%% gadets that simulate the circuit
+%					\draw[draw=black,line width=1pt] (1.5,3.5) rectangle ++(9,2);
+%					\node at (6, 4.5) [labelStyle] {Gadgets that simulate \\ the circuit};
+%					
+%					%% output wire
+%					\foreach \y in {6,...,9} \node at (5, \y) [noiseStyle] {X};
+%					\node at (7.5, 7.5) [labelStyle] {$\leftarrow$ output wire};
+%					\node at (5.5, 10) [labelStyle] {We give this $X$ error high probability \\ $\swarrow$};
+%				\end{tikzpicture}
+%				\caption{Overview of the noise model and syndrome measurements outputted by the reduction. In general there will be larger spacing between the variable gadgets than the finite spacing shown here. The ``gadgets that simulate the circuit'' are AND, OR, NOT, and FAN-OUT gates that express any boolean formula as in \figref{booleanCircuit}.}\label{reductionOverview}
+%				\vspace{0.25cm}
+%			\end{subfigure}
+%			
+%			\begin{subfigure}{0.45\textwidth}
+%				\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+%					\surfaceCodeCheckerboard{13}{10}{false}{false}{true}
+%					
+%					% variables
+%					\foreach \x in {2, 4, 6, 10} {
+%						\foreach \y in {0,...,3} {
+%							\node at (\x, \y) [noiseStyle] {X};
+%						}
+%					}
+%					\foreach \x in {1,2,3} {
+%						\node at (2*\x, -0.75) [labelStyle] {$x_\x$};
+%					}
+%					
+%					\node at (8, -0.75) [labelStyle] {$\cdots$};
+%					\node at (10, -0.75) [labelStyle] {$x_n$};
+%					
+%					%% gadets that simulate the circuit
+%					\draw[draw=black,line width=1pt] (1.5,3.5) rectangle ++(9,2);
+%					\node at (6, 4.5) [labelStyle] {Gadgets that simulate \\ the circuit};
+%					
+%					%% output wire
+%					\foreach \y in {6,...,9} \node at (5, \y) [noiseStyle] {X};
+%					\node at (7.5, 7.5) [labelStyle] {$\leftarrow$ output wire};
+%					
+%					%% actual errors
+%					\foreach \x in {2,6}
+%					\foreach \y in {0,...,3} \node at (\x, \y) [errorStyle] {X};
+%					
+%					\foreach \y in {6,...,9} \node at (5, \y) [errorStyle] {X};
+%					
+%				\end{tikzpicture}
+%				\caption{A hypothetical error corresponding to a satisfying assignment of the formula. If the presence of $X$ errors in the variable gadgets is chosen in a way that corresponds to choosing values of the variables so they satisfy the formula, then the output wire will have $X$ errors present.}\label{reductionOverviewSatisfyingAssignment}
+%			\end{subfigure}
+%			\hspace{0.1\textwidth}
+%			\begin{subfigure}{0.45\textwidth}
+%				\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+%					\surfaceCodeCheckerboard{13}{10}{false}{false}{true}
+%					
+%					% variables
+%					\foreach \x in {2, 4, 6, 10} {
+%						\foreach \y in {0,...,3} {
+%							\node at (\x, \y) [noiseStyle] {X};
+%						}
+%					}
+%					\foreach \x in {1,2,3} {
+%						\node at (2*\x, -0.75) [labelStyle] {$x_\x$};
+%					}
+%					
+%					\node at (8, -0.75) [labelStyle] {$\cdots$};
+%					\node at (10, -0.75) [labelStyle] {$x_n$};
+%					
+%					%% gadets that simulate the circuit
+%					\draw[draw=black,line width=1pt] (1.5,3.5) rectangle ++(9,2);
+%					\node at (6, 4.5) [labelStyle] {Gadgets that simulate \\ the circuit};
+%					
+%					%% output wire
+%					\foreach \y in {6,...,9} \node at (5, \y) [noiseStyle] {X};
+%					\node at (7.5, 7.5) [labelStyle] {$\leftarrow$ output wire};
+%					
+%					%% actual errors
+%					\foreach \x in {4,10}
+%					\foreach \y in {0,...,3} \node at (\x, \y) [errorStyle] {X};
+%				\end{tikzpicture}
+%				\caption{A hypothetical error corresponding to an unsatisfying assignment of the formula. If the presence of $X$ errors in the variable gadgets is chosen in a way that corresponds to choosing values of the variables so they don't satisfy the formula, then the output wire will not have $X$ errors present.}\label{reductionOverviewUnsatisfyingAssignment}
+%			\end{subfigure}
+%			\caption{Overview of the reduction, with examples of errors corresponding to a satisfying assignment and an unsatisfying assignment.}
+%		\end{figure*}
+	\subsection{Reduction from \#SAT to ML decoding}
+		The reduction from \#SAT to ML decoding starts with the same noise model and syndromes as those outputted by the reduction from SAT. We observe that all errors corresponding to satisfying assignments are in the same coset, as with all errors corresponding to unsatisfying assignments, which are in a different coset. Thus determining which coset has maximum coset probability already seems related to counting satisfying versus unsatisfying assignments. Given any integer $a\in\{0,1,\cdots,2^n\}$, we show how to modify the error probabilities in the noise model (but not which Pauli errors have nonzero probability) so that the maximum likelihood coset is the coset corresponding to satisfying assignments iff the formula has $\geq a$ satisfying assignments. Thus if we have a ML decoder, we can use that to determine whether the formula has $\geq a$ satisfying assignments for any integer $a$. This lets us exactly determine the number of satisfying assignments to any boolean formula using $O(n)$ calls to a ML decoder via binary search.
+\bibliographystyle{quantum}
+\bibliography{../bib/bib}{}
+\end{document}
