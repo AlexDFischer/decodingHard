@@ -330,7 +330,7 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 %	
 %	With all these decoders that are not always optimal but are often excellent approximations, this raises the question of when exactly we can and cannot have good decoding algorithms. Can we find a decoder that is always optimal for all noise models? If not, can we find a decoder that always approximates the solution well for all noise models? Here, we show that the answer to these questions is no (modulo the common complexity theory assumptions $\text{P}\neq\text{NP}$ and $\text{FP}\neq\text{\#P}$).
 	\subsection{Summary of results}
-		We consider noise models where every qubit $j$ has a Pauli $X$ error with probability $p_X^{(j)}$, a Pauli $Y$ error with probability $p_Y^{(j)}$, a Pauli $Z$ error with probability $p_Z^{(j)}$, and no error with probability $1-p_X^{(j)}-p_Y^{(j)}-p_Z^{(j)}$. In general the probabilities $p_X^{(j)}$, $p_Y^{(j)}$, $p_Z^{(j)}$ will be different for each qubit location $j$, and they are part of the input to the computational problem along with the set of syndrome measurements. We prove 2 theorems about the worst-case hardness of decoding the surface code with this simple but general class of noise models, which we call single-qubit, site-dependent Pauli noise.
+		We consider the complexity of surface code decoding where every qubit $j$ has a Pauli $X$ error with probability $p_X^{(j)}$, a Pauli $Y$ error with probability $p_Y^{(j)}$, a Pauli $Z$ error with probability $p_Z^{(j)}$, and no error with probability $1-p_X^{(j)}-p_Y^{(j)}-p_Z^{(j)}$. In general the probabilities $p_X^{(j)}$, $p_Y^{(j)}$, $p_Z^{(j)}$ will be different for each qubit location $j$, and they are part of the input to the computational problem along with the set of syndrome measurements. We prove 2 theorems about the worst-case hardness of decoding the surface code with this simple but general class of noise models, which we call single-qubit, site-dependent Pauli noise.
 		\begin{restatable*}{theorem}{mpeHardTheorem}
 			\label{mpeHardTheorem}
 			Maximum Probability Error (MPE) decoding the surface code with single-qubit, site-dependent Pauli noise is NP-hard.
@@ -344,17 +344,17 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 		
 		We prove the Theorem \ref{mlHardTheorem} by reducing directly from \#SAT. The noise model outputted by this reduction is similar to, but not the same as, the noise model outputted by the reduction for Theorem \ref{mpeHardTheorem}---the possible errors are the same, but the probabilities of those errors are different. We set the error probabilities such that errors corresponding to unsatisfying assignments (which are all in one error coset) all have the same probability, and likewise with errors corresponding to satisfying assignments (which are all in a different error coset). Since all these probabilities are the same, finding the error coset with maximum sum of probabilities is equivalent to counting satisfying versus unsatisfying assignments of the formula.
 		
-		We also prove 2 hardness of approximation results, which follow from straightforward modifications of the proofs of Theorems \ref{mpeHardTheorem} and \ref{mlHardTheorem}.
+		We also prove 2 hardness of approximation results, which follow from straightforward modifications of the proofs of Theorems \ref{mpeHardTheorem} and \ref{mlHardTheorem}. Here the approximation measures are the probability of the error found (for Corollary \ref{mpeApproxHardCorollary}) and the coset probability of the coset found (for Corollary \ref{mlApproxHardCorollary}).
 		\begin{restatable*}{corollary}{mpeApproxHardCorollary}
 			\label{mpeApproxHardCorollary}
-			Approximate MPE decoding of the surface code with single-qubit, site-dependent Pauli noise, up to any exponential approximation factor (\ie  with approximation factor $O\left(2^{n^c}\right)$ for any constant $c$), is NP-hard.
+			Approximate MPE decoding of the surface code with single-qubit, site-dependent Pauli noise, up to any exponential approximation factor (\ie  with approximation factor $2^{\ell^c}$ for any constant $c$, where $\ell$ is the number of qubits in the surface code instance), is NP-hard.
 		\end{restatable*}
 		\begin{restatable*}{corollary}{mlApproxHardCorollary}
 			\label{mlApproxHardCorollary}
 			There exists a constant $c$ such that approximate ML decoding of the surface code with single-qubit, site-dependent Pauli noise, with approximation factor $M(\ell)=2^{\ell^c}$, is NP-hard, where $\ell$ is the number of qubits in the surface code instance.
 		\end{restatable*}
 	
-		Here the approximation measures are the probability of the error found (for Corollary \ref{mpeApproxHardCorollary}) and the coset probability of the coset found (for Corollary \ref{mlApproxHardCorollary}). This means that although many decoders typically approximate the problem they are trying to solve very well, they cannot hope to approximate the problem in all scenarios (\ie for all noise models and for all sets of syndrome measurements). These results consider approximation factors that are a function of the number of qubits in the surface code instance inputted to the decoder. If the approximation measures are $\log$ probabilities (which is a common metric that decoders work with), instead of just probabilities, then these results translate into hardness of approximation results for polynomial approximation factors, not exponential.
+		This means that although many decoders typically approximate the problem they are trying to solve very well, they cannot hope to approximate the problem in all scenarios (\ie for all noise models and for all sets of syndrome measurements). If the approximation measures are $\log$ probabilities (which is a common metric that decoders work with), instead of just probabilities, then these results translate into hardness of approximation results for polynomial additive approximation factors, not exponential multiplicative approximation factors.
 		
 		In Section \ref{regNoiseSection}, we show that we maintain the hardness results of Theorem \ref{mpeHardTheorem} and Corollary \ref{mpeApproxHardCorollary} if we restrict all the error probabilities to be either 0, or some constant $p$, which we can choose to be any constant in $(0, 0.25]$. We also show that we maintain the hardness result of Theorem \ref{mlHardTheorem} if we restrict the error probabilities to be either 0, $\frac{1}{2}$, $\frac{1}{3}$, or $\frac{1}{4}$, although we lose the hardness of approximation result Corollary \ref{mlApproxHardCorollary} in this case.
 		
@@ -899,10 +899,15 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 					\draw[draw=black,line width=1pt] (0.5,3) rectangle ++(1,0.5);
 					\node at (1, 3.25) {AND};
 					
+					% not gadget
+					\draw[draw=black,line width=1pt] (0.5,4) rectangle ++(1,0.5);
+					\node at (1, 4.25) {NOT};
+					
 					% all wires above first layer of and gadgets
 					\draw (0.25, 2.5) -- (0.25, 2.75) -- (0.75, 2.75) -- (0.75, 3);
 					\draw (1.75, 2.5) -- (1.75, 2.75) -- (1.25, 2.75) -- (1.25, 3);
 					\draw (1, 3.5) -- (1, 4);
+					\draw (1, 4.5) -- (1, 5);
 				\end{tikzpicture}
 				\caption{}\label{circuitUnstretched}
 			\end{subfigure}
@@ -913,8 +918,8 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 					}
 				
 					% boundary of code
-					\draw[draw=black,line width=1pt] (0, 0) rectangle ++(11, 7);
-					\node at (8, 7.25) {code boundary};
+					\draw[draw=black,line width=1pt] (0, 0) rectangle ++(11, 8);
+					\node at (8, 8.25) {code boundary};
 					
 					% input variables
 					\node at (2, -0.25) {$x_1$};
@@ -965,8 +970,13 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 					\draw[extraStringStyle] (6, 5.75) -- (10.5, 5.75) -- (10.5, 0);
 					\foreach \y in {5.6, 5.7, 5.8, 5.9} \draw[extraStringStyle] (5, \y) -- (0, \y);
 					
+					% not gadget
+					\draw[draw=black,line width=1pt] (5, 6.5) rectangle ++(1,0.5);
+					\node at (5.5, 6.75) {NOT};
+					
 					% output wire
-					\draw (5.5, 6) -- (5.5, 7);
+					\draw (5.5, 6) -- (5.5, 6.5);
+					\draw (5.5, 7) -- (5.5, 8);
 					
 				\end{tikzpicture}
 				\caption{}\label{circuitStretched}
@@ -986,7 +996,7 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 			And the probability of any error corresponding to an unsatisfying assignment of the circuit is upper bounded by $\frac{p^{\ell}}{M(\ell)}$. Therefore this approximate decoder will still find an error corresponding to a satisfying assignment of the circuit, if such an assignment exists.
 		\end{proof}
 	
-		Note that it is common for decoders to optimize for $\log p'$, where $p'$ of the error they find, rather than to optimize for $p'$ itself. In this setting our hardness of approximation result for any exponential approximation factor translates to a hardness of approximation result for any polynomial approximation factor.
+		Note that it is common for decoders to optimize for $\log p'$, where $p'$ of the error they find, rather than to optimize for $p'$ itself. In this setting our hardness of approximation result for any exponential multiplicative approximation factor translates to a hardness of approximation result for any polynomial additive approximation factor.
 \section{Reduction from \#SAT to Maximum Likelihood (ML) decoding}
 	In this section we prove our second main theorem.
 	\mlHardTheorem
