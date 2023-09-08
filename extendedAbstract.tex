@@ -336,14 +336,16 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 		These results correspond nicely with the known hardness results for decoding stabilizer codes. With iid $X$ and $Z$ errors, MPE decoding of stabilizer codes is NP-hard and ML decoding of stabilizer codes is \#P-hard\cite{npHardnessDecodingQuantumHsiehLeGall11,hardnessStabilizerCodesIyerPoulin15}. These results show that decoding stabilizer codes is hard by embedding a hard computational problem into the set of stabilizers and syndrome measurements for a quantum code. So a decoding algorithm that works for any quantum stabilizer code can be used to solve NP-hard (or \#P-hard) problems. Our results on the hardness of surface code decoding instead show that an optimal decoding algorithm that only works for the surface code, but works for any Pauli noise model, can be used to solve NP-hard (or \#P-hard) problems. We need the Pauli noise ingredient for our results; because we don't have the freedom to choose stabilizers in a way that cleverly encodes a hard computational problem, we instead choose a Pauli noise model that encodes a hard computational problem in our reductions.
 \section{Strategy of the reductions}
 	\subsection{Reduction from SAT to MPE decoding}
-		Our reduction is a polynomial time algorithm that takes as input a SAT instance with $n$ variables, and outputs a surface code instance, noise model, and set of syndrome measurements with the following properties:
+		Our reduction takes as input a SAT instance with $n$ variables, and outputs a surface code instance, noise model, and set of syndrome measurements with the following properties:
 		\begin{enumerate}
 			\item There are $2^n$ Pauli errors with nonzero probability consistent with the given syndrome measurements: one for each setting of the $n$ variables of the boolean formula.\label{propertyErrorsAssignments}
-			\item For any Pauli error with nonzero probability consistent with the given syndrome measurements, it is easy (\ie can be done in polynomial time) to tell whether that error corresponds to a satisfying or unsatisfying assignment of the variables of the boolean formula.\label{propertyTellSatisfying}
+			\item For any Pauli error with nonzero probability consistent with the given syndrome measurements, it is easy to tell whether that error corresponds to a satisfying or unsatisfying assignment of the variables of the boolean formula.\label{propertyTellSatisfying}
 			\item The noise model is such that the maximum probability error consistent with the given syndromes is always an error corresponding to a satisfying assignment of the variables of the boolean formula, if such an assignment exists.\label{propertyRigged}
 		\end{enumerate}
 		
 		Thus one could use an oracle for MPE decoding to solve SAT in polynomial time by transforming the SAT instance into a decoding problem instance, finding a MPE for that instance, and outputting satisfiable/unsatisfiable depending on whether the error returned by the decoder corresponds to a satisfying or unsatisfying assignment of the formula.
+		
+		Sections 3--3.1 in the full paper provide a more detailed high-level overview of the reduction before giving the full proof.
 		
 %		\begin{figure*}
 %			\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
