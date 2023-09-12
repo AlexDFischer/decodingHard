@@ -1,7 +1,8 @@
-\documentclass[a4paper,onecolumn,11pt]{quantumarticle}
+\documentclass[a4paper,11pt]{article}
 
 \pdfoutput=1 % quantumarticle document class wants this, and the arxiv recommends it
 
+\usepackage[margin=1in]{geometry}
 \usepackage{amsmath}
 \usepackage{amsfonts}
 \usepackage{graphicx}
@@ -16,6 +17,7 @@
 \usepackage[title]{appendix} % make appendices have titles like "Appendix A"
 \usepackage{thmtools,thm-restate} % allow you to restate theorems, lemmas etc without renumbering them, with restatable environment
 \usepackage{doi} % links to doi
+\usepackage{authblk} % lets us use affil command to add affiliations to authors
 
 \usepackage{cuted} % adds the strip environment that forces equations to take up 2 columns
 
@@ -285,11 +287,12 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 %% make sections/subsections numbe like 1.a
 %\renewcommand{\thesubsection}{\thesection.\alph{subsection}}
 
-\title{Hardness results for decoding the surface code with Pauli noise}
-\author{Alex Fischer}
-\author{Akimasa Miyake}
-\affiliation{Department of Physics and Astronomy, Center for Quantum Information and Control,
+\title{\vspace{-1.5cm}Hardness results for decoding the surface code with Pauli noise}
+\author[1]{Alex Fischer}
+\author[1]{Akimasa Miyake}
+\affil[1]{Department of Physics and Astronomy, Center for Quantum Information and Control,
 	University of New Mexico, Albuquerque, New Mexico 87106, USA}
+\date{\vspace{-\baselineskip}}
 
 \begin{document}
 \maketitle
