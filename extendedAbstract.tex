@@ -294,6 +294,19 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 	University of New Mexico, Albuquerque, New Mexico 87106, USA}
 \date{\vspace{-\baselineskip}}
 
+%% following block changes abstract margins
+\renewenvironment{abstract}
+{\small
+	\begin{center}
+		\bfseries \abstractname
+	\end{center}
+	\list{}{%
+		\setlength{\leftmargin}{0mm}% <---------- CHANGE HERE
+		\setlength{\rightmargin}{\leftmargin}%
+	}%
+	\item\relax}
+{\endlist}
+
 \begin{document}
 \maketitle
 
@@ -320,35 +333,38 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 			Maximum Likelihood (ML) decoding the surface code with single-qubit, site-dependent Pauli noise is \#P-hard under Turing reductions.
 		\end{restatable}
 		
-		We also prove 2 hardness of approximation results, which follow from straightforward modifications of the proofs of Theorems \ref{mpeHardTheorem} and \ref{mlHardTheorem}. Here the approximation measures are the probability of the error found (for Corollary \ref{mpeApproxHardCorollary}) and the coset probability of the coset found (for Corollary \ref{mlApproxHardCorollary}).
-		\begin{restatable}{corollary}{mpeApproxHardCorollary}
-			\label{mpeApproxHardCorollary}
-			Approximate MPE decoding of the surface code with single-qubit, site-dependent Pauli noise, up to any exponential approximation factor (\ie  with approximation factor $2^{\ell^c}$ for any constant $c$, where $\ell$ is the number of qubits in the surface code instance), is NP-hard.
-		\end{restatable}
-		\begin{restatable}{corollary}{mlApproxHardCorollary}
-			\label{mlApproxHardCorollary}
-			There exists a constant $c$ such that approximate ML decoding of the surface code with single-qubit, site-dependent Pauli noise, with approximation factor $M(\ell)=2^{\ell^c}$, is NP-hard, where $\ell$ is the number of qubits in the surface code instance.
-		\end{restatable}
-	
+%		We also prove 2 hardness of approximation results, which follow from straightforward modifications of the proofs of Theorems \ref{mpeHardTheorem} and \ref{mlHardTheorem}. The approximation measures are the probability of the error found (for Corollary \ref{mpeApproxHardCorollary}) and the coset probability of the coset found (for Corollary \ref{mlApproxHardCorollary}).
+%		\begin{restatable}{corollary}{mpeApproxHardCorollary}
+%			\label{mpeApproxHardCorollary}
+%			Approximate MPE decoding of the surface code with single-qubit, site-dependent Pauli noise, up to any exponential approximation factor (\ie  with approximation factor $2^{\ell^c}$ for any constant $c$, where $\ell$ is the number of qubits in the surface code instance), is NP-hard.
+%		\end{restatable}
+%		\begin{restatable}{corollary}{mlApproxHardCorollary}
+%			\label{mlApproxHardCorollary}
+%			There exists a constant $c$ such that approximate ML decoding of the surface code with single-qubit, site-dependent Pauli noise, with approximation factor $M(\ell)=2^{\ell^c}$, is NP-hard, where $\ell$ is the number of qubits in the surface code instance.
+%		\end{restatable}
+		The proofs of theorems \ref{mpeHardTheorem} and \ref{mlHardTheorem} straightforwardly generalize to hardness of approximation results.
 		This means that although many decoders typically approximate the problem they are trying to solve very well, they cannot hope to approximate the problem in all scenarios (\ie for all noise models and for all sets of syndrome measurements).
 		
-		We maintain the hardness results of Theorem \ref{mpeHardTheorem} and Corollary \ref{mpeApproxHardCorollary} if we restrict all the error probabilities to be either 0, or some constant $p$, which we can choose to be any constant in $(0, 0.25]$. We also show that we maintain the hardness result of Theorem \ref{mlHardTheorem} if we restrict the error probabilities to be either 0, $\frac{1}{2}$, $\frac{1}{3}$, or $\frac{1}{4}$, although we lose the hardness of approximation result Corollary \ref{mlApproxHardCorollary} in this case.
+		We maintain the hardness results of Theorem \ref{mpeHardTheorem} 
+%		and Corollary \ref{mpeApproxHardCorollary} 
+		if we restrict all the error probabilities to be either 0, or some constant $p$, which we can choose to be any constant in $(0, 0.25]$. We also show that we maintain the hardness result of Theorem \ref{mlHardTheorem} if we restrict the error probabilities to be either 0, $\frac{1}{2}$, $\frac{1}{3}$, or $\frac{1}{4}$.
+%		, although we lose the hardness of approximation result Corollary \ref{mlApproxHardCorollary} in this case.
 		
 		All of these hardness results are about worst-case hardness, not average-case. Therefore they have nothing to say about the fact that many surface code decoding algorithms tend to work well in practice; in particular, well enough to achieve fault tolerance. In order to achieve fault tolerance it is only required that decoders be correct in the average case, \ie for almost all sets of syndrome measurements with reasonable noise models. Therefore, like all hardness results for practical problems of interest, the consequence of these results is merely to inform our search for surface code decoding algorithms: we need to search for heuristic algorithms that are usually but not always correct, or search for special cases that we can solve exactly.
 		
 		These results correspond nicely with the known hardness results for decoding stabilizer codes. With iid $X$ and $Z$ errors, MPE decoding of stabilizer codes is NP-hard and ML decoding of stabilizer codes is \#P-hard\cite{npHardnessDecodingQuantumHsiehLeGall11,hardnessStabilizerCodesIyerPoulin15}. These results show that decoding stabilizer codes is hard by embedding a hard computational problem into the set of stabilizers and syndrome measurements for a quantum code. So a decoding algorithm that works for any quantum stabilizer code can be used to solve NP-hard (or \#P-hard) problems. Our results on the hardness of surface code decoding instead show that an optimal decoding algorithm that only works for the surface code, but works for any Pauli noise model, can be used to solve NP-hard (or \#P-hard) problems. We need the Pauli noise ingredient for our results; because we don't have the freedom to choose stabilizers in a way that cleverly encodes a hard computational problem, we instead choose a Pauli noise model that encodes a hard computational problem in our reductions.
 \section{Strategy of the reductions}
-	\subsection{Reduction from SAT to MPE decoding}
-		Our reduction takes as input a SAT instance with $n$ variables, and outputs a surface code instance, noise model, and set of syndrome measurements with the following properties:
-		\begin{enumerate}
-			\item There are $2^n$ Pauli errors with nonzero probability consistent with the given syndrome measurements: one for each setting of the $n$ variables of the boolean formula.\label{propertyErrorsAssignments}
-			\item For any Pauli error with nonzero probability consistent with the given syndrome measurements, it is easy to tell whether that error corresponds to a satisfying or unsatisfying assignment of the variables of the boolean formula.\label{propertyTellSatisfying}
-			\item The noise model is such that the maximum probability error consistent with the given syndromes is always an error corresponding to a satisfying assignment of the variables of the boolean formula, if such an assignment exists.\label{propertyRigged}
-		\end{enumerate}
+		Our reduction from SAT to MPE decoding takes as input a boolean formula and outputs a surface code instance, noise model, and set of syndrome measurements such that finding the maximum probability error consistent with the syndrome measurements allows one to tell whether the boolean formula is satisfiable.
 		
-		Thus one could use an oracle for MPE decoding to solve SAT in polynomial time by transforming the SAT instance into a decoding problem instance, finding a MPE for that instance, and outputting satisfiable/unsatisfiable depending on whether the error returned by the decoder corresponds to a satisfying or unsatisfying assignment of the formula.
+		The output of the reduction is sketched in \figref{reductionOverview}. These figures are graphical representations of noise models and syndrome measurements. An operator drawn on a qubit means that operator occurs on that qubit as an error with some probability (whose exact value isn't important right now). Qubits with no operators drawn on them have zero error probability. We draw $-1$ on a stabilizer to indicate a $-1$ syndrome measurement; stabilizers without $-1$ drawn on them are $+1$. In this figure, all stabilizers shown are $+1$, but some of the gadgets not shown involve $-1$ syndrome measurements on qubits.
 		
-		Sections 3--3.1 in the full paper provide a more detailed high-level overview of the reduction before giving the full proof.
+		\figref{variableGadget}, shows an important consequence of our choice of boundary conditions for the surface code (2-body $X$ ($Z$) stabilizers on the top and bottom (left and right) boundaries). Strings of $X$ errors can run to the bottom boundary without causing a $-1$ syndrome measurement at the endpoint. There are 2 possible errors in this segment of the surface code consistent with the lack of $-1$ syndrome measurements: either none of the $X$ errors occurred, or all of those $X$ errors occurred. This binary choice of errors being present or not present is a gadget for an input variable for a boolean formula. Strings of adjacent possible $X$ errors act like wires in a boolean circuit in this reduction: if any one error occurs in that wire, errors must occur along the whole wire, and the wire is ``true'', otherwise no errors occur in the wire and it is ``false''.
+		
+		\figref{reductionOverview} shows that we combine multiple of these variable gadgets, and make them interact via AND and NOT gadgets (not shown, but constructed in the full paper) so that we express the boolean formula as a boolean circuit within the surface code instance. There is a single wire at the top of the reduction that is the ``output wire'' in the sense that the presence of errors in the output wire is determined by the presence of errors in the variable gadgets in the same way that the output of the boolean formula is determined by the true/false values of its variables.
+		
+		We can rig the error probabilities for individual qubits such that the probability of errors corresponding to satisfying assignments of the SAT instance always have higher probability than errors corresponding to unsatisfying assignments. Therefore an MPE decoder will always find an error corresponding to a satisfying assignment of the SAT instance, if such an error exists. Therefore MPE decoding is NP-hard. 
+		
+%		Sections 3--3.1 in the full paper provide a more detailed high-level overview of the reduction before giving the full proof.
 		
 %		\begin{figure*}
 %			\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
@@ -366,107 +382,64 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 %			\caption{The variable gadget. The noise model given means that either there is one string of $X$ errors starting at the bottom boundary and continuing up (which corresponds to the variable being true), or there are no errors (which corresponds to the variable being false).}\label{variableGadget}
 %		\end{figure*}
 %		
-%		\begin{figure*}
-%			\begin{subfigure}{\textwidth}
-%				\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
-%					\surfaceCodeCheckerboard{13}{10}{false}{false}{true}
-%					
-%					% variables
-%					\foreach \x in {2, 4, 6, 10} {
-%						\foreach \y in {0,...,3} {
-%							\node at (\x, \y) [noiseStyle] {X};
-%						}
-%					}
-%					\foreach \x in {1,2,3} {
-%						\node at (2*\x, -0.75) [labelStyle] {$x_\x$};
-%					}
-%					
-%					\node at (8, -0.75) [labelStyle] {$\cdots$};
-%					\node at (10, -0.75) [labelStyle] {$x_n$};
-%					
-%					%% gadets that simulate the circuit
-%					\draw[draw=black,line width=1pt] (1.5,3.5) rectangle ++(9,2);
-%					\node at (6, 4.5) [labelStyle] {Gadgets that simulate \\ the circuit};
-%					
-%					%% output wire
-%					\foreach \y in {6,...,9} \node at (5, \y) [noiseStyle] {X};
-%					\node at (7.5, 7.5) [labelStyle] {$\leftarrow$ output wire};
+		\begin{figure*}
+			\begin{subfigure}{0.5\textwidth}
+				\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+					\surfaceCodeCheckerboard{5}{5}{false}{false}{false}
+					
+					%% bottom 2 boundary stabilizers
+					\foreach \x in {0,2} {
+							\filldraw[draw=xStabColor,fill=xStabColor]
+							(\x, 0) arc (-180:0:0.5) -- cycle;
+						}
+					
+					\foreach \y in {0,...,4} \node at (2, \y) [noiseStyle] {X};
+					
+					\node at (2, 5.5) [labelStyle] {to rest of construction \\ $\uparrow$};
+					
+					%% X stabilizer
+					\draw[fill=xStabColor, draw=xStabColor] (5.5, 0.5) rectangle ++(1,1);
+					\node at (9, 1) [labelStyle] {$= X$ stabilizer};
+					
+					
+					%% Z stabilizer
+					\draw[fill=zStabColor, draw=zStabColor] (5.5, 2.5) rectangle ++(1,1);
+					\node at (9, 3) [labelStyle] {$= Z$ stabilizer};
+				\end{tikzpicture}
+				\caption{}\label{variableGadget}
+			\end{subfigure}
+			\begin{subfigure}{0.5\textwidth}
+				\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+					\surfaceCodeCheckerboard{13}{10}{false}{false}{true}
+					
+					% variables
+					\foreach \x in {2, 4, 6, 10} {
+						\foreach \y in {0,...,3} {
+							\node at (\x, \y) [noiseStyle] {X};
+						}
+					}
+					\foreach \x in {1,2,3} {
+						\node at (2*\x, -0.75) [labelStyle] {$x_\x$};
+					}
+					
+					\node at (8, -0.75) [labelStyle] {$\cdots$};
+					\node at (10, -0.75) [labelStyle] {$x_n$};
+					
+					%% gadets that simulate the circuit
+					\draw[draw=black,line width=1pt] (1.5,3.5) rectangle ++(9,2);
+					\node at (6, 4.5) [labelStyle] {Gadgets that simulate \\ the circuit};
+					
+					%% output wire
+					\foreach \y in {6,...,9} \node at (5, \y) [noiseStyle] {X};
+					\node at (7.5, 7.5) [labelStyle] {$\leftarrow$ output wire};
 %					\node at (5.5, 10) [labelStyle] {We give this $X$ error high probability \\ $\swarrow$};
-%				\end{tikzpicture}
-%				\caption{Overview of the noise model and syndrome measurements outputted by the reduction. In general there will be larger spacing between the variable gadgets than the finite spacing shown here. The ``gadgets that simulate the circuit'' are AND, OR, NOT, and FAN-OUT gates that express any boolean formula as in \figref{booleanCircuit}.}\label{reductionOverview}
-%				\vspace{0.25cm}
-%			\end{subfigure}
-%			
-%			\begin{subfigure}{0.45\textwidth}
-%				\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
-%					\surfaceCodeCheckerboard{13}{10}{false}{false}{true}
-%					
-%					% variables
-%					\foreach \x in {2, 4, 6, 10} {
-%						\foreach \y in {0,...,3} {
-%							\node at (\x, \y) [noiseStyle] {X};
-%						}
-%					}
-%					\foreach \x in {1,2,3} {
-%						\node at (2*\x, -0.75) [labelStyle] {$x_\x$};
-%					}
-%					
-%					\node at (8, -0.75) [labelStyle] {$\cdots$};
-%					\node at (10, -0.75) [labelStyle] {$x_n$};
-%					
-%					%% gadets that simulate the circuit
-%					\draw[draw=black,line width=1pt] (1.5,3.5) rectangle ++(9,2);
-%					\node at (6, 4.5) [labelStyle] {Gadgets that simulate \\ the circuit};
-%					
-%					%% output wire
-%					\foreach \y in {6,...,9} \node at (5, \y) [noiseStyle] {X};
-%					\node at (7.5, 7.5) [labelStyle] {$\leftarrow$ output wire};
-%					
-%					%% actual errors
-%					\foreach \x in {2,6}
-%					\foreach \y in {0,...,3} \node at (\x, \y) [errorStyle] {X};
-%					
-%					\foreach \y in {6,...,9} \node at (5, \y) [errorStyle] {X};
-%					
-%				\end{tikzpicture}
-%				\caption{A hypothetical error corresponding to a satisfying assignment of the formula. If the presence of $X$ errors in the variable gadgets is chosen in a way that corresponds to choosing values of the variables so they satisfy the formula, then the output wire will have $X$ errors present.}\label{reductionOverviewSatisfyingAssignment}
-%			\end{subfigure}
-%			\hspace{0.1\textwidth}
-%			\begin{subfigure}{0.45\textwidth}
-%				\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
-%					\surfaceCodeCheckerboard{13}{10}{false}{false}{true}
-%					
-%					% variables
-%					\foreach \x in {2, 4, 6, 10} {
-%						\foreach \y in {0,...,3} {
-%							\node at (\x, \y) [noiseStyle] {X};
-%						}
-%					}
-%					\foreach \x in {1,2,3} {
-%						\node at (2*\x, -0.75) [labelStyle] {$x_\x$};
-%					}
-%					
-%					\node at (8, -0.75) [labelStyle] {$\cdots$};
-%					\node at (10, -0.75) [labelStyle] {$x_n$};
-%					
-%					%% gadets that simulate the circuit
-%					\draw[draw=black,line width=1pt] (1.5,3.5) rectangle ++(9,2);
-%					\node at (6, 4.5) [labelStyle] {Gadgets that simulate \\ the circuit};
-%					
-%					%% output wire
-%					\foreach \y in {6,...,9} \node at (5, \y) [noiseStyle] {X};
-%					\node at (7.5, 7.5) [labelStyle] {$\leftarrow$ output wire};
-%					
-%					%% actual errors
-%					\foreach \x in {4,10}
-%					\foreach \y in {0,...,3} \node at (\x, \y) [errorStyle] {X};
-%				\end{tikzpicture}
-%				\caption{A hypothetical error corresponding to an unsatisfying assignment of the formula. If the presence of $X$ errors in the variable gadgets is chosen in a way that corresponds to choosing values of the variables so they don't satisfy the formula, then the output wire will not have $X$ errors present.}\label{reductionOverviewUnsatisfyingAssignment}
-%			\end{subfigure}
-%			\caption{Overview of the reduction, with examples of errors corresponding to a satisfying assignment and an unsatisfying assignment.}
-%		\end{figure*}
-	\subsection{Reduction from \#SAT to ML decoding}
-		The reduction from \#SAT to ML decoding starts with the same noise model and syndromes as those outputted by the reduction from SAT. We observe that all errors corresponding to satisfying assignments are in the same coset, as with all errors corresponding to unsatisfying assignments, which are in a different coset. Thus determining which coset has maximum coset probability already seems related to counting satisfying versus unsatisfying assignments. Given any integer $a\in\{0,1,\cdots,2^n\}$, we show how to modify the error probabilities in the noise model (but not which Pauli errors have nonzero probability) so that the maximum likelihood coset is the coset corresponding to satisfying assignments iff the formula has $\geq a$ satisfying assignments. Thus if we have a ML decoder, we can use that to determine whether the formula has $\geq a$ satisfying assignments for any integer $a$. This lets us exactly determine the number of satisfying assignments to any boolean formula using $O(n)$ calls to a ML decoder via binary search.
+				\end{tikzpicture}
+				\caption{}\label{reductionOverview}
+			\end{subfigure}
+			\caption{Important features of the reduction. \ref{variableGadget} is the variable gadget. \ref{reductionOverview} is a sketch of the output of the reduction. This surface code instance has qubits at the corners of the checkerboard, $X$ stabilizers at the green (lighter) regions, and $Z$ stabilizers at the blue (darker) regions. Operators drawn on qubits denote a noise model where those errors occur with some nonzero probability; qubits without an operator on them have zero error probability.}\label{figure}
+		\end{figure*}
+	
+		The reduction from \#SAT to ML decoding starts with the same noise model and syndromes as those outputted by the reduction from SAT. We observe that all errors corresponding to satisfying assignments are in the same coset, as with all errors corresponding to unsatisfying assignments, which are in a different coset. Thus determining which coset has maximum coset probability already seems related to counting satisfying versus unsatisfying assignments. We formalize this intuition by showing how to modify the error probabilities in the noise model (but not which Pauli errors have nonzero probability) so that the maximum likelihood coset is determined by the number of satisfying versus unsatisfying assignments of the boolean formula.
 \bibliographystyle{quantum}
 \bibliography{../bib/bib}{}
 \end{document}
