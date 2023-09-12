@@ -298,6 +298,7 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 \renewenvironment{abstract}
 {\small
 	\begin{center}
+		\vspace{-20pt}
 		\bfseries \abstractname
 	\end{center}
 	\list{}{%
@@ -313,7 +314,7 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 \begin{abstract}
 	Real quantum computers will be subject to complicated, qubit-dependent noise, instead of simple noise such as constant depolarizing noise. We would like our decoders to use this information about the specific noise present in order to decode better. This leads us to consider the complexity of surface code decoding where the input to the decoding problem is not only the syndrome measurements, but also a noise model in the form of probabilities of Pauli errors for each qubit.
 	
-	In this setting, we show that Maximum Probability Error (MPE) decoding is NP-hard, and Maximum Likelihood (ML) decoding is \#P-hard. We reduce directly from SAT for MPE decoding, and from \#SAT for ML decoding, by showing how to construct a noise model that encodes the satisfiability properties of a boolean formula. We also give hardness of approximation results for MPE and ML decoding. These are worst-case hardness result that do not say anything about the empirical fact that many surface code decoders are correct in the average case (\ie for most sets of syndrome measurements and for most reasonable noise models).
+	In this setting, we show that Maximum Probability Error (MPE) decoding is NP-hard, and Maximum Likelihood (ML) decoding is \#P-hard. We reduce directly from SAT for MPE decoding, and from \#SAT for ML decoding, by showing how to construct a noise model that encodes the satisfiability properties of a boolean formula. We also give hardness of approximation results for MPE and ML decoding. These are worst-case hardness result that do not say anything about the empirical fact that many surface code decoders are correct in the average case (\ie for most sets of syndrome measurements and for most reasonable noise models). These hardness results correspond nicely with the known hardness results for MPE and ML decoding of arbitrary stabilizer codes with independent $X$ and $Z$ errors.
 \end{abstract}
 
 \section{Introduction}
@@ -357,13 +358,13 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 	\subsection{Reduction from SAT to MPE decoding}
 		Our reduction from SAT to MPE decoding takes as input a boolean formula and outputs a surface code instance, noise model, and set of syndrome measurements such that finding the maximum probability error consistent with the syndrome measurements allows one to tell whether the boolean formula is satisfiable.
 		
-		The output of the reduction is sketched in \figref{reductionOverview}. These figures are graphical representations of noise models and syndrome measurements. An operator drawn on a qubit means that operator occurs on that qubit as an error with some probability (whose exact value isn't important right now). Qubits with no operators drawn on them have zero error probability. We draw $-1$ on a stabilizer to indicate a $-1$ syndrome measurement; stabilizers without $-1$ drawn on them are $+1$. In this figure, all stabilizers shown are $+1$, but some of the gadgets not shown involve $-1$ syndrome measurements on qubits.
+		The output of the reduction is sketched in \figref{reductionOverview}. These figures are graphical representations of noise models and syndrome measurements for a surface code instance. This surface code instance has qubits at the corners on the checkerboard, and 4 or 2 body $X$ ($Z$) stabilizers for every green (blue) face that overlaps with 4 or 2 qubits. An operator drawn on a qubit means that operator occurs on that qubit as an error with some probability (whose exact value isn't important right now). Qubits with no operators drawn on them have zero error probability. We draw $-1$ on a stabilizer to indicate a $-1$ syndrome measurement; stabilizers without $-1$ drawn on them are $+1$. In this figure, all stabilizers shown are $+1$, but some of the gadgets not shown involve $-1$ syndrome measurements on qubits.
 		
 		\figref{variableGadget}, shows an important consequence of our choice of boundary conditions for the surface code (2-body $X$ ($Z$) stabilizers on the top and bottom (left and right) boundaries). Strings of $X$ errors can run to the bottom boundary without causing a $-1$ syndrome measurement at the endpoint. There are 2 possible errors in this segment of the surface code consistent with the lack of $-1$ syndrome measurements: either none of the $X$ errors occurred, or all of those $X$ errors occurred. This binary choice of errors being present or not present is a gadget for an input variable for a boolean formula. Strings of adjacent possible $X$ errors act like wires in a boolean circuit in this reduction: if any one error occurs in that wire, errors must occur along the whole wire, and the wire is ``true'', otherwise no errors occur in the wire and it is ``false''.
 		
-		\figref{reductionOverview} shows that we combine multiple of these variable gadgets, and make them interact via AND and NOT gadgets (not shown, but constructed in the full paper) so that we express the boolean formula as a boolean circuit within the surface code instance. There is a single wire at the top of the reduction that is the ``output wire'' in the sense that the presence of errors in the output wire is determined by the presence of errors in the variable gadgets in the same way that the output of the boolean formula is determined by the true/false values of its variables.
+		\figref{reductionOverview} shows that we combine multiple of these variable gadgets, and make them interact via AND and NOT gadgets (not shown, but constructed in the full paper) so that we express the boolean formula within the surface code instance. There is a single wire at the top of the reduction that is the ``output wire'' in the sense that the presence of errors in the output wire is determined by the presence of errors in the variable gadgets in the same way that the output of the boolean formula is determined by the true/false values of its variables.
 		
-		We can rig the error probabilities for individual qubits such that the probability of errors corresponding to satisfying assignments of the SAT instance always have higher probability than errors corresponding to unsatisfying assignments. Therefore an MPE decoder will always find an error corresponding to a satisfying assignment of the SAT instance, if such an error exists. Therefore MPE decoding is NP-hard. 
+		We can rig the error probabilities for individual qubits such that the probability of errors corresponding to satisfying assignments of the SAT instance always have higher probability than that of errors corresponding to unsatisfying assignments. Therefore an MPE decoder will always find an error corresponding to a satisfying assignment of the SAT instance, if such an error exists. Therefore MPE decoding is NP-hard. 
 		
 %		Sections 3--3.1 in the full paper provide a more detailed high-level overview of the reduction before giving the full proof.
 		
@@ -428,7 +429,7 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 					
 					%% gadets that simulate the circuit
 					\draw[draw=black,line width=1pt] (1.5,3.5) rectangle ++(9,2);
-					\node at (6, 4.5) [labelStyle] {Gadgets that simulate \\ the circuit};
+					\node at (6, 4.5) [labelStyle] {Gadgets that simulate \\ a boolean formula};
 					
 					%% output wire
 					\foreach \y in {6,...,9} \node at (5, \y) [noiseStyle] {X};
@@ -437,7 +438,9 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 				\end{tikzpicture}
 				\caption{}\label{reductionOverview}
 			\end{subfigure}
-			\caption{Important features of the reduction. \ref{variableGadget} is the variable gadget. \ref{reductionOverview} is a sketch of the output of the reduction. This surface code instance has qubits at the corners of the checkerboard, $X$ stabilizers at the green (lighter) regions, and $Z$ stabilizers at the blue (darker) regions. Operators drawn on qubits denote a noise model where those operators occur as errors with some nonzero probability; qubits without an operator on them have zero error probability.}\label{figure}
+			\vspace{-20pt}
+			\caption{Important features of the reduction. \ref{variableGadget} is the variable gadget. \ref{reductionOverview} is a sketch of the output of the reduction. We draw surface codes on a checkerboard; qubits are at the points on the checkerboard, and there are 4 or 2 body $X$ ($Z$) stabilizers for every green (blue) face that overlaps with 4 or 2 qubits. The boundary contains 2-body stabilizers. Operators drawn on qubits denote a noise model where those operators occur as errors with some nonzero probability; qubits without an operator drawn on them have zero error probability.}\label{figure}
+			\vspace{-10pt}
 		\end{figure*}
 	
 	\subsection{Reduction from \#SAT to ML decoding}
