@@ -298,7 +298,7 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 \begin{abstract}
 	Real quantum computers will be subject to complicated, qubit-dependent noise, instead of simple noise such as constant depolarizing noise. We would like our decoders to use this information about the specific noise present in order to decode better. This leads us to consider the complexity of surface code decoding where the input to the decoding problem is not only the syndrome measurements, but also a noise model in the form of probabilities of Pauli errors for each qubit.
 	
-	In this setting, we show that Maximum Probability Error (MPE) decoding is NP-hard, and Maximum Likelihood (ML) decoding is \#P-hard. We reduce directly from SAT for MPE decoding, and from \#SAT for ML decoding, by showing how to construct a noise model that encodes the satisfiability properties of a boolean formula. We also give hardness of approximation results for MPE and ML decoding. These are worst-case hardness result that do not say anything about the empirical fact that many surface code decoders are correct in the average case (\ie for most sets of syndrome measurements and for most reasonable noise models).
+	In this setting, we show that Maximum Probability Error (MPE) decoding is NP-hard, and Maximum Likelihood (ML) decoding is \#P-hard. We reduce directly from SAT for MPE decoding, and from \#SAT for ML decoding, by showing how to construct a noise model that encodes the satisfiability properties of a boolean formula. We also give hardness of approximation results for MPE and ML decoding. These are worst-case hardness result that do not say anything about the empirical fact that many surface code decoders are correct in the average case (\ie for most sets of syndrome measurements and for most reasonable noise models). These hardness results correspond nicely with the known hardness results for MPE and ML decoding of arbitrary stabilizer codes with independent $X$ and $Z$ errors.
 \end{abstract}
 
 \tableofcontents
@@ -1133,7 +1133,7 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 	This work is supported by a collaboration between the U.S. DOE and the National Science Foundation. The material is based upon work supported by the U.S. Department of Energy, Office of Science, National Quantum Information Science Research Centers, Quantum Systems Accelerator. It is also supported by the NSF STAQ Project (PHY-1818914).
 
 \bibliographystyle{quantum}
-\bibliography{../bib/bib}{}
+\bibliography{./bib/bib}{}
 
 \pagebreak
 
