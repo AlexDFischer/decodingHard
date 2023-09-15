@@ -296,9 +296,9 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 \maketitle
 
 \begin{abstract}
-	Real quantum computers will be subject to complicated, qubit-dependent noise, instead of simple noise such as constant depolarizing noise. We would like our decoders to use this information about the specific noise present in order to decode better. This leads us to consider the complexity of surface code decoding where the input to the decoding problem is not only the syndrome measurements, but also a noise model in the form of probabilities of Pauli errors for each qubit.
+	Real quantum computers will be subject to complicated, qubit-dependent noise, instead of simple noise such as depolarizing noise with the same strength for all qubits. We can do quantum error correction more effectively if our decoding algorithms take into account this prior information about the specific noise present. This motivates us to consider the complexity of surface code decoding where the input to the decoding problem is not only the syndrome measurements, but also a noise model in the form of probabilities of Pauli errors for each qubit.
 	
-	In this setting, we show that Maximum Probability Error (MPE) decoding is NP-hard, and Maximum Likelihood (ML) decoding is \#P-hard. We reduce directly from SAT for MPE decoding, and from \#SAT for ML decoding, by showing how to construct a noise model that encodes the satisfiability properties of a boolean formula. We also give hardness of approximation results for MPE and ML decoding. These are worst-case hardness result that do not say anything about the empirical fact that many surface code decoders are correct in the average case (\ie for most sets of syndrome measurements and for most reasonable noise models). These hardness results correspond nicely with the known hardness results for MPE and ML decoding of arbitrary stabilizer codes with independent $X$ and $Z$ errors.
+	In this setting, we show that Maximum Probability Error (MPE) decoding and Maximum Likelihood (ML) decoding for the surface code are NP-hard and \#P-hard, respectively. We reduce directly from SAT for MPE decoding, and from \#SAT for ML decoding, by showing how to construct a qubit-dependent Pauli noise model that encodes the satisfiability properties of a boolean formula. We also give hardness of approximation results for MPE and ML decoding. These are worst-case hardness result that do not contradict the empirical fact that many surface code decoders are correct in the average case (\ie for most sets of syndrome measurements and for most reasonable noise models). These hardness results correspond nicely with the known hardness results for MPE and ML decoding of arbitrary stabilizer codes with independent $X$ and $Z$ errors.
 \end{abstract}
 
 \tableofcontents
@@ -1143,6 +1143,86 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 	Here we exhaustively analyze the AND gadget to show that it functions correctly as an AND gadget: that is, that the only 4 possible errors in this gadget correspond to the 4 possible settings of the 2 input wires along with the correct setting of the output wire. These 4 errors are given in \figref{andGadgetPossibleErrors} (split across 4 pages).
 	
 	\begin{figure*}
+		\centering\begin{tikzpicture}[x=0.45cm,y=0.45cm]
+			\andGadget
+			
+			\node [locationLabelStyle] at (10, 25) {Y1};
+			\draw [->,color=locationLabelColor] (10, 24.8) -- (11.8, 21.3);
+			
+			\node [locationLabelStyle] at (8.5, 26) {XZ1};
+			\draw [->,color=locationLabelColor] (8.5, 25.8) -- (10.8, 21.3);
+			
+			\node [locationLabelStyle] at (10, 20.5) {Z1};
+			\draw [->,color=locationLabelColor] (10.3, 20.5) -- (11.8, 20);
+			
+			\node [locationLabelStyle] at (10, 19.5) {Z2};
+			\draw [->,color=locationLabelColor] (10.3, 19.5) -- (11.8, 19);
+			
+			\node [locationLabelStyle] at (14, 23) {Z3};
+			\draw [->,color=locationLabelColor] (14, 22.8) -- (13.1, 20.3);
+			
+			\node [locationLabelStyle] at (1.5, 13.5) {XZ2};
+			\draw [->,color=locationLabelColor] (1.5, 13.2) -- (2.7, 12.3);
+			
+			\node [locationLabelStyle] at (25.5, 14.5) {XZ3};
+			\draw [->,color=locationLabelColor] (25.5, 14.2) -- (24.3, 13.3);
+			
+			\node [locationLabelStyle] at (1.5, 1.5) {XZ4};
+			\draw [->,color=locationLabelColor] (1.5, 1.8) -- (2.8, 2.8);
+			
+			\node [locationLabelStyle] at (25.5, 8.5) {XZ5};
+			\draw [->,color=locationLabelColor] (25.5, 8.2) -- (24.3, 7.3);
+			
+			\node [locationLabelStyle] at (4.5, 10.5) {X1};
+			\draw [->,color=locationLabelColor] (4.5, 10.2) -- (3.2, 9.2);
+			
+			\node [locationLabelStyle] at (25.5, 10.5) {X2};
+			\draw [->,color=locationLabelColor] (25.5, 10.2) -- (24.2, 9.2);
+		\end{tikzpicture}
+		\caption{The AND gadget with important locations labeled that are used in the case analysis.}\label{andGadgetLabeled}
+	\end{figure*}
+		
+	In this case analysis we use labels given to important parts of the gadget in \figref{andGadgetLabeled}. The $-1$ syndrome measurement in the gadget must have 1 or 3 $Z$ errors overlapping with it. We consider all 4 cases (1 of the 3 possible $Z$ errors, all 3 possible $Z$ errors) separately.
+	\subsection{Case 1: all 3 locations have $Z$ errors}
+		This is the case where locations Z1, Z2, and Z3 all have $Z$ errors. Z2 has a $Z$ error implies location XZ2 has a $Z$ error and location X1 has an $X$ error. The string of $X$ errors can either go up or down from location X1; going up is impossible since XZ2 has a $Z$ error, not an $X$ error, so this string must go downwards to input 1, which means location XZ4 has an $X$ error.
+		
+		Z3 has a $Z$ error implies XZ3 has a $Z$ error. Follow this string of possible $Z$ errors and you see that this implies that location XZ4 has a $Z$ error. But we already showed that XZ4 has to have an $X$ error. That means \textbf{this case is impossible}.
+		
+		Note that location XZ4 can have an $X$ error, or a $Z$ error, but not a $Y$ error. This is an example of explicitly non-independent $X$ and $Z$ errors, which is an essential ingredient in this reduction. It also means the known decoders do not always perform optimally on these types of error models.
+	\subsection{Case 2: of those 3 possible $Z$ errors, only location Z1 has a $Z$ error}
+		In order to get a $+1$ measurement result for the $X$ stabilizer that is above and left of the stabilizer that was measured to be $-1$, we need either location Y1 to have a $Y$ error, or XZ1 to have a $Z$ error (but not both). We consider these 2 sub-cases separately.
+	\subsection{Case 2a: location Z1 has a $Z$ error, and XZ1 has a $Z$ error}
+		The string of $Z$ errors that starts at Z1 propagates up and left through location XZ1, to the $Z$ boundary. Location Y1 cannot have a $Y$ error, else the stabilizer up and left of the stabilizer that was measured to be $-1$ would not have been measured $+1$. This means there cannot be a string of $Z$ errors coming out above location Y1, which means the output wire is false.
+		
+		We claim both the input wires have to be false. We prove this by contradiction, for each wire.
+		
+		If input 1 is true, then location X1 has an $X$ error. That error string can propagate up or right from location X1. If that error string propagates right, then location Z2 has $Z$ error---a contradiction. If that error string propagates up, then location XZ1 has an $X$ error---a contradiction. Thus input 1 is false.
+		
+		If input 2 is true, then location X2 has an $X$ error. That error string can propagate up or left from location X2. If that error string propagates left, then location Z3 has a $Z$ error---a contradiction. If that error string propagates up, then that string propagates to location Y1 which means that location Y1 has a $Y$ error---a contradiction. Thus input 2 is false.
+		
+		Thus in this case 2a, the only satisfying assignment is an assignment that has input 1 false, input 2 false, and the output wire false.
+	\subsection{Case 2b: location Z1 has a $Z$ error, and location Y1 has a $Y$ error}
+		Location Y1 having a $Y$ error means there has to be a $Z$ string coming up above location Y1, which means that the output wire is true. It also means that there needs to be $X$ strings coming out of the left and right side of location Y1.
+		
+		The $X$ error string coming left out of location Y1 will propagate through location XZ2 (which means that location XZ2 has an $X$ error) to location X1. From location X1, that error string can propagate downwards or to the right. If that error string propagates rightward from location X1, it means location XZ2 will be a $Z$ error---which is a contradiction. Thus the $X$ error string will propagate downwards to input 1, which means input 1 has to be true.
+		
+		We can apply mirror image of that argument to the $X$ error string coming out of the right side of location Y1, which tells us that input 2 has to be true.
+		
+		Thus in this case 2b, the only satisfying assignment has input 1 true, input 2 true, and the output wire true.
+	\subsection{Case 3: of those 3 possible $Z$ errors, only location Z2 has a $Z$ error}		
+		The $Z$ string propagating down and left from location Z2 means there needs to be a $Z$ string propagating through location XZ2, all the way to location XZ5, then to the $Z$ boundary. In particular both locations XZ2 and XZ5 have $Z$ errors. It also means there needs to be an $X$ string propagating down and left to location X1. From there, that error string can propagate up or down. If it propagates up, it means location XZ2 has has an $X$ error, which is a contradiction. Thus the error string propagates down from there, which means the input 1 wire has $X$ errors and is true.
+		
+		We claim the input 2 wire has to not have $X$ errors and thus be false. If it did have $X$ errors, location XZ5 would have an $X$ error---which is a contradiction.
+		
+		We claim the output wire has to not have $X$ errors and thus be false. If it did have $X$ errors, then location Y1 would have a $Y$ error, which means there would be a string of $X$ errors propagating left from location Y1. This means location XZ2 would have an $X$ error---a contradiction.
+		
+		Thus in this case 3, the only satisfying assignment has input 1 true, input 2 false, and the output wire false.
+	\subsection{Case 4: of those 3 possible $Z$ errors, only location Z3 has a $Z$ error}
+		In this case the same argument as the above case 3 applies, but the mirror image. Thus the only satisfying assignment has input 1 false, input 2 true, and the output wire false.
+		
+		This completes the case analysis. Through exhaustive case analysis, we have seen that the only possible errors that are consistent with that $-1$ syndrome measurement are the 4 assignments that have the correct input 1, input 2, and output truth values for this gadget to function as an AND gadget.
+	
+	\begin{figure*}
 		\begin{subfigure}{\textwidth}
 			\centering\begin{tikzpicture}[x=0.45cm,y=0.45cm]
 				\andGadget
@@ -1232,7 +1312,7 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 		\end{subfigure}
 	\end{figure*}\begin{figure*}\ContinuedFloat
 		\begin{subfigure}{\textwidth}
-				\centering\begin{tikzpicture}[x=0.45cm,y=0.45cm]
+			\centering\begin{tikzpicture}[x=0.45cm,y=0.45cm]
 				\andGadget
 				\foreach \y in {0,...,21} \node at (3, \y) [errorStyle] {X};
 				\foreach \x in {4,...,11} \node at (\x, 21) [errorStyle] {X};
@@ -1248,88 +1328,10 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 			\end{tikzpicture}
 			\caption{The error on the AND gadget when both inputs are true.}\label{andGadgetTT}
 		\end{subfigure}
-		\caption{The 4 possible errors in the AND gadget. We will prove that these are the only 4 possible errors.}\label{andGadgetPossibleErrors}
+		\caption{The 4 possible errors in the AND gadget. The case analysis proves that these are the only 4 possible errors.}\label{andGadgetPossibleErrors}
 	\end{figure*}
-	\begin{figure*}
-		\centering\begin{tikzpicture}[x=0.45cm,y=0.45cm]
-			\andGadget
-			
-			\node [locationLabelStyle] at (10, 25) {Y1};
-			\draw [->,color=locationLabelColor] (10, 24.8) -- (11.8, 21.3);
-			
-			\node [locationLabelStyle] at (8.5, 26) {XZ1};
-			\draw [->,color=locationLabelColor] (8.5, 25.8) -- (10.8, 21.3);
-			
-			\node [locationLabelStyle] at (10, 20.5) {Z1};
-			\draw [->,color=locationLabelColor] (10.3, 20.5) -- (11.8, 20);
-			
-			\node [locationLabelStyle] at (10, 19.5) {Z2};
-			\draw [->,color=locationLabelColor] (10.3, 19.5) -- (11.8, 19);
-			
-			\node [locationLabelStyle] at (14, 23) {Z3};
-			\draw [->,color=locationLabelColor] (14, 22.8) -- (13.1, 20.3);
-			
-			\node [locationLabelStyle] at (1.5, 13.5) {XZ2};
-			\draw [->,color=locationLabelColor] (1.5, 13.2) -- (2.7, 12.3);
-			
-			\node [locationLabelStyle] at (25.5, 14.5) {XZ3};
-			\draw [->,color=locationLabelColor] (25.5, 14.2) -- (24.3, 13.3);
-			
-			\node [locationLabelStyle] at (1.5, 1.5) {XZ4};
-			\draw [->,color=locationLabelColor] (1.5, 1.8) -- (2.8, 2.8);
-			
-			\node [locationLabelStyle] at (25.5, 8.5) {XZ5};
-			\draw [->,color=locationLabelColor] (25.5, 8.2) -- (24.3, 7.3);
-			
-			\node [locationLabelStyle] at (4.5, 10.5) {X1};
-			\draw [->,color=locationLabelColor] (4.5, 10.2) -- (3.2, 9.2);
-			
-			\node [locationLabelStyle] at (25.5, 10.5) {X2};
-			\draw [->,color=locationLabelColor] (25.5, 10.2) -- (24.2, 9.2);
-		\end{tikzpicture}
-		\caption{The AND gadget with important locations labeled that are used in the case analysis.}\label{andGadgetLabeled}
-	\end{figure*}
-		
-	In this case analysis we use labels given to important parts of the gadget in \figref{andGadgetLabeled}. The $-1$ syndrome measurement in the gadget must have 1 or 3 $Z$ errors overlapping with it. We consider all 4 cases (1 of the 3 possible $Z$ errors, all 3 possible $Z$ errors) separately.
-	\subsection{Case 1: all 3 locations have $Z$ errors}
-		This is the case where locations Z1, Z2, and Z3 all have $Z$ errors. Z2 has a $Z$ error implies location XZ2 has a $Z$ error and location X1 has an $X$ error. The string of $X$ errors can either go up or down from location X1; going up is impossible since XZ2 has a $Z$ error, not an $X$ error, so this string must go downwards to input 1, which means location XZ4 has an $X$ error.
-		
-		Z3 has a $Z$ error implies XZ3 has a $Z$ error. Follow this string of possible $Z$ errors and you see that this implies that location XZ4 has a $Z$ error. But we already showed that XZ4 has to have an $X$ error. That means \textbf{this case is impossible}.
-		
-		Note that location XZ4 can have an $X$ error, or a $Z$ error, but not a $Y$ error. This is an example of explicitly non-independent $X$ and $Z$ errors, which is an essential ingredient in this reduction. It also means the known decoders do not always perform optimally on these types of error models.
-	\subsection{Case 2: of those 3 possible $Z$ errors, only location Z1 has a $Z$ error}
-		In order to get a $+1$ measurement result for the $X$ stabilizer that is above and left of the stabilizer that was measured to be $-1$, we need either location Y1 to have a $Y$ error, or XZ1 to have a $Z$ error (but not both). We consider these 2 sub-cases separately.
-	\subsection{Case 2a: location Z1 has a $Z$ error, and XZ1 has a $Z$ error}
-		The string of $Z$ errors that starts at Z1 propagates up and left through location XZ1, to the $Z$ boundary. Location Y1 cannot have a $Y$ error, else the stabilizer up and left of the stabilizer that was measured to be $-1$ would not have been measured $+1$. This means there cannot be a string of $Z$ errors coming out above location Y1, which means the output wire is false.
-		
-		We claim both the input wires have to be false. We prove this by contradiction, for each wire.
-		
-		If input 1 is true, then location X1 has an $X$ error. That error string can propagate up or right from location X1. If that error string propagates right, then location Z2 has $Z$ error---a contradiction. If that error string propagates up, then location XZ1 has an $X$ error---a contradiction. Thus input 1 is false.
-		
-		If input 2 is true, then location X2 has an $X$ error. That error string can propagate up or left from location X2. If that error string propagates left, then location Z3 has a $Z$ error---a contradiction. If that error string propagates up, then that string propagates to location Y1 which means that location Y1 has a $Y$ error---a contradiction. Thus input 2 is false.
-		
-		Thus in this case 2a, the only satisfying assignment is an assignment that has input 1 false, input 2 false, and the output wire false.
-	\subsection{Case 2b: location Z1 has a $Z$ error, and location Y1 has a $Y$ error}
-		Location Y1 having a $Y$ error means there has to be a $Z$ string coming up above location Y1, which means that the output wire is true. It also means that there needs to be $X$ strings coming out of the left and right side of location Y1.
-		
-		The $X$ error string coming left out of location Y1 will propagate through location XZ2 (which means that location XZ2 has an $X$ error) to location X1. From location X1, that error string can propagate downwards or to the right. If that error string propagates rightward from location X1, it means location XZ2 will be a $Z$ error---which is a contradiction. Thus the $X$ error string will propagate downwards to input 1, which means input 1 has to be true.
-		
-		We can apply mirror image of that argument to the $X$ error string coming out of the right side of location Y1, which tells us that input 2 has to be true.
-		
-		Thus in this case 2b, the only satisfying assignment has input 1 true, input 2 true, and the output wire true.
-	\subsection{Case 3: of those 3 possible $Z$ errors, only location Z2 has a $Z$ error}		
-		The $Z$ string propagating down and left from location Z2 means there needs to be a $Z$ string propagating through location XZ2, all the way to location XZ5, then to the $Z$ boundary. In particular both locations XZ2 and XZ5 have $Z$ errors. It also means there needs to be an $X$ string propagating down and left to location X1. From there, that error string can propagate up or down. If it propagates up, it means location XZ2 has has an $X$ error, which is a contradiction. Thus the error string propagates down from there, which means the input 1 wire has $X$ errors and is true.
-		
-		We claim the input 2 wire has to not have $X$ errors and thus be false. If it did have $X$ errors, location XZ5 would have an $X$ error---which is a contradiction.
-		
-		We claim the output wire has to not have $X$ errors and thus be false. If it did have $X$ errors, then location Y1 would have a $Y$ error, which means there would be a string of $X$ errors propagating left from location Y1. This means location XZ2 would have an $X$ error---a contradiction.
-		
-		Thus in this case 3, the only satisfying assignment has input 1 true, input 2 false, and the output wire false.
-	\subsection{Case 4: of those 3 possible $Z$ errors, only location Z3 has a $Z$ error}
-		In this case the same argument as the above case 3 applies, but the mirror image. Thus the only satisfying assignment has input 1 false, input 2 true, and the output wire false.
-		
-		This completes the case analysis. Through exhaustive case analysis, we have seen that the only possible errors that are consistent with that $-1$ syndrome measurement are the 4 assignments that have the correct input 1, input 2, and output truth values for this gadget to function as an AND gadget.
 
+	\pagebreak
 \section{Proof of Lemma \ref{mlLemma}}\label{lemmaProof}
 %	Recall the statement of Lemma \ref{mlLemma}:
 	\mlLemma*
