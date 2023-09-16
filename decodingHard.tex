@@ -42,7 +42,7 @@
 \theoremstyle{definition}
 \newtheorem{definition}{Definition}
 
-\include{qmMacros}
+\input{qmMacros}
 \newcommand{\orr}{\mathrm{OR}}
 \newcommand{\andd}{\mathrm{AND}}
 \newcommand{\nott}{\mathrm{NOT}}
@@ -296,9 +296,9 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 \maketitle
 
 \begin{abstract}
-	Real quantum computers will be subject to complicated, qubit-dependent noise, instead of simple noise such as depolarizing noise with the same strength for all qubits. We can do quantum error correction more effectively if our decoding algorithms take into account this prior information about the specific noise present. This motivates us to consider the complexity of surface code decoding where the input to the decoding problem is not only the syndrome measurements, but also a noise model in the form of probabilities of Pauli errors for each qubit.
+	Real quantum computers will be subject to complicated, qubit-dependent noise, instead of simple noise such as depolarizing noise with the same strength for all qubits. We can do quantum error correction more effectively if our decoding algorithms take into account this prior information about the specific noise present. This motivates us to consider the complexity of surface code decoding where the input to the decoding problem is not only the syndrome-measurement results, but also a noise model in the form of probabilities of single-qubit Pauli errors for every qubit.
 	
-	In this setting, we show that Maximum Probability Error (MPE) decoding and Maximum Likelihood (ML) decoding for the surface code are NP-hard and \#P-hard, respectively. We reduce directly from SAT for MPE decoding, and from \#SAT for ML decoding, by showing how to construct a qubit-dependent Pauli noise model that encodes the satisfiability properties of a boolean formula. We also give hardness of approximation results for MPE and ML decoding. These are worst-case hardness result that do not contradict the empirical fact that many surface code decoders are correct in the average case (\ie for most sets of syndrome measurements and for most reasonable noise models). These hardness results correspond nicely with the known hardness results for MPE and ML decoding of arbitrary stabilizer codes with independent $X$ and $Z$ errors.
+	In this setting, we show that Maximum Probability Error (MPE) decoding and Maximum Likelihood (ML) decoding for the surface code are NP-hard and \#P-hard, respectively. We reduce directly from SAT for MPE decoding, and from \#SAT for ML decoding, by showing how to transform a boolean formula into a qubit-dependent Pauli noise model and set of syndromes that encode the satisfiability properties of the formula. We also give hardness of approximation results for MPE and ML decoding. These are worst-case hardness result that do not contradict the empirical fact that many efficient surface code decoders are correct in the average case (\ie for most sets of syndromes and for most reasonable noise models). These hardness results are nicely analogous with the known hardness results for MPE and ML decoding of arbitrary stabilizer codes with independent $X$ and $Z$ noise.
 \end{abstract}
 
 \tableofcontents
@@ -308,7 +308,7 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 	
 	The surface code\cite{surfaceCodeBoundaryBravyiKitaev} is one of the most promising candidates for a quantum error correcting code on which to do large scale fault-tolerant quantum computation, due to its high error thresholds and locality of all operations necessary for fault tolerance. The locality of the error correction operations is important because many physical implementations of qubits, such as superconducting qubits and other solid-state qubits, directly support only local, nearest-neighbor 2-qubit operations. Fault-tolerant quantum computers made with solid-state qubits are likely to use surface codes or related topological codes\cite{ogorman2014surfaceCodeSilicon,hill2015surfaceCodeSilicon,gambetta2015surfaceCodeSuperconducting}. Small versions of the surface code have been experimentally implemented on several superconducting quantum computers\cite{firstSurfaceCodeExperiment21,ZuchongzhiSurfaceCodeExperiment21,Google2022suppressing}.
 	
-	Decoding is the computational task of determining what error correction operations to apply, given a set of syndrome measurements extracted from the code. For superconducting qubits, syndrome measurements are extracted (and need to be decoded) on the order of once every microsecond\cite{firstSurfaceCodeExperiment21,ZuchongzhiSurfaceCodeExperiment21,Google2022suppressing}. Additionally, it may be required to use surface codes with up to thousands\cite{gidney2021factor} or even tens of thousands\cite{surfaceCodeReviewFowler} of physical qubits per logical qubit in order to perform quantum computations of interest. Processing thousands of syndrome measurements per microsecond (per logical qubit) is a formidable computational task that has motivated the study of efficient and accurate decoding algorithms for the surface code, and for quantum codes in general.
+	Decoding is the computational task of determining what error correction operations to apply, given a set of syndrome measurement results extracted from the code. For superconducting qubits, syndrome measurements are extracted (and need to be decoded) on the order of once every microsecond\cite{firstSurfaceCodeExperiment21,ZuchongzhiSurfaceCodeExperiment21,Google2022suppressing}. Additionally, it may be required to use surface codes with up to thousands\cite{gidney2021factor} or even tens of thousands\cite{surfaceCodeReviewFowler} of physical qubits per logical qubit in order to perform quantum computations of interest. Processing thousands of syndrome measurements per microsecond (per logical qubit) is a formidable computational task that has motivated the study of efficient and accurate decoding algorithms for the surface code, and for quantum codes in general.
 	
 	There are very few special cases where any surface code decoding algorithms are known to be optimal or even approximately optimal in any rigorous sense. Existing decoding algorithms either make simplifying assumptions about the noise (such as independence of $X$ and $Z$ errors\cite{topologicalQuantumMemory,BSV14}) that allow them to decode efficiently, or are heuristic algorithms without rigorous performance guarantees. See \cite{surfaceCodeDecodersReview23} for a review of surface code decoding algorithms. Given all the effort put into efficient decoders for the surface code, the lack of success in finding provably optimal algorithms suggests that there may be computational complexity reasons blocking progress. In this paper we establish computational complexity results that explain this lack of progress.
 	
@@ -417,7 +417,7 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 			\end{subfigure}
 			\caption{\subref{surfaceCodeDef} The surface code with the boundary conditions we use. Qubits are at the intersections of lines. The blue (darker) faces are $Z$ stabilizers and the green (lighter) faces are $X$ stabilizers. The boundary consists of 2-qubit stabilizers: $X$ stabilizers on the bottom and top boundaries, $Z$ stabilizers on the left and right boundaries. \subref{boundaryConditionStrings} This choice of boundary conditions has an important consequence. Strings of $X$ errors can run to the top or bottom boundary without having a $-1$ syndrome measurement at the end of the string. Likewise, strings of $Z$ errors can run to the left or right boundary without having a $-1$ syndrome measurement at the end of the string. Red labels are a possible error consistent with these 2 syndromes.}
 		\end{figure*}
-	\subsection{Noise Models}
+	\subsection{Noise models}
 		While many types of noise are possible on quantum computers, here we focus on the restricted class of \textbf{single-qubit, site-dependent Pauli noise}. Single qubit Pauli noise means that every qubit $j$ has a Pauli $X$ error with probability $p_X^{(j)}$, a Pauli $Y$ error with probability $p_Y^{(j)}$, a Pauli $Z$ error with probability $p_Z^{(j)}$, and no error with probability $1-p_X^{(j)}-p_Y^{(j)}-p_Z^{(j)}$. Site-dependent means that the probabilities $p_X^{(j)}$, $p_Y^{(j)}$, $p_Z^{(j)}$ may be different for each qubit $j$. Equivalently, we may think of each qubit $j$ as undergoing the quantum channel,
 		\begin{align*}
 			\mathcal E^{(j)}(\rho)=(1-p_X^{(j)}-p_Y^{(j)}-p_Z^{(j)})\rho
@@ -440,7 +440,7 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 			\pr{E\mathcal S}=\sum_{E'\in E\mathcal S}\pr{E'}\label{cosetProbability}
 		\end{align}
 		where $\pr{E'}$ is the probability of the Pauli error $E'$ occurring. \eqref{cosetProbability} is called the \textbf{coset probability}. The task of the maximum likelihood decoder is to find an error $E$ that maximizes that coset probability $\pr{E\mathcal S}$.
-		\begin{definition}[Maximum Likelihood (ML) decoder]
+		\begin{definition}[Maximum Likelihood (ML) decoding]
 			Given a surface code instance with stabilizer group $\mathcal S$, a set of syndrome measurements, and a Pauli noise model, find a Pauli error $E$ consistent with the syndrome measurements that maximizes the coset probability $\pr{E\mathcal S}$.
 		\end{definition}
 		This is also sometimes referred to as degenerate quantum maximum likelihood decoding (DQMLD).
