@@ -9,10 +9,10 @@
 \contentsline {subsection}{\numberline {3.2}Convert between $X/Z$ string gadgets}{13}{subsection.3.2}%
 \contentsline {subsection}{\numberline {3.3}$X/Z$ wire crossing gadget}{13}{subsection.3.3}%
 \contentsline {subsection}{\numberline {3.4}FAN-OUT gadget}{15}{subsection.3.4}%
-\contentsline {subsection}{\numberline {3.5}NOT gadget}{16}{subsection.3.5}%
+\contentsline {subsection}{\numberline {3.5}NOT gadget}{15}{subsection.3.5}%
 \contentsline {subsection}{\numberline {3.6}AND gadget}{16}{subsection.3.6}%
 \contentsline {subsection}{\numberline {3.7}Putting it all together: spacing between the gadgets}{16}{subsection.3.7}%
-\contentsline {subsection}{\numberline {3.8}Hardness of approximate MPE decoding}{18}{subsection.3.8}%
+\contentsline {subsection}{\numberline {3.8}Hardness of approximate MPE decoding}{17}{subsection.3.8}%
 \contentsline {section}{\numberline {4}Reduction from \#SAT to Maximum Likelihood (ML) decoding}{18}{section.4}%
 \contentsline {subsection}{\numberline {4.1}Hardness of approximate ML decoding}{20}{subsection.4.1}%
 \contentsline {section}{\numberline {5}Hardness of decoding with more regular noise models}{21}{section.5}%
