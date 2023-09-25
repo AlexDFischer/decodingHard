@@ -304,14 +304,6 @@
 
 			\begin{column}{.3\linewidth}
 				
-				\begin{block}{Sounds familiar? Hardness of decoding general stabilizer codes}
-					\begin{itemize}
-						\item Similar hardness results (MPE decoding NP-hard, ML decoding \#P-hard) known for decoding stabilizer codes with iid $X$ and $Z$ noise.
-						\item For those results: noise model fixed, stabilizers and stabilizer measurement results are inputs to the problem.
-						\item For this work: stabilizers fixed, stabilizer measurement results and noise model are inputs to the problem.
-					\end{itemize}
-				\end{block}
-				
 				\begin{block}{Proof idea}
 					\begin{figure}
 						\centering\begin{tikzpicture}[x=2cm,y=2cm]
@@ -357,6 +349,14 @@
 						\end{tikzpicture}
 						\caption{Overview of the noise model and syndromes outputted by the reduction. The ``gadgets that simulate the formula'' are AND, OR, NOT, and FAN-OUT gates that express any boolean formula.}\label{reductionOverview}
 					\end{figure}
+				\end{block}
+			
+				\begin{block}{Sounds familiar? Hardness of decoding general stabilizer codes}
+					\begin{itemize}
+						\item Similar hardness results (MPE decoding NP-hard, ML decoding \#P-hard) known for decoding stabilizer codes with iid $X$ and $Z$ noise.
+						\item For those results: noise model fixed, stabilizers and stabilizer measurement results are inputs to the problem.
+						\item For this work: stabilizers fixed, stabilizer measurement results and noise model are inputs to the problem.
+					\end{itemize}
 				\end{block}
 				
 				\begin{block}{Acknowledgements}
