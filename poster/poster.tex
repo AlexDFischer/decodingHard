@@ -1,0 +1,374 @@
+\documentclass[20pt]{beamer}
+
+\mode<presentation>{ 
+	\usetheme{default} 
+}
+%\setbeamertemplate{caption}[numbered]
+
+\usepackage{hyperref}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{graphicx}
+\usepackage{textpos}
+\usepackage{subcaption}
+\usepackage{tikz}
+\usepackage{mathtools}
+\usepackage{ifthen} % if then statements in tikz pictures
+\usepackage[subrefformat=parens]{subcaption}
+\usepackage{makecell} % so I can do things like linebreaks incide tabular cells
+\usepackage{xcolor} % lets me use custom colors
+\definecolor{title}{HTML}{00BB88}
+\usepackage[most]{tcolorbox} % lets me make custom colored/bordered beamer boxes
+
+\newtcolorbox{mybox}[2][]{%
+	colback=bg, 
+	colframe=blue!75!black,
+	fonttitle=\bfseries,
+	coltitle=blue!75!black, 
+	colbacktitle=bg,
+	enhanced,
+	attach boxed title to top left={yshift=-1.2mm, xshift=2mm},
+	title=#2,
+	#1}
+
+\newcommand{\todo}{{\Huge\textcolor{red}{\textbf{TODO}}}}
+
+\DeclarePairedDelimiter\bra{\langle}{\rvert}
+\DeclarePairedDelimiter\ket{\lvert}{\rangle}
+\DeclarePairedDelimiterX\braket[2]{\langle}{\rangle}{#1 \delimsize\vert #2}
+
+\definecolor{zStabColor}{rgb}{0.7, 0.7, 0.9} % blue
+\definecolor{xStabColor}{rgb}{0.8, 1.0, 0.8} % light green
+\definecolor{noiseColor}{rgb}{0.8, 0, 0.8} % purple
+\definecolor{errorColor}{rgb}{1.0, 0, 0} % red
+\definecolor{locationLabelColor}{rgb}{1.0, 0.3, 0} % orange
+\definecolor{labelColor}{rgb}{0, 0, 0} % black
+\definecolor{syndromeColor}{rgb}{0, 0, 0} % black
+
+\tikzset{
+	noiseStyle/.style={text=noiseColor,font=\normalsize\sffamily}
+}
+
+\tikzset{
+	errorStyle/.style={text=errorColor,font=\normalsize\sffamily, node font=\bfseries}
+}
+
+\tikzset{
+	locationLabelStyle/.style={text=locationLabelColor,font=\small}
+}
+
+\tikzset{
+	labelStyle/.style={align=center,text=labelColor,font=\small}
+}
+
+\tikzset{
+	syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
+}
+
+\tikzset{
+	qubitStyle/.style={circle,fill=black, inner sep=5pt}
+}
+
+%%%%%
+% 1st argument: width (integer)
+% 2nd argument: height (integer)
+% 3rd argument: whether to draw black lines (boolean)
+% 4th argument: whether to draw qubits as dots (boolean)
+% 5th argument: whether to draw boundary operators (boolean)
+%
+% requires package 'ifthen'
+\newcommand{\surfaceCodeCheckerboard}[5]{
+	%% draw square stabilizers
+	\foreach \x in {2,...,#1} {
+		\foreach \y in {2,...,#2} {
+			\pgfmathsetmacro\stabColor{iseven(\x+\y) ? "zStabColor" : "xStabColor"}
+			\pgfmathsetmacro\lineColor{#3 ? "black" : "\stabColor"}
+			\draw[fill=\stabColor, draw=\lineColor] (\x-2, \y-2) rectangle ++(1,1);
+		}
+	}
+	
+	%% draw boundary stabilizers
+	\pgfmathsetmacro{\bool}{#5 ? 1 : 0};
+	\ifthenelse{\bool=1}{
+		%% draw X boundary stabilizers
+		\pgfmathsetmacro\lineColor{#3 ? "black" : "xStabColor"}
+		
+		% bottom arcs
+		\pgfmathsetmacro{\endLoop}{#1-2};
+		\foreach \x in {0,2,...,\endLoop} {
+			\filldraw[draw=\lineColor,fill=xStabColor]
+			(\x, 0) arc (-180:0:0.5) -- cycle;
+		}
+		
+		% top arcs
+		\pgfmathsetmacro{\startLoop}{iseven(#2) ? 0 : 1};
+		\pgfmathsetmacro{\startLoopPlusTwo}{\startLoop+2};
+		\foreach \x in {\startLoop,\startLoopPlusTwo,...,\endLoop} {
+			\filldraw[draw=\lineColor,fill=xStabColor]
+			(\x, #2-1) arc (180:0:0.5) -- cycle; % top arcs
+		}
+		
+		%% draw Z boundary stabilizers
+		\pgfmathsetmacro\lineColor{#3 ? "black" : "zStabColor"}
+		
+		% left arcs
+		\pgfmathsetmacro{\endLoop}{#2-2};
+		\foreach \y in {1,3,...,\endLoop} {
+			\filldraw[draw=\lineColor,fill=zStabColor]
+			(0, \y) arc (90:-90:-0.5) -- cycle;
+		}
+		% right arcs
+		\pgfmathsetmacro{\startLoop}{iseven(#1) ? 1 : 0};
+		\pgfmathsetmacro{\startLoopPlusTwo}{\startLoop+2};
+		\foreach \y in {\startLoop,\startLoopPlusTwo,...,\endLoop} {
+			\filldraw[draw=\lineColor,fill=zStabColor]
+			(#1-1, \y) arc (-90:90:0.5) -- cycle;
+		}
+	}{}
+	
+	%% draw qubits
+	\pgfmathsetmacro{\bool}{#4 ? 1 : 0};
+	\ifthenelse{\bool=1}{
+		\foreach \x in {1,...,#1} {
+			\foreach \y in {1,...,#2} {
+				\node at (\x-1,\y-1) [qubitStyle] {};
+			}
+		}
+	}{}
+}
+
+
+\usefonttheme[onlymath]{serif}
+
+\usepackage[orientation=landscape,size=a0,scale=1.3,debug]{beamerposter}
+%\setbeamerfont{block title}{series=\bfseries}
+
+\title{\Huge \textcolor{title}{\textbf{Hardness results for decoding the surface code with Pauli noise}}}
+\author{Alex Fischer, Akimasa Miyake}
+\institute{University of New Mexico}
+\date{} % removes the date
+
+% the following headline template lets me put images/logos in the title block
+\setbeamertemplate{headline}{
+	\leavevmode
+	\begin{columns}[T]
+		\begin{column}{.1\linewidth}
+			\vskip1cm
+			\hskip1cm
+			\includegraphics[width=.9\linewidth]{cquicLogo}
+		\end{column}
+		\begin{column}{.8\linewidth}
+			\vskip2cm
+			\centering
+			\usebeamercolor{title in headline}{\Huge{\textbf{\inserttitle}}\\[0.5ex]}
+			\usebeamercolor{author in headline}{\Large{\insertauthor}\\[1ex]}
+			\usebeamercolor{institute in headline}{\large{\insertinstitute}\\[1ex]}
+			\vskip1cm
+		\end{column}
+		\begin{column}{.1\linewidth}
+			\vskip1cm
+%			\includegraphics[width=.9\linewidth]{cquicLogo}
+			\hskip1cm
+		\end{column}        
+		\vspace{1cm}
+	\end{columns}
+	\vspace{0.5in}
+	\hspace{0.5in}\begin{beamercolorbox}[wd=47in,colsep=0.15cm]{cboxb}\end{beamercolorbox}
+	\vspace{0.1in}
+}
+
+\beamertemplategridbackground[1cm]
+
+\begin{document}
+	
+	\begin{frame}[t]{}
+		
+		\vspace{-70pt} % remove space left by blank date
+		
+		\begin{columns}[t]
+			
+			\begin{column}{.3\linewidth}
+				
+				\begin{block}{Problem: surface code decoding with description of noise channels}
+					\begin{tikzpicture}[x=2cm,y=2cm]
+						\surfaceCodeCheckerboard{5}{5}{true}{true}{true};
+						
+						%% X stabilizer
+						\draw[fill=xStabColor, draw=black] (0.5, -2) rectangle ++(1,1);
+						\foreach \x in {0.5, 1.5} \foreach \y in {-2, -1} {
+							\node at (\x,\y) [qubitStyle] {};
+						}
+						\node at (3.5, -1.5) [labelStyle] {$= X^{\otimes 4}$ stabilizer};
+						
+						
+						%% Z stabilizer
+						\draw[fill=zStabColor, draw=black] (0.5, -4) rectangle ++(1,1);
+						\foreach \x in {0.5, 1.5} \foreach \y in {-4, -3} {
+							\node at (\x,\y) [qubitStyle] {};
+						}
+						\node at (3.5, -3.5) [labelStyle] {$= Z^{\otimes 4}$ stabilizer};
+						
+						% noise channel labels
+						\node[labelStyle,align=right] at (-3.5, 4.35) {$\mathcal E^{(0)}(\rho)=(1-p^{(0)})\rho+p_X^{(0)} X\rho X$ \\ $+ p_Y^{(0)} Y\rho Y + p_Z^{(0)} Z\rho Z$ $\longrightarrow$};
+						
+						% noise channel labels
+						\node[labelStyle] at (-3.9, 2.7) {$\mathcal E^{(1)}(\rho)=(1-p^{(1)})\rho
+							+p_X^{(1)} X\rho X \longrightarrow$ \\ $+ p_Y^{(1)} Y\rho Y + p_Z^{(1)} Z\rho Z$};
+						
+						\node[labelStyle,scale=3] at (-3.5, 1.5) {$\vdots$};
+						
+						\node[labelStyle] at (-3.5, 0.25) {Pauli channel specified \\ for every qubit};
+					\end{tikzpicture}
+				
+					\begin{itemize}
+						\item Input to the decoding problem: not only syndromes, but also description of noise channels	
+					\end{itemize}
+				\end{block}
+			
+				\begin{block}{Why think about decoding this way?}
+					\begin{itemize}
+%						\item Error correction is much more effective if we use prior information about specific noise present.
+						\item Real QC's don't have iid depolarizing noise! E.g., Sycamore Rainbow:
+					\end{itemize}
+					\begin{figure}
+						\includegraphics[width=7in]{calibration_heatmap}
+						\caption{Sums of Pauli error probabilities by qubit for a Sycamore chip, obtained by using randomized benchmarking to fit the error to single-qubit Pauli channels. Data from cirq software library (\href{https://github.com/quantumlib/Cirq/blob/master/cirq-google/cirq\_google/devices/calibrations}{github.com/quantumlib/Cirq/blob/master/cirq-google/cirq\_google/devices/calibrations}); figure supplied by Andrew Zhao.}\label{errorsHeatmap}
+					\end{figure}
+				\end{block}
+			
+				\begin{block}{Maximum Probability Error (MPE) vs.~Maximum Likelihood (ML) decoding}
+					\begin{itemize}
+						\item Classical error correction task: find the error that occurred, then reverse it.
+						\item Analogous quantum error correction strategy is \textbf{Maximum Probability Error (MPE) decoding}: find maximum probability Pauli error consistent with syndrome measurements.
+						\item This ignores that errors equivalent up to stabilizers share the same correction.
+						\item Better to maximize sum of probabilities equivalent up to stabilizers, rather than probability of individual error. This is \textbf{Maximum Likelihood (ML) decoding}.
+					\end{itemize}
+				\end{block}
+				
+			\end{column}
+
+			\begin{column}{.3\linewidth}
+	
+				\begin{mybox}{}
+					\begin{block}{\Huge Hardness results}
+						\LARGE
+						\textbf{Theorem 1}: MPE decoding is \textbf{NP-hard}.
+						
+						\vspace{2cm}
+						
+						\textbf{Theorem 2}: ML decoding is \textbf{\#P-hard}.
+						
+					\end{block}
+				\end{mybox}
+			
+				\vspace{1cm}
+				\begin{mybox}{}
+					\begin{block}{\Huge Hardness of approximation}
+						\LARGE \textbf{Corollary 1}: approximate MPE decoding is \textbf{NP-hard} with approximation ratio $2^{\ell^c}$, for any constant $c$.
+						
+						\vspace{2cm}
+						
+						\textbf{Corollary 2}: approximate ML decoding is \textbf{NP-hard} with approximation ratio $2^{\ell^c}$, for some constant $c$.
+						
+						\vspace{2cm}
+						
+						\normalsize
+						\centering ($\ell=$ number of qubits in the code)
+						
+						\centering (Approximation measures: probability of error (error coset) found, relative to probability of maximum probability error (error coset).)
+					\end{block}
+				\end{mybox}
+			
+%				\vspace{1cm}
+				
+				\begin{block}{Practical	 takeaway}
+					\begin{itemize}
+						\item Doom and gloom, do we abandon the surface code? \textbf{Of course not!}
+						\item Current imperfect decoders are ``super good enough'' for fault tolerance
+						\item When we get hardness results for practical problems of interest, we have several options:
+						\begin{tabular}{ll}
+							$\bullet$ Give up \includegraphics[width=1cm]{frown} & \includegraphics[width=1cm]{redX} No way!
+							\\ \\
+							\makecell[l]{$\bullet$ Reformulate the problem. Are \\ we even thinking about the \\ problem the right way?} & \includegraphics[width=1cm]{redX} Not really an option here
+							\\ \\
+							$\bullet$ Approximation algorithms & \makecell[l]{\includegraphics[width=1cm]{redX} Nope, we have strong hardness \\ \hspace{30pt} of approximation results}
+							\\ \\
+							\makecell[l]{$\bullet$ Look for special cases we can \\ solve exactly} & \includegraphics[width=1cm]{greenCheck} Yes, we know several!
+							\\ \\
+							\makecell[l]{$\bullet$ Heuristic algorithms, that don't \\ always work, but usually do} & \includegraphics[width=1cm]{greenCheck} Yes, we have many great ones!
+						\end{tabular}
+						\item \textbf{Takeaway: we can't hope to solve the problem in full generality, so algorithms research should focus on heuristic algorithms and special cases we can solve exactly}
+					\end{itemize}
+				\end{block}
+				
+			\end{column}
+
+			\begin{column}{.3\linewidth}
+				
+				\begin{block}{Sounds familiar? Hardness of decoding general stabilizer codes}
+					\begin{itemize}
+						\item Similar hardness results (MPE decoding NP-hard, ML decoding \#P-hard) known for decoding stabilizer codes with iid $X$ and $Z$ noise.
+						\item For those results: noise model fixed, stabilizers and stabilizer measurement results are inputs to the problem.
+						\item For this work: stabilizers fixed, stabilizer measurement results and noise model are inputs to the problem.
+					\end{itemize}
+				\end{block}
+				
+				\begin{block}{Proof idea}
+					\begin{figure}
+						\centering\begin{tikzpicture}[x=2cm,y=2cm]
+							\surfaceCodeCheckerboard{5}{5}{false}{false}{false}
+							
+							%% bottom 2 boundary stabilizers
+							\foreach \x in {0,2} {
+								\filldraw[draw=xStabColor,fill=xStabColor]
+								(\x, 0) arc (-180:0:0.5) -- cycle;
+							}
+							
+							\foreach \y in {0,...,4} \node at (2, \y) [noiseStyle] {X};
+							
+						\end{tikzpicture}
+						\caption{The \textbf{variable gadget}. The noise model and lack of $-1$ syndromes means that either there is one string of $X$ errors starting at the bottom boundary and continuing up (which corresponds to the variable being true), or there are no errors (which corresponds to the variable being false).}\label{variableGadget}
+					\end{figure}
+				
+					\begin{figure}
+						\centering\begin{tikzpicture}[x=2cm,y=2cm]
+							\surfaceCodeCheckerboard{13}{10}{false}{false}{true}
+							
+							% variables
+							\foreach \x in {2, 4, 6, 10} {
+								\foreach \y in {0,...,3} {
+									\node at (\x, \y) [noiseStyle] {X};
+								}
+							}
+							\foreach \x in {1,2,3} {
+								\node at (2*\x, -0.75) [labelStyle] {$x_\x$};
+							}
+							
+							\node at (8, -0.75) [labelStyle] {$\cdots$};
+							\node at (10, -0.75) [labelStyle] {$x_n$};
+							
+							%% gadets that simulate the circuit
+							\draw[draw=black,line width=1pt] (1.5,3.5) rectangle ++(9,2);
+							\node at (6, 4.5) [labelStyle] {Gadgets that simulate \\ the formula};
+							
+							%% output wire
+							\foreach \y in {6,...,9} \node at (5, \y) [noiseStyle] {X};
+							\node at (6.5, 7.5) [labelStyle] {$\leftarrow$ output wire};
+							\node at (5.5, 9.8) [labelStyle] {we give this $X$ error high probability \\ $\swarrow$};
+						\end{tikzpicture}
+						\caption{Overview of the noise model and syndromes outputted by the reduction. The ``gadgets that simulate the formula'' are AND, OR, NOT, and FAN-OUT gates that express any boolean formula.}\label{reductionOverview}
+					\end{figure}
+				\end{block}
+				
+				\begin{block}{Acknowledgements}
+					This work is supported by a collaboration between the U.S. DOE and the National Science Foundation. The material is based upon work supported by the U.S. Department of Energy, Office of Science, National Quantum Information Science Research Centers, Quantum Systems Accelerator. It is also supported by the NSF STAQ Project (PHY-1818914).
+						
+					Thanks to Andrew Zhao for providing the figure with sums of Pauli error probabilities for Google's Sycamore chip. And thanks to Milad Marvian for teaching an excellent quantum error correction class that got me interested in the subject.
+				\end{block}
+				
+			\end{column}
+			
+			
+		\end{columns}
+	\end{frame}
+	
+\end{document}
