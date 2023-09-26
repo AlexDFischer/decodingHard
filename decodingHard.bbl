@@ -131,12 +131,22 @@ Pavithran Iyer and David Poulin.
   on Information Theory {\bf 61}, 5209--5223}~(2015).
 \newblock  \href{http://arxiv.org/abs/1310.3235}{arXiv:1310.3235}.
 
-\bibitem{multiPathSummationCriger2018}
-Ben Criger and Imran Ashraf.
-\newblock ``Multi-path summation for decoding 2d topological codes''.
-\newblock \href{https://dx.doi.org/10.22331/q-2018-10-19-102}{Quantum {\bf 2},
-  102}~(2018).
-\newblock  \href{http://arxiv.org/abs/1709.02154}{arXiv:1709.02154}.
+\bibitem{inidNoiseSurfaceCode}
+Antonio~deMarti iOlius, Josu~Etxezarreta Martinez, Patricio Fuentes, Pedro~M.
+  Crespo, and Javier Garcia-Frias.
+\newblock ``Performance of surface codes in realistic quantum hardware''.
+\newblock \href{https://dx.doi.org/10.1103/PhysRevA.106.062428}{Phys. Rev. A
+  {\bf 106}, 062428}~(2022).
+\newblock  \href{http://arxiv.org/abs/2203.15695}{arXiv:2203.15695}.
+
+\bibitem{ninidNoiseSurfaceCode}
+Konstantin Tiurev, Peter-Jan H.~S. Derks, Joschka Roffe, Jens Eisert, and
+  Jan-Michael Reiner.
+\newblock ``Correcting non-independent and non-identically distributed errors
+  with surface codes''.
+\newblock \href{https://dx.doi.org/10.22331/q-2023-09-26-1123}{{Quantum} {\bf
+  7}, 1123}~(2023).
+\newblock  \href{http://arxiv.org/abs/2208.02191}{arXiv:2208.02191}.
 
 \bibitem{JerrumSinclair93IsingApproximation}
 Mark Jerrum and Alistair Sinclair.

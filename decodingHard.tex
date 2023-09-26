@@ -11,7 +11,7 @@
 \usepackage{bm}
 \usepackage{tikz}
 \usepackage[subrefformat=parens]{subcaption}
-\usepackage{ifthen}
+\usepackage{ifthen} % if then statements in tikz pictures
 %\usepackage{tgadventor}
 \usepackage[T1]{fontenc}
 \usepackage[title]{appendix} % make appendices have titles like "Appendix A"
@@ -72,15 +72,19 @@
 }
 
 \tikzset{
-locationLabelStyle/.style={text=locationLabelColor,font=\small}
+	locationLabelStyle/.style={text=locationLabelColor,font=\small}
 }
 
 \tikzset{
-labelStyle/.style={align=center,text=labelColor,font=\small}
+	labelStyle/.style={align=center,text=labelColor,font=\small}
 }
 
 \tikzset{
-syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
+	syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
+}
+
+\tikzset{
+	qubitStyle/.style={circle,fill=black, inner sep=2pt}
 }
 
 %%%%%
@@ -89,6 +93,8 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 % 3rd argument: whether to draw black lines (boolean)
 % 4th argument: whether to draw qubits as dots (boolean)
 % 5th argument: whether to draw boundary operators (boolean)
+%
+% requires package 'ifthen'
 \newcommand{\surfaceCodeCheckerboard}[5]{
 	%% draw square stabilizers
 	\foreach \x in {2,...,#1} {
@@ -143,7 +149,7 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 	\ifthenelse{\bool=1}{
 		\foreach \x in {1,...,#1} {
 			\foreach \y in {1,...,#2} {
-				\node at (\x-1,\y-1) [circle,fill=black, inner sep=2pt] {};
+				\node at (\x-1,\y-1) [qubitStyle] {};
 			}
 		}
 	}{}
@@ -318,7 +324,7 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 	
 	The above results show that decoding general stabilizer codes is hard by embedding a hard computational problem into a set of stabilizers and measurement results for those stabilizers (\ie syndromes). They show that an optimal decoding algorithm that works for any quantum stabilizer code can be used to solve NP-hard (or \#P-hard) problems. Our results on the hardness of decoding the surface code instead show that an optimal decoding algorithm that only works on the surface code (but importantly, works for any Pauli noise model) can be used to solve NP-hard (or \#P-hard) problems. We need the Pauli noise ingredient for our results; because we don't have the freedom to choose stabilizers in a way that cleverly encodes a hard computational problem, we instead choose a Pauli noise model that encodes a hard computational problem in our reductions.
 	
-	Much of the recent research on decoders for the surface code and related topological codes has focused on algorithms that use information about the specific noise present in order to decode better. Real quantum computers will not be subject to simple noise such as depolarizing noise, but rather more complicated noise that may be different for each qubit. We would like our decoders to take advantage of this fact. Such \emph{biased noise} decoders, as they are called, generally take as input not only the syndromes but also a noise model, often in the form of Pauli error probabilities for each qubit (\eg \cite{BSV14,multiPathSummationCriger2018}). Therefore it is natural to consider the hardness of surface code decoding where the input to the problem is not only the syndromes but also Pauli error probabilities for each qubit. This is the exact problem we show to be hard in this work.
+	Much of the research on decoders for the surface code and related topological codes has focused on algorithms that use information about the specific noise present in order to decode better. Real quantum computers will not be subject to simple noise such as depolarizing noise, but rather more complicated noise that may be different for each qubit. We would like our decoders to take advantage of this fact. Such \emph{biased noise} decoders, as they are called, generally take as input not only the syndromes but also a noise model, often in the form of Pauli error probabilities for each qubit. With physically realistic variation in the noise, these decoders can have much better error correction properties than what can be attained by approximating the noise with something like iid depolarizing noise\cite{inidNoiseSurfaceCode,ninidNoiseSurfaceCode}, so these decoders will play an important role in building large fault-tolerant quantum computers. Therefore it is natural to consider the hardness of surface code decoding where the input to the problem is not only the syndromes but also Pauli error probabilities for each qubit. This is the exact problem we show to be hard in this work.
 	
 	Decoding the surface code is known to be closely related computing partition functions of Ising models, which is known to be \#P-hard\cite{JerrumSinclair93IsingApproximation}. Specifically, the coset probability of an error is exactly the partition function of an Ising model constructed from that error and the noise model\cite{topologicalQuantumMemory,topologicalCodesDepolarizationResilience,ChubbFlammiaStatMechSurfaceCode}. So computing partition functions allows one to determine which error coset has maximum coset probability, \ie to do ML decoding. However, this does not directly imply any hardness results for ML decoding, since the task for ML decoding is merely to decide which error coset has the greatest coset probability (\ie which partition function out of several related ones is the greatest), rather than to exactly compute any coset probabilities.
 	\subsection{Summary of results}
@@ -373,7 +379,7 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 						%% X stabilizer
 						\draw[fill=xStabColor, draw=black] (5.5, 0.5) rectangle ++(1,1);
 						\foreach \x in {5.5, 6.5} \foreach \y in {.5, 1.5} {
-							\node at (\x,\y) [circle,fill=black, inner sep=2pt] {};
+							\node at (\x,\y) [qubitStyle] {};
 						}
 						\node at (9, 1) [labelStyle] {$= X$ stabilizer};
 						
@@ -381,7 +387,7 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 						%% Z stabilizer
 						\draw[fill=zStabColor, draw=black] (5.5, 2.5) rectangle ++(1,1);
 						\foreach \x in {5.5, 6.5} \foreach \y in {2.5, 3.5} {
-							\node at (\x,\y) [circle,fill=black, inner sep=2pt] {};
+							\node at (\x,\y) [qubitStyle] {};
 						}
 						\node at (9, 3) [labelStyle] {$= Z$ stabilizer};
 					\end{tikzpicture}
@@ -416,7 +422,7 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 			+p_X^{(j)} X\rho X + p_Y^{(j)} Y\rho Y + p_Z^{(j)} Z\rho Z.
 		\end{align*}
 	
-		When we refer to a \textbf{noise model}, we mean a list of probabilities $p_X^{(j)}$, $p_Y^{(j)}$, $p_Z^{(j)}$ for each qubit $j$. Because we are restricting ourselves to this class of noise models, all errors we consider in this paper will be Pauli operators.
+		When we refer to a \textbf{noise model}, we mean a list of probabilities $p_X^{(j)}$, $p_Y^{(j)}$, $p_Z^{(j)}$ for each qubit $j$. This class of noise models has also been referred to as independent non-identically distributed (i.n.i.d.) noise\cite{inidNoiseSurfaceCode}. Because we are restricting ourselves to this class of noise models, all errors we consider in this paper will be Pauli operators.
 	\subsection{Maximum Probability Error (MPE) decoding versus Maximum Likelihood (ML) decoding}
 		\label{MPEvsML}
 		In classical error correction, the decoding task is to find an error (ie, a set of bits that were flipped) that is consistent with the received corrupted codeword, then reverse that error by flipping those same bits. The analogous decoding strategy with quantum error correction is, given a set of syndromes and a noise model (\ie an algorithm to compute probabilities of errors), find the highest probability error $E$ consistent with those syndromes, then reverse that error by applying $E$ (since every Pauli is its own inverse). This decoding strategy is known as maximum probability error decoding.
@@ -1121,6 +1127,8 @@ syndromeStyle/.style={text=syndromeColor,font=\scriptsize}
 	
 \section{Acknowledgments}
 	This work is supported by a collaboration between the U.S. DOE and the National Science Foundation. The material is based upon work supported by the U.S. Department of Energy, Office of Science, National Quantum Information Science Research Centers, Quantum Systems Accelerator. It is also supported by the NSF STAQ Project (PHY-1818914).
+	
+	Alex Fischer would like to thank Milad Marvian for teaching an excellent class on quantum error correction which got him interested in the subject.
 
 \bibliographystyle{quantum}
 \bibliography{./bib/bib}{}
