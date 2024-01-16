@@ -17,10 +17,11 @@
 \usepackage[title]{appendix} % make appendices have titles like "Appendix A"
 \usepackage{thmtools,thm-restate} % allow you to restate theorems, lemmas etc without renumbering them, with restatable environment
 \usepackage{doi} % links to doi
-
 \usepackage{cuted} % adds the strip environment that forces equations to take up 2 columns
 
-\usepackage{amsthm}
+\usepackage{amsthm} % theorems, lemmas, definitions etc
+\usepackage{mdframed} % lets me put a box around definitions (or other theorem environments)
+
 %% this removes the parentheses from the optional title in theorems.
 % eg this makes theorems look like "Theorem 1 Pythagorean Theorem"
 % instead of "Theorem 1 (Pythagorean Theorem)
@@ -40,7 +41,7 @@
 \newtheorem{lemma}{Lemma}
 \newtheorem{corollary}{Corollary}
 \theoremstyle{definition}
-\newtheorem{definition}{Definition}
+\newmdtheoremenv{definition}{Definition}
 
 \input{qmMacros}
 \newcommand{\orr}{\mathrm{OR}}
@@ -288,6 +289,7 @@
 }
 \newcommand{\figref}[1]{Fig.~\ref{#1}}
 \newcommand{\appref}[1]{Appendix \ref{#1}}
+\newcommand{\defref}[1]{definition \ref{#1}}
 
 %% make sections/subsections numbe like 1.a
 %\renewcommand{\thesubsection}{\thesection.\alph{subsection}}
@@ -306,13 +308,13 @@
 \begin{abstract}
 	Real quantum computers will be subject to complicated, qubit-dependent noise, instead of simple noise such as depolarizing noise with the same strength for all qubits. We can do quantum error correction more effectively if our decoding algorithms take into account this prior information about the specific noise present. This motivates us to consider the complexity of surface code decoding where the input to the decoding problem is not only the syndrome-measurement results, but also a noise model in the form of probabilities of single-qubit Pauli errors for every qubit.
 	
-	In this setting, we show that Maximum Probability Error (MPE) decoding and Maximum Likelihood (ML) decoding for the surface code are NP-hard and \#P-hard, respectively. We reduce directly from SAT for MPE decoding, and from \#SAT for ML decoding, by showing how to transform a boolean formula into a qubit-dependent Pauli noise model and set of syndromes that encode the satisfiability properties of the formula. We also give hardness of approximation results for MPE and ML decoding. These are worst-case hardness results that do not contradict the empirical fact that many efficient surface code decoders are correct in the average case (\ie for most sets of syndromes and for most reasonable noise models). These hardness results are nicely analogous with the known hardness results for MPE and ML decoding of arbitrary stabilizer codes with independent $X$ and $Z$ noise.
+	In this setting, we show that quantum maximum likelihood decoding (QMLD) and degenerate quantum maximum likelihood decoding (DQMLD) for the surface code are NP-hard and \#P-hard, respectively. We reduce directly from SAT for QMLD decoding, and from \#SAT for DQMLD decoding, by showing how to transform a boolean formula into a qubit-dependent Pauli noise model and set of syndromes that encode the satisfiability properties of the formula. We also give hardness of approximation results for QMLD and DQMLD decoding. These are worst-case hardness results that do not contradict the empirical fact that many efficient surface code decoders are correct in the average case (\ie for most sets of syndromes and for most reasonable noise models). These hardness results are nicely analogous with the known hardness results for QMLD and DQMLD decoding of arbitrary stabilizer codes with independent $X$ and $Z$ noise.
 \end{abstract}
 
 \tableofcontents
 
 \section{Introduction}
-	Quantum computers need to perform long, error-free computations in order to solve problems of interest. All the physical qubits we can build now (and all those we are likely to be able to build in the future) have error rates that are much too high to run long computations error-free. Therefore in order to run computations of interest with these physical qubits, we have to use quantum error correction to do fault-tolerant quantum computation. This involves encoding individual logical qubits with many physical qubits using quantum error correcting codes, performing computations by using logical operations that act on the logical qubits, and continuously correcting errors on the encoded logical qubits as they occur throughout the computation.
+	Quantum computers need to perform long, error-free computations in order to solve problems of interest. All the physical qubits we can build now (and all those we are likely to be able to build in the future) have error rates that are much too high to run long computations error-free. Therefore in order to run computations of interest with these physical qubits, we have to use quantum error correction to do fault-tolerant quantum computation. This involves encoding logical qubits with many physical qubits using quantum error correcting codes, performing computations by using logical operations that act on the logical qubits, and continuously correcting errors on the encoded logical qubits as they occur throughout the computation.
 	
 	The surface code\cite{surfaceCodeBoundaryBravyiKitaev} is one of the most promising candidates for a quantum error correcting code on which to do large-scale fault-tolerant quantum computation, due to its high error thresholds and locality of all operations necessary for fault tolerance. The locality of the error correction operations is important because many physical implementations of qubits, such as superconducting qubits and other solid-state qubits, directly support only local, nearest-neighbor 2-qubit operations. Fault-tolerant quantum computers made with solid-state qubits are likely to use surface codes or related topological codes\cite{ogorman2014surfaceCodeSilicon,hill2015surfaceCodeSilicon,gambetta2015surfaceCodeSuperconducting}. Small versions of the surface code have been experimentally implemented on several superconducting quantum computers\cite{firstSurfaceCodeExperiment21,ZuchongzhiSurfaceCodeExperiment21,Google2022suppressing}.
 	
@@ -320,11 +322,13 @@
 	
 	There are very few special cases where any surface code decoding algorithms are known to be optimal or even approximately optimal in any rigorous sense. Existing decoding algorithms either make simplifying assumptions about the noise (such as independence of $X$ and $Z$ noise\cite{topologicalQuantumMemory,BSV14}) that allow them to decode optimally, or are heuristic algorithms without rigorous performance guarantees. See \cite{surfaceCodeDecodersReview23} for a review of surface code decoding algorithms. Given all the effort put into efficient decoders for the surface code, the lack of success in finding provably optimal algorithms suggests that there may be computational complexity reasons blocking progress. In this paper we establish computational complexity results that explain this lack of progress.
 	
-	Related work on the complexity of maximum probability error and maximum likelihood decoding of quantum codes has focused on general stabilizer codes, rather than the surface code. Informally, Maximum Probability Error (MPE) decoding is the task of actually finding the error that occurred, while Maximum Likelihood (ML) decoding is attempting to merely find a good correction for the error, taking into account that many different corrections can correct the same error, and many different errors can be corrected by the same correction. What we call ML decoding is also sometimes called degenerate quantum maximum likelihood decoding, and what we call MPE decoding is also sometimes called non-degenerate quantum maximum likelihood decoding, or simply quantum maximum likelihood decoding. See Section \ref{MPEvsML} for formal definitions of MPE and ML decoding.
+	Related work on the complexity of non-degenerate and degenerate quantum maximum likelihood decoding has focused on general stabilizer codes, rather than the surface code. Informally, non-degenerate quantum maximum likelihood decoding, or just quantum maximum likelihood decoding (QMLD), is the task of actually finding the error that occurred, while degenerate quantum maximum likelihood decoding (DQMLD) is attempting to merely find a good correction for the error, taking into account that many different corrections can correct the same error, and many different errors can be corrected by the same correction. Degenerate quantum maximum likelihood decoding (DQMLD) is sometimes just called maximum likelihood decoding, especially in the context of the surface code (\eg in \cite{BSV14}). See Section \ref{QMLDvsDQMLD} for formal definitions of QMLD and DQMLD.
 	
-	Decoding general stabilizer codes is known to be NP-hard for MPE decoding and \#P-hard for ML decoding. Hsieh and Le Gall\cite{npHardnessDecodingQuantumHsiehLeGall11} showed that both MPE and ML decoding for general stabilizer codes are NP-hard when every qubit has independent $X$ and $Z$ noise with some constant probability, by reducing from the problem of decoding classical binary linear codes, which is also NP-hard\cite{classicalDecodingHard78}. Kuo and Lu\cite{hardnessDecodingDepolarizingKuoLu12,hardnessDecodingDepolarizingKuoLu20} showed that MPE and ML decoding of stabilizer codes remain NP-hard with depolarizing noise. Iyer and Poulin\cite{hardnessStabilizerCodesIyerPoulin15} strengthened the former result by showing that ML decoding of stabilizer codes with independent $X$ and $Z$ noise is actually \#P-hard, not merely NP-hard. \#P is the complexity class of function problems that count the number of accepting paths for a nondeterministic Turing machine. The canonical complete problem for \#P is \#SAT: counting the number of satisfying assignments of a boolean formula.
+	Decoding general stabilizer codes is known to be NP-hard for QMLD and \#P-hard for DQMLD. Hsieh and Le Gall\cite{npHardnessDecodingQuantumHsiehLeGall11} showed that both QMLD and DQMLD for general stabilizer codes are NP-hard when every qubit has independent $X$ and $Z$ noise with some constant probability, by reducing from the problem of decoding classical binary linear codes, which is also NP-hard\cite{classicalDecodingHard78}. Kuo and Lu\cite{hardnessDecodingDepolarizingKuoLu12,hardnessDecodingDepolarizingKuoLu20} showed that QMLD and DQMLD for stabilizer codes remain NP-hard with depolarizing noise. Iyer and Poulin\cite{hardnessStabilizerCodesIyerPoulin15} strengthened the former result by showing that DQMLD decoding of stabilizer codes with independent $X$ and $Z$ noise is actually \#P-hard, not merely NP-hard. \#P is the complexity class of function problems that count the number of accepting paths for a nondeterministic Turing machine. The canonical complete problem for \#P is \#SAT: counting the number of satisfying assignments of a boolean formula.
 	
-	The above results show that decoding general stabilizer codes is hard by embedding a hard computational problem into a set of stabilizers and measurement results for those stabilizers (\ie syndromes). They show that an optimal decoding algorithm that works for any quantum stabilizer code can be used to solve NP-hard (or \#P-hard) problems. Our results on the hardness of decoding the surface code instead show that an optimal decoding algorithm that only works on the surface code (but importantly, works for any Pauli noise model) can be used to solve NP-hard (or \#P-hard) problems. We need the Pauli noise ingredient for our results; because we don't have the freedom to choose stabilizers in a way that cleverly encodes a hard computational problem, we instead choose a Pauli noise model that encodes a hard computational problem in our reductions.
+	We emphasize that our results are neither a stronger nor weaker version of these prior results; our results are about related but distinct decoding problems. Prior work considers the complexity of decoding where the input to the computational problem is the stabilizer generators of the code being considered and the measurement results for those stabilizer generators (\ie syndromes), while the noise model is fixed to either independent $X$ and $Z$ noise or depolarizing noise. Our work considers the complexity of decoding where the input to the computational problem is the syndromes and a description of the noise model in the form of probabilities of Pauli errors for each qubit, while the stabilizers are fixed to those of the surface code.
+	
+	These prior results show that decoding general stabilizer codes is hard by embedding a hard computational problem into a set of stabilizer generators and measurement results for those stabilizer generators. These prior results show that an optimal decoding algorithm that works for any quantum stabilizer code, but with some fixed noise model (either independent $X$ and $Z$ noise, or depolarizing noise) can be used to solve NP-hard or \#P-hard problems. Our results on the hardness of decoding the surface code instead show that an optimal decoding algorithm that only works on the surface code, but importantly, works for any Pauli noise model, can be used to solve NP-hard or \#P-hard problems. We need the Pauli noise model ingredient for our results; because we don't have the freedom to choose stabilizers in a way that cleverly encodes a hard computational problem, we instead choose a Pauli noise model that encodes a hard computational problem in our reductions.
 	
 	Much of the research on decoders for the surface code and related topological codes has focused on algorithms that use information about the specific noise present in order to decode better. Real quantum computers will not be subject to simple noise such as depolarizing noise, but rather more complicated noise that may be different for each qubit. We would like our decoders to take advantage of this fact. Such \emph{biased noise} decoders, as they are called, generally take as input not only the syndromes but also a noise model, often in the form of Pauli error probabilities for each qubit. With physically realistic variation in the noise, these decoders can have much better error correction properties than what can be attained by approximating the noise with something like independent identically distributed depolarizing noise\cite{inidNoiseSurfaceCode,ninidNoiseSurfaceCode}, so these decoders will play an important role in building large fault-tolerant quantum computers. Therefore it is natural to consider the hardness of surface code decoding where the input to the problem is not only the syndromes but also Pauli error probabilities for each qubit. This is the exact problem we show to be hard in this work.
 	
@@ -365,7 +369,7 @@
 		
 		The surface code is defined on a rectangular grid of qubits, with qubits at the intersections of grid lines. For every face of the grid adjacent to 4 qubits there is a 4-qubit stabilizer, either a $X^{\otimes 4}$ stabilizer or a $Z^{\otimes 4}$ stabilizer\footnote{We use this definition of the surface code, rather than the original which involved qubits at edges and stabilizers at points and faces, because it is easier to visualize.}---see \figref{surfaceCodeDef}. In that figure, and all figures in this paper, green (lighter) faces indicate $X$-stabilizers and blue (darker) faces indicate $Z$ stabilizers\footnote{Readers with trouble viewing our color scheme should view our paper in black and white.}. After \figref{surfaceCodeDef}, we don't draw the lines and points on the grid, to make the figures less cluttered.
 		
-		The code space for the surface code is the joint $+1$ eigenspace of all of those stabilizer operators. Therefore, if no error has occurred on any qubits, then all stabilizer measurement results, or \emph{syndromes}, will be $+1$. A single Pauli error $X$, $Y$, or $Z$ that occurs on a qubit causes all adjacent stabilizers that anticommute with that error to have measurement result $-1$. For example, if an $X$ ($Z$) error occurs on a qubit, then all adjacent $Z$ ($X$) stabilizers will have their measurement result flipped to $-1$. If a $Y$ error occurs on a qubit, then all adjacent stabilizers will have their measurement result flipped to $-1$.
+		The code space for the surface code is the simultaneous $+1$ eigenspace of all of those stabilizer operators. Therefore, if no error has occurred on any qubits, then all stabilizer measurement results, or \emph{syndromes}, will be $+1$. A single Pauli error $X$, $Y$, or $Z$ that occurs on a qubit causes all adjacent stabilizers that anticommute with that error to have measurement result $-1$. For example, if an $X$ ($Z$) error occurs on a qubit, then all adjacent $Z$ ($X$) stabilizers will have their measurement result flipped to $-1$. If a $Y$ error occurs on a qubit, then all adjacent stabilizers will have their measurement result flipped to $-1$.
 		
 		If errors occur on multiple qubits adjacent to some stabilizer, then the $\pm 1$ measurement result depends on the parity of the number of anticommuting errors adjacent to that stabilizer. If an odd number of qubits adjacent to a stabilizer have a Pauli error that anticommutes with that stabilizer, then that stabilizer will have the measurement result $-1$. If an even number of qubits adjacent to a stabilizer have a Pauli error that anticommutes with that stabilizer, then that stabilizer will have the measurement result $+1$. See \figref{boundaryConditionStrings} for an example of the stabilizer measurement results caused by a particular Pauli error.
 		
@@ -425,37 +429,77 @@
 		\end{align*}
 	
 		When we refer to a \textbf{noise model}, we mean a list of probabilities $p_X^{(j)}$, $p_Y^{(j)}$, $p_Z^{(j)}$ for each qubit $j$. This class of noise models has also been referred to as independent non-identically distributed (i.n.i.d.) noise\cite{inidNoiseSurfaceCode}. Because we are restricting ourselves to this class of noise models, all errors we consider in this paper will be Pauli operators.
-	\subsection{Maximum Probability Error (MPE) decoding versus Maximum Likelihood (ML) decoding}
-		\label{MPEvsML}
-		In classical error correction, the decoding task is to find an error (ie, a set of bits that were flipped) that is consistent with the received corrupted codeword, then reverse that error by flipping those same bits. The analogous decoding strategy with quantum error correction is, given a set of syndromes and a noise model (\ie an algorithm to compute probabilities of errors), find the highest probability error $E$ consistent with those syndromes, then reverse that error by applying $E$ (since every Pauli is its own inverse). This decoding strategy is known as maximum probability error decoding.
-		\begin{definition}[Maximum Probability Error (MPE) decoding]
-			Given a surface code instance, a set of syndromes, and a Pauli noise model, find the highest probability Pauli error consistent with those syndromes.
+	\subsection{Non-degenerate versus degenerate quantum maximum likelihood decoding (QMLD versus DQMLD)}
+		\label{QMLDvsDQMLD}
+		In classical error correction, the decoding task is to find an error (ie, a set of bits that were flipped) that is consistent with the received corrupted codeword, then reverse that error by flipping those same bits. Additionally, we want to find such an error that has maximum probability of occurring, over all possible errors consistent with the received corrupted codeword. The analogous decoding strategy with quantum error correction is, given a set of syndromes and a noise model (\ie an algorithm to compute probabilities of errors), find the highest probability error $E$ consistent with those syndromes, then reverse that error by applying $E$ (since every Pauli is its own inverse). This decoding strategy is known as quantum maximum likelihood decoding (QMLD).
+		
+		\pagebreak
+		
+		\begin{definition}[quantum maximum likelihood decoding (QMLD) for the surface code]
+			\label{qmld}
+			
+			The input to the computational problem is:
+			\begin{itemize}
+				\item A surface code instance, specified by the width $w$ and height $h$ of the grid of qubits over which the code is defined.
+				\item Syndromes ($+1$ or $-1$) for each of the $wh-1$ stabilizer generators.
+				\item A Pauli noise model, in the form of rational number Pauli error probabilities $p_x^{(j)}, p_y^{(j)}, p_z^{(j)}$ for each qubit $j$.
+			\end{itemize}
+			The output to the computational problem is a Pauli error $E$ over all of the $wh$ qubits such that:
+			\begin{itemize}
+				\item $E$ is consistent with the syndromes, meaning that $E$ commutes with all stabilizer generators that have a $+1$ measurement result and anticommutes with all stabilizer generators that have a $-1$ measurement result.
+				\item $E$ has maximum probability over all such Pauli errors consistent with the syndromes. The probability of a Pauli error is calculated using the error probabilities $p_x^{(j)}, p_y^{(j)}, p_z^{(j)}$.
+			\end{itemize}
 		\end{definition}
-		This is also sometimes referred to as non-degenerate quantum maximum likelihood decoding, or simply quantum maximum likelihood decoding (QMLD).
+	
+		In general, there may be multiple correct answers for QMLD, because multiple different Pauli errors could have the same probability. The task of QMLD is to just output one of the correct answers.
+	
+		Quantum maximum likelihood decoding is also sometimes referred to as non-degenerate quantum maximum likelihood decoding, in contrast to degenerate quantum maximum likelihood decoding (defined below).
 		
-		However, maximizing the probability of that single error $E$ ignores the fact that there are many errors other than $E$ that are logically equivalent to $E$ and thus are also corrected by $E$. Specifically, given a quantum code with stabilizer group $\mathcal S$, for any error $E$, the coset of the stabilizer group $E\mathcal{S}$ is the set of all errors that are logically equivalent to $E$, \ie are the same up to a stabilizer and thus share the same correction.
-		
-		Instead of finding a single error $E$ with maximum probability, a better strategy is to find an error $E$ such that the coset of logically equivalent errors $E\mathcal{S}$ has maximum sum of probabilities. That is, we want to maximize
+		Maximizing the probability of that single error $E$ ignores the fact that there are many errors other than $E$ that are logically equivalent to $E$ and thus are also corrected by $E$. Specifically, given a quantum code with stabilizer group $\mathcal S$, for any error $E$, the coset of the stabilizer group $E\mathcal{S}$ is the set of all errors that are logically equivalent to $E$, \ie are the same up to a stabilizer and thus can be corrected by the same correction operation. Thus, instead of finding a single error $E$ with maximum probability, a better strategy is to find an error $E$ such that the coset of logically equivalent errors $E\mathcal{S}$ has maximum sum of probabilities. That is, we want to maximize
 		\begin{align}
 			\pr{E\mathcal S}=\sum_{E'\in E\mathcal S}\pr{E'}\label{cosetProbability}
 		\end{align}
-		where $\pr{E'}$ is the probability of the Pauli error $E'$ occurring. \eqref{cosetProbability} is called the \textbf{coset probability}. The task of the maximum likelihood decoder is to find an error $E$ that maximizes that coset probability $\pr{E\mathcal S}$.
-		\begin{definition}[Maximum Likelihood (ML) decoding]
-			Given a surface code instance with stabilizer group $\mathcal S$, a set of syndromes, and a Pauli noise model, find a Pauli error $E$ consistent with the syndromes that maximizes the coset probability $\pr{E\mathcal S}$.
-		\end{definition}
-		This is also sometimes referred to as degenerate quantum maximum likelihood decoding (DQMLD).
+		where $\pr{E'}$ is the probability of the Pauli error $E'$ occurring. \eqref{cosetProbability} is called the \textbf{coset probability}. The task of degenerate quantum maximum likelihood decoding (DQMLD) is to find an error $E$ that maximizes that coset probability $\pr{E\mathcal S}$.
 		
-		Finding an error that maximizes $\pr{E\mathcal S}$ is equivalent to finding an error that maximizes the probability that we end up doing the right correction, because $E\mathcal S$ is the set of all errors that have logically equivalent corrections to $E$. This is the sense in which the ML decoder is optimal---it maximizes the probability that we do the right correction.
+		\pagebreak
+		
+		\begin{definition}[degenerate quantum maximum likelihood decoding (DQMLD) for the surface code]
+			\label{dqmld}
+			
+			The input to the computational problem (identical to that of the non-degenerate problem) is:
+			\begin{itemize}
+				\item A surface code instance, specified by the width $w$ and height $h$ of the grid of qubits over which the code is defined.
+				\item Syndromes ($+1$ or $-1$) for each of the $wh-1$ stabilizer generators.
+				\item A Pauli noise model, in the form of rational number Pauli error probabilities $p_x^{(j)}, p_y^{(j)}, p_z^{(j)}$ for each qubit $j$.
+			\end{itemize}
+			The output to the computational problem is a Pauli error $E$ over all of the $wh$ qubits such that:
+			\begin{itemize}
+				\item $E$ is consistent with the syndromes, meaning that $E$ commutes with all stabilizer generators that have a $+1$ measurement result and anticommutes with all stabilizer generators that have a $-1$ measurement result.
+				\item $E$ has maximum coset probability,
+				\begin{align*}
+					\sum_{E'\in E\mathcal S}\pr{E'},
+				\end{align*}
+				over all such Pauli errors consistent with the syndromes. Here $\mathcal S$ is the stabilizer group for the surface code on a $w\times h$ grid of qubits.
+			\end{itemize}
+		\end{definition}
+	
+		Note that there are always multiple correct answers for DQMLD, because for any Pauli error $E$, every other Pauli error in $E\mathcal S$ (the set of logically equivalent Paulis) has the same coset probability. The task of DQMLD is to just output one of the correct answers.
+	
+		The difference between definitions \ref{qmld} and \ref{dqmld} is that \defref{qmld} maximizes the probability of the error found while \defref{dqmld} maximizes the coset probability of the error found.
+	
+		The terminology about these two decoding problems is somewhat inconsistent. DQMLD is sometimes referred to simply as maximum likelihood (ML) decoding (\eg in \cite{BSV14}). QMLD is sometimes referred to as maximum probability (MP) decoding (\eg in \cite{ChubbFlammiaStatMechSurfaceCode}). Here we use the terminology of \cite{surfaceCodeDecodersReview23}.
+		
+		Finding an error that maximizes $\pr{E\mathcal S}$ is equivalent to finding an error that maximizes the probability that we end up doing a correct correction, because $E\mathcal S$ is the set of all errors that have logically equivalent corrections to $E$. This is the sense in which DQMLD is optimal---it maximizes the probability that we do a correct correction.
 		
 		Recall that $N(\mathcal S)$, the normalizer of $\mathcal S$, is generated by $\mathcal S$ and the logical operators of the code $\lx_i$ and $\lz_i$. For surface codes with one logical qubit, which are what we work with in this paper, this normalizer is $N(\mathcal S)=\gen{S, \lx, \lz}$. For any error $E$ that is consistent the syndromes, the coset $EN(\mathcal S)$ is the set of all errors consistent with the syndromes. Since $N(\mathcal S)=\gen{S, \lx, \lz}=\mathcal S\cup\lx\mathcal S\cup\lz\mathcal S\cup\lx\lz\mathcal S$ (up to some global phases), the coset $EN(\mathcal S)$ is $E\mathcal S\cup E\bar X\mathcal S\cup E\bar Z\mathcal S\cup E\bar X\bar Z\mathcal S$.
 		
-		So, given any Pauli error $E$ consistent with the syndromes, the set of all errors consistent with those syndromes is the union of the following 4 cosets of $\mathcal S$: $E\mathcal S$, $E\lx\mathcal S$, $E\lz\mathcal S$, $E\lx\lz\mathcal S$. Each one of those cosets consists of errors that are all logically equivalent and thus have equivalent corrections. If we can find which one of those 4 cosets has maximum coset probability, then our correction procedure is just to pick some error $E'$ from that coset and apply $E'$ as our correction. The task of the ML decoder is to decide which of those 4 cosets has the highest coset probability.
+		So, given any Pauli error $E$ consistent with the syndromes, the set of all errors consistent with those syndromes is the union of the following 4 cosets of $\mathcal S$: $E\mathcal S$, $E\lx\mathcal S$, $E\lz\mathcal S$, $E\lx\lz\mathcal S$. Each one of those cosets consists of errors that are all logically equivalent and thus have equivalent corrections. If we can find which one of those 4 cosets has maximum coset probability, then our correction procedure is just to pick some error $E'$ from that coset and apply $E'$ as our correction. Therefore the task of DQMLD is equivalent to decoding which of those 4 cosets has the highest coset probability.
 		
-		Both MPE decoding and ML decoding are known to be exactly solvable in the case of independent $X$ and $Z$ noise. In the case of MPE decoding, the standard matching decoder\cite{topologicalQuantumMemory} finds the maximum probability error by finding separately the minimum weight matching for the $X$ syndromes and for the $Z$ syndromes and combining those matchings into one error. ML decoding can be reduced to matchgate quantum circuit simulation in the case of independent $X$ and $Z$ noise\cite{BSV14}.
+		Both QMLD and DQMLD for the surface code are known to be exactly solvable in the case of independent $X$ and $Z$ noise. In the case of DQMLD, the standard matching decoder\cite{topologicalQuantumMemory} finds the maximum probability error by finding separately the minimum weight matching for the $X$ syndromes and for the $Z$ syndromes and combining those matchings into one error. DQMLD can be reduced to matchgate quantum circuit simulation in the case of independent $X$ and $Z$ noise\cite{BSV14}.
 		
-		Another special case where MPE decoding can be solved exactly is low weight errors with depolarizing noise. With depolarizing noise, the maximum probability Pauli error is the minimum weight Pauli error. the Union-Find decoder\cite{unionFindDecoder} finds the maximum probability error for depolarizing noise when the error is known to have weight $\leq\frac{d-1}{2}$, where $d$ is the distance of the surface code instance being considered.
+		Another special case where QMLD can be solved exactly is low weight errors with depolarizing noise. With depolarizing noise, the maximum probability Pauli error is the minimum weight Pauli error. The Union-Find decoder\cite{unionFindDecoder} finds the maximum probability error for depolarizing noise when the error is known to have weight $\leq\frac{d-1}{2}$, where $d$ is the distance of the surface code instance being considered.
 		
-		Our reduction outputs noise models with explicitly non-independent $X$ and $Z$ noise, and outputs syndromes such that errors consistent with those syndromes have weight $>\frac{d-1}{2}$. This means all known decoders are not guaranteed to exactly solve MPE or ML decoding for the instances outputted by our reduction.
+		Our reduction outputs noise models with explicitly non-independent $X$ and $Z$ noise. This means that the matching decoder\cite{topologicalQuantumMemory} and the matchgate-circuit-simulation-based decoder (\cite{BSV14} section V) are not known to exactly solve the QMLD or DQMLD problems for the problem instances by our reduction. Also, our reduction outputs noise models that are not depolarizing noise and syndromes such that errors consistent with those syndromes have weight $>\frac{d-1}{2}$. This means the Union-Find decoder\cite{unionFindDecoder} is not known to exactly solve the QMLD problem for the problem instances outputted by our reduction.
 \section{Reduction from SAT to Maximum Probability Error (MPE) decoding} \label{mpeHardSection}
 	In this section we prove our first main theorem.
 	\mpeHardTheorem
@@ -463,7 +507,7 @@
 	
 	SAT (boolean formula satisfiability) is the problem of determining whether a boolean formula made of AND, OR, and NOT gates has an assignment of true/false values to the variables that makes the formula output true. For example, the boolean formula $(x_1\vee x_2)\wedge(\bar x_2\vee x_3)\wedge(\bar x_1\vee \bar x_3)$\footnote{Recall $\wedge=\andd$, $\vee=\orr$, $\bar x=\nott(x)$.} is satisfiable because one can assign the input variables the values $x_1=\true$, $x_2=\false$, $x_3=\false$. SAT is the canonical NP-complete problem\cite{cook71complexityTheoremProvingProcedures}. This means that all problems in the class NP can be efficiently transformed into a SAT problem, and thus an efficient algorithm for SAT implies efficient algorithms for every problem in NP.
 	
-	We can think of any boolean formula as a boolean circuit consisting of a layer of FAN-OUT gates after the input wires, then the relevant AND, OR, and NOT gates after that layer. Without loss of generality, we can assume that no wires cross each other after the layer of FAN-OUT gates; this is because the circuit graph of the part of the circuit after the FAN-OUT gates is a tree (it is the parse tree of the boolean formula), and all trees are planar. See \figref{booleanCircuit} for an example. The planarity of this part of the circuit is important because we will have to carefully argue how we can handle the wire crossings after the FAN-OUT gates.
+	We can think of any boolean formula as a boolean circuit consisting of a layer of FAN-OUT gates (gates that make copies of their inputs) after the input wires, then the relevant AND, OR, and NOT gates after that layer. Without loss of generality, we can assume that no wires cross each other after the layer of FAN-OUT gates; this is because the circuit graph of the part of the circuit after the FAN-OUT gates is a tree (it is the parse tree of the boolean formula), and all trees are planar. See \figref{booleanCircuit} for an example. The planarity of this part of the circuit is important because we will have to carefully argue how we can handle the wire crossings after the FAN-OUT gates.
 	
 	\begin{figure*}
 		\centering\begin{tikzpicture}[x=0.8cm,y=0.8cm]
@@ -1054,7 +1098,7 @@
 			This means approximate ML decoding is NP-hard if $M(\ell)=O\left(2^{n^{1-\epsilon}}\right)$ for some $\epsilon>0$. Since $\ell$ is $n^{O(1)}$, or equivalently $n$ is $\ell^{{O(1)}}$ (since we can assume we are dealing with boolean formulas with total size upper bounded by some polynomial in the number of variables), this means there is some constant $c$ such that approximate ML decoding is NP-hard if the approximation ratio $M(\ell)$ is O$\left(2^{\ell^c}\right)$.
 		\end{proof}
 \section{Hardness of decoding with more regular noise models} \label{regNoiseSection}
-	The noise models outputted by our reduction are contrived and unphysical. This raises the question, what can we say about the hardness of decoding the surface code with more natural, physically realistic noise models? Here, ``natural'' could mean the error probabilities don't vary too much between qubits, or the error probabilities are never too small or large. In this section we make a small step towards hardness results with more natural noise models by doing away with the ``special'' top qubit of the output wire that has different error probabilities than the rest of the qubits.
+	The noise models outputted by our reduction are contrived and unphysical, because they result in many qubits having zero error probability. This raises the question, what can we say about the hardness of decoding the surface code with more natural, physically realistic noise models? Here, ``natural'' could mean the error probabilities don't vary too much between qubits, or the error probabilities are never too small or large. In this section we make a small step towards hardness results with more natural noise models by doing away with the ``special'' top qubit of the output wire that has different error probabilities than the rest of the qubits.
 	
 	\subsection{More regular noise models for MPE reduction}
 		\begin{figure}
