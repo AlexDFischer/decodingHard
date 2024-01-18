@@ -56,6 +56,15 @@
 
 \newcommand{\todo}{{\Large\textcolor{red}{\textbf{TODO}}}}
 
+\newcommand{\defbox}[1]{
+	\noindent\fbox{\hspace{.03\linewidth}
+		\begin{minipage}{.9\linewidth}
+			\vspace{.03\linewidth} #1 \vspace{.01\linewidth}
+		\end{minipage}\hspace{.03\linewidth}
+	}
+	\vspace{11pt}
+}
+
 \definecolor{zStabColor}{rgb}{0.7, 0.7, 0.9} % blue
 \definecolor{xStabColor}{rgb}{0.8, 1.0, 0.8} % light green
 \definecolor{noiseColor}{rgb}{0.8, 0, 0.8} % purple
@@ -335,20 +344,20 @@
 	Decoding the surface code is known to be closely related computing partition functions of Ising models, which is known to be \#P-hard\cite{JerrumSinclair93IsingApproximation}. Specifically, the coset probability of an error is exactly the partition function of an Ising model constructed from that error and the noise model\cite{topologicalQuantumMemory,topologicalCodesDepolarizationResilience,ChubbFlammiaStatMechSurfaceCode}. So computing partition functions allows one to determine which error coset has maximum coset probability, \ie to do ML decoding. However, this does not directly imply any hardness results for ML decoding, since the task for ML decoding is merely to decide which error coset has the greatest coset probability (\ie which partition function out of several related ones is the greatest), rather than to exactly compute any coset probabilities.
 	\subsection{Summary of results}
 		We consider the complexity of surface code decoding where every qubit $j$ has a Pauli $X$ error with probability $p_X^{(j)}$, a Pauli $Y$ error with probability $p_Y^{(j)}$, a Pauli $Z$ error with probability $p_Z^{(j)}$, and no error with probability $1-p_X^{(j)}-p_Y^{(j)}-p_Z^{(j)}$. In general the probabilities $p_X^{(j)}$, $p_Y^{(j)}$, $p_Z^{(j)}$ will be different for each qubit $j$, and they are part of the input to the computational problem along with the syndromes. We prove 2 theorems about the worst-case hardness of decoding the surface code with this simple but general class of noise models, which we call single-qubit, site-dependent Pauli noise.
-		\begin{restatable*}{theorem}{mpeHardTheorem}
-			\label{mpeHardTheorem}
-			Maximum Probability Error (MPE) decoding the surface code with single-qubit, site-dependent Pauli noise is NP-hard.
+		\begin{restatable*}{theorem}{qmldHardTheorem}
+			\label{qmldHardTheorem}
+			Quantum maximum likelihood decoding (QMLD) for the surface code with single-qubit, site-dependent Pauli noise is NP-hard.
 		\end{restatable*}
-		\begin{restatable*}{theorem}{mlHardTheorem}
-			\label{mlHardTheorem}
-			Maximum Likelihood (ML) decoding the surface code with single-qubit, site-dependent Pauli noise is \#P-hard under Turing reductions.
+		\begin{restatable*}{theorem}{dqmldHardTheorem}
+			\label{dqmldHardTheorem}
+			Degenerate quantum maximum likelihood decoding (DQMLD) for the surface code with single-qubit, site-dependent Pauli noise is \#P-hard under Turing reductions.
 		\end{restatable*}
 	
-		We prove the Theorem \ref{mpeHardTheorem} by reducing directly from SAT. The strategy of the reduction is to construct a noise model that simulates a boolean formula in the sense that there is one possible error for each possible setting of the input variables for the boolean formula. We set the error probabilities such that errors corresponding to satisfying assignments of the formula have higher probabilities than errors corresponding to unsatisfying assignments of the formula, so a MPE decoder will find an error corresponding to a satisfying assignment of the formula, if one exists.
+		We prove the Theorem \ref{qmldHardTheorem} by reducing directly from SAT. The strategy of the reduction is to construct a noise model that simulates a boolean formula in the sense that there is one possible error for each possible setting of the input variables for the boolean formula. We set the error probabilities such that errors corresponding to satisfying assignments of the formula have higher probabilities than errors corresponding to unsatisfying assignments of the formula, so a MPE decoder will find an error corresponding to a satisfying assignment of the formula, if one exists.
 		
-		We prove the Theorem \ref{mlHardTheorem} by reducing directly from \#SAT. The noise model outputted by this reduction is similar to, but not the same as, the noise model outputted by the reduction for Theorem \ref{mpeHardTheorem}---the possible errors are the same, but the probabilities of those errors are different. We set the error probabilities such that errors corresponding to unsatisfying assignments (which are all in one error coset) all have the same probability, and likewise with errors corresponding to satisfying assignments (which are all in a different error coset). Since all these probabilities are the same, finding the error coset with maximum sum of probabilities is equivalent to counting satisfying versus unsatisfying assignments of the formula.
+		We prove the Theorem \ref{dqmldHardTheorem} by reducing directly from \#SAT. The noise model outputted by this reduction is similar to, but not the same as, the noise model outputted by the reduction for Theorem \ref{qmldHardTheorem}---the possible errors are the same, but the probabilities of those errors are different. We set the error probabilities such that errors corresponding to unsatisfying assignments (which are all in one error coset) all have the same probability, and likewise with errors corresponding to satisfying assignments (which are all in a different error coset). Since all these probabilities are the same, finding the error coset with maximum sum of probabilities is equivalent to counting satisfying versus unsatisfying assignments of the formula.
 		
-		We also prove 2 hardness of approximation results, which follow from straightforward modifications of the proofs of Theorems \ref{mpeHardTheorem} and \ref{mlHardTheorem}. Here the approximation measures are the probability of the error found (for Corollary \ref{mpeApproxHardCorollary}) and the coset probability of the coset found (for Corollary \ref{mlApproxHardCorollary}).
+		We also prove 2 hardness of approximation results, which follow from straightforward modifications of the proofs of Theorems \ref{qmldHardTheorem} and \ref{dqmldHardTheorem}. Here the approximation measures are the probability of the error found (for Corollary \ref{mpeApproxHardCorollary}) and the coset probability of the coset found (for Corollary \ref{mlApproxHardCorollary}).
 		\begin{restatable*}{corollary}{mpeApproxHardCorollary}
 			\label{mpeApproxHardCorollary}
 			Approximate MPE decoding of the surface code with single-qubit, site-dependent Pauli noise, up to any exponential approximation factor (\ie  with approximation factor $2^{\ell^c}$ for any constant $c$, where $\ell$ is the number of qubits in the surface code instance), is NP-hard.
@@ -360,7 +369,7 @@
 	
 		This means that although many decoders typically approximate the problem they are trying to solve very well, they cannot hope to approximate the problem in all scenarios (\ie for all noise models and for all sets of syndromes). If the approximation measures are $\log$ probabilities (which is a common metric that decoders work with), instead of just probabilities, then these results translate into hardness of approximation results for polynomial additive approximation factors, not exponential multiplicative approximation factors.
 		
-		In Section \ref{regNoiseSection}, we show that we maintain the hardness results of Theorem \ref{mpeHardTheorem} and Corollary \ref{mpeApproxHardCorollary} if we restrict all the error probabilities to be either 0, or some constant $p$, which we can choose to be any constant in $(0, 0.25]$. We also show that we maintain the hardness result of Theorem \ref{mlHardTheorem} if we restrict the error probabilities to be either 0, $\frac{1}{2}$, $\frac{1}{3}$, or $\frac{1}{4}$, although we lose the hardness of approximation result Corollary \ref{mlApproxHardCorollary} in this case.
+		In Section \ref{regNoiseSection}, we show that we maintain the hardness results of Theorem \ref{qmldHardTheorem} and Corollary \ref{mpeApproxHardCorollary} if we restrict all the error probabilities to be either 0, or some constant $p$, which we can choose to be any constant in $(0, 0.25]$. We also show that we maintain the hardness result of Theorem \ref{dqmldHardTheorem} if we restrict the error probabilities to be either 0, $\frac{1}{2}$, $\frac{1}{3}$, or $\frac{1}{4}$, although we lose the hardness of approximation result Corollary \ref{mlApproxHardCorollary} in this case.
 		
 		All of these hardness results are about worst-case hardness, not average-case. Therefore they have nothing to say about the fact that many surface code decoding algorithms tend to work well in practice; in particular, well enough to achieve fault tolerance. In order to achieve fault tolerance it is only required that decoders be correct in the average case, \ie for almost all sets of syndromes with reasonable noise models. Therefore, like all hardness results for practical problems of interest, the consequence of these results is merely to inform our search for surface code decoding algorithms: we need to search for heuristic algorithms that are usually but not always correct, or search for special cases that we can solve exactly.
 \section{Background}
@@ -435,21 +444,23 @@
 		
 		\pagebreak
 		
-		\begin{definition}[quantum maximum likelihood decoding (QMLD) for the surface code]
-			\label{qmld}
-			
-			The input to the computational problem is:
-			\begin{itemize}
-				\item A surface code instance, specified by the width $w$ and height $h$ of the grid of qubits over which the code is defined.
-				\item Syndromes ($+1$ or $-1$) for each of the $wh-1$ stabilizer generators.
-				\item A Pauli noise model, in the form of rational number Pauli error probabilities $p_x^{(j)}, p_y^{(j)}, p_z^{(j)}$ for each qubit $j$.
-			\end{itemize}
-			The output to the computational problem is a Pauli error $E$ over all of the $wh$ qubits such that:
-			\begin{itemize}
-				\item $E$ is consistent with the syndromes, meaning that $E$ commutes with all stabilizer generators that have a $+1$ measurement result and anticommutes with all stabilizer generators that have a $-1$ measurement result.
-				\item $E$ has maximum probability over all such Pauli errors consistent with the syndromes. The probability of a Pauli error is calculated using the error probabilities $p_x^{(j)}, p_y^{(j)}, p_z^{(j)}$.
-			\end{itemize}
-		\end{definition}
+		\defbox{
+			\begin{restatable}{definition}{qmld} \textbf{Quantum maximum likelihood decoding (QMLD) for the surface code.}
+				\label{qmld}
+				
+				The input to the computational problem is:
+				\begin{itemize}
+					\item A surface code instance, specified by the width $w$ and height $h$ of the grid of qubits over which the code is defined.
+					\item Syndromes ($+1$ or $-1$) for each of the $wh-1$ stabilizer generators.
+					\item A Pauli noise model, in the form of rational number Pauli error probabilities $p_x^{(j)}, p_y^{(j)}, p_z^{(j)}$ for each qubit $j$.
+				\end{itemize}
+				The output to the computational problem is a Pauli error $E$ over all of the $wh$ qubits such that:
+				\begin{itemize}
+					\item $E$ is consistent with the syndromes, meaning that $E$ commutes with all stabilizer generators that have a $+1$ measurement result and anticommutes with all stabilizer generators that have a $-1$ measurement result.
+					\item $E$ has maximum probability over all such Pauli errors consistent with the syndromes. The probability of a Pauli error is calculated using the error probabilities $p_x^{(j)}, p_y^{(j)}, p_z^{(j)}$.
+				\end{itemize}
+			\end{restatable}
+		}
 	
 		In general, there may be multiple correct answers for QMLD, because multiple different Pauli errors could have the same probability. The task of QMLD is to just output one of the correct answers.
 	
@@ -463,25 +474,27 @@
 		
 		\pagebreak
 		
-		\begin{definition}[degenerate quantum maximum likelihood decoding (DQMLD) for the surface code]
-			\label{dqmld}
-			
-			The input to the computational problem (identical to that of the non-degenerate problem) is:
-			\begin{itemize}
-				\item A surface code instance, specified by the width $w$ and height $h$ of the grid of qubits over which the code is defined.
-				\item Syndromes ($+1$ or $-1$) for each of the $wh-1$ stabilizer generators.
-				\item A Pauli noise model, in the form of rational number Pauli error probabilities $p_x^{(j)}, p_y^{(j)}, p_z^{(j)}$ for each qubit $j$.
-			\end{itemize}
-			The output to the computational problem is a Pauli error $E$ over all of the $wh$ qubits such that:
-			\begin{itemize}
-				\item $E$ is consistent with the syndromes, meaning that $E$ commutes with all stabilizer generators that have a $+1$ measurement result and anticommutes with all stabilizer generators that have a $-1$ measurement result.
-				\item $E$ has maximum coset probability,
-				\begin{align*}
-					\sum_{E'\in E\mathcal S}\pr{E'},
-				\end{align*}
-				over all such Pauli errors consistent with the syndromes. Here $\mathcal S$ is the stabilizer group for the surface code on a $w\times h$ grid of qubits.
-			\end{itemize}
-		\end{definition}
+		\defbox{
+			\begin{restatable}{definition}{dqmld} \textbf{Degenerate quantum maximum likelihood decoding (DQMLD) for the surface code.}
+				\label{dqmld}
+				
+				The input to the computational problem (identical to that of the non-degenerate problem) is:
+				\begin{itemize}
+					\item A surface code instance, specified by the width $w$ and height $h$ of the grid of qubits over which the code is defined.
+					\item Syndromes ($+1$ or $-1$) for each of the $wh-1$ stabilizer generators.
+					\item A Pauli noise model, in the form of rational number Pauli error probabilities $p_x^{(j)}, p_y^{(j)}, p_z^{(j)}$ for each qubit $j$.
+				\end{itemize}
+				The output to the computational problem is a Pauli error $E$ over all of the $wh$ qubits such that:
+				\begin{itemize}
+					\item $E$ is consistent with the syndromes, meaning that $E$ commutes with all stabilizer generators that have a $+1$ measurement result and anticommutes with all stabilizer generators that have a $-1$ measurement result.
+					\item $E$ has maximum coset probability,
+					\begin{align*}
+						\sum_{E'\in E\mathcal S}\pr{E'},
+					\end{align*}
+					over all such Pauli errors consistent with the syndromes. Here $\mathcal S$ is the stabilizer group for the surface code on the $w\times h$ grid of qubits.
+				\end{itemize}
+			\end{restatable}
+		}
 	
 		Note that there are always multiple correct answers for DQMLD, because for any Pauli error $E$, every other Pauli error in $E\mathcal S$ (the set of logically equivalent Paulis) has the same coset probability. The task of DQMLD is to just output one of the correct answers.
 	
@@ -500,9 +513,14 @@
 		Another special case where QMLD can be solved exactly is low weight errors with depolarizing noise. With depolarizing noise, the maximum probability Pauli error is the minimum weight Pauli error. The Union-Find decoder\cite{unionFindDecoder} finds the maximum probability error for depolarizing noise when the error is known to have weight $\leq\frac{d-1}{2}$, where $d$ is the distance of the surface code instance being considered.
 		
 		Our reduction outputs noise models with explicitly non-independent $X$ and $Z$ noise. This means that the matching decoder\cite{topologicalQuantumMemory} and the matchgate-circuit-simulation-based decoder (\cite{BSV14} section V) are not known to exactly solve the QMLD or DQMLD problems for the problem instances by our reduction. Also, our reduction outputs noise models that are not depolarizing noise and syndromes such that errors consistent with those syndromes have weight $>\frac{d-1}{2}$. This means the Union-Find decoder\cite{unionFindDecoder} is not known to exactly solve the QMLD problem for the problem instances outputted by our reduction.
-\section{Reduction from SAT to Maximum Probability Error (MPE) decoding} \label{mpeHardSection}
+
+\pagebreak
+\section{Reduction from SAT to quantum maximum likelihood decoding (QMLD)} \label{qmldHardSection}
 	In this section we prove our first main theorem.
-	\mpeHardTheorem
+	\qmldHardTheorem
+	
+	\defbox{\qmld*}
+	
 	We reduce directly from SAT. Before we give the reduction from SAT to MPE decoding, we review some facts about SAT and explain our graphical notation for writing down noise models.
 	
 	SAT (boolean formula satisfiability) is the problem of determining whether a boolean formula made of AND, OR, and NOT gates has an assignment of true/false values to the variables that makes the formula output true. For example, the boolean formula $(x_1\vee x_2)\wedge(\bar x_2\vee x_3)\wedge(\bar x_1\vee \bar x_3)$\footnote{Recall $\wedge=\andd$, $\vee=\orr$, $\bar x=\nott(x)$.} is satisfiable because one can assign the input variables the values $x_1=\true$, $x_2=\false$, $x_3=\false$. SAT is the canonical NP-complete problem\cite{cook71complexityTheoremProvingProcedures}. This means that all problems in the class NP can be efficiently transformed into a SAT problem, and thus an efficient algorithm for SAT implies efficient algorithms for every problem in NP.
@@ -1041,14 +1059,19 @@
 		\end{proof}
 	
 		Note that it is common for decoders to optimize for $\log p'$, where $p'$ of the error they find, rather than to optimize for $p'$ itself. In this setting our hardness of approximation result for any exponential multiplicative approximation factor translates to a hardness of approximation result for any polynomial additive approximation factor.
-\section{Reduction from \#SAT to Maximum Likelihood (ML) decoding}
+
+\pagebreak
+\section{Reduction from \#SAT to degenerate quantum maximum likelihood decoding (DQMLD)}
 	In this section we prove our second main theorem.
-	\mlHardTheorem
+	\dqmldHardTheorem
+	
+	\defbox{\dqmld*}
+	
 	We reduce from \#SAT, the canonical \#P-complete problem. \#SAT is the problem of, given a boolean formula with $n$ variables, determining how many assignments of true/false values to the input variables satisfy the formula (\ie make the formula output true), out of the $2^n$ possible assignments. This is more general than the SAT problem, which is merely determining whether that number of satisfying assignments is zero or nonzero. \#SAT (and its associated class of computational problems \#P) is generally thought of as much harder than SAT (and its associated class of computational problems NP).
 	
-	The strategy of the reduction is as follows. We start with the same noise model and syndromes as those outputted by the reduction in Section \ref{mpeHardSection}. We observe that all errors corresponding to satisfying assignments are in the same coset, as with all errors corresponding to unsatisfying assignments, which are in a different coset. Thus determining which coset has maximum coset probability already seems related to counting satisfying versus unsatisfying assignments. Given any integer $a\in\{0,1,\cdots,2^n\}$, we show how to modify the error probabilities in the noise model (but not which Pauli errors have nonzero probability) so that the maximum likelihood coset is the coset corresponding to satisfying assignments iff the formula has $\geq a$ satisfying assignments. Thus if we have a ML decoder, we can use that to determine whether the formula has $\geq a$ satisfying assignments for any integer $a$. This lets us exactly determine the number of satisfying assignments to any boolean formula using $O(n)$ calls to a ML decoder via binary search: we first try $a=\frac{1}{2}2^n$ to determine whether the formula has $\geq$ or $<\frac{1}{2}2^n$ satisfying assignments, then we try $a=\frac{3}{4}2^n$ in the former case or $a=\frac{1}{4}2^n$ in the latter case, and we continue this process of narrowing down the range of possible numbers of satisfying assignments until we exactly determine how many satisfying assignments the formula has.
+	The strategy of the reduction is as follows. We start with the same noise model and syndromes as those outputted by the reduction in Section \ref{qmldHardSection}. We observe that all errors corresponding to satisfying assignments are in the same coset, as with all errors corresponding to unsatisfying assignments, which are in a different coset. Thus determining which coset has maximum coset probability already seems related to counting satisfying versus unsatisfying assignments. Given any integer $a\in\{0,1,\cdots,2^n\}$, we show how to modify the error probabilities in the noise model (but not which Pauli errors have nonzero probability) so that the maximum likelihood coset is the coset corresponding to satisfying assignments iff the formula has $\geq a$ satisfying assignments. Thus if we have a ML decoder, we can use that to determine whether the formula has $\geq a$ satisfying assignments for any integer $a$. This lets us exactly determine the number of satisfying assignments to any boolean formula using $O(n)$ calls to a ML decoder via binary search: we first try $a=\frac{1}{2}2^n$ to determine whether the formula has $\geq$ or $<\frac{1}{2}2^n$ satisfying assignments, then we try $a=\frac{3}{4}2^n$ in the former case or $a=\frac{1}{4}2^n$ in the latter case, and we continue this process of narrowing down the range of possible numbers of satisfying assignments until we exactly determine how many satisfying assignments the formula has.
 	
-	With this high-level strategy in mind, we can begin constructing the reduction from \#SAT to ML decoding. First, we modify the error probabilities in the noise model outputted by the reduction from Section \ref{mpeHardSection} in the following way. Instead of giving $X$, $Y$, and $Z$ errors probability 0 or $p$, we give them the following probabilities:
+	With this high-level strategy in mind, we can begin constructing the reduction from \#SAT to ML decoding. First, we modify the error probabilities in the noise model outputted by the reduction from Section \ref{qmldHardSection} in the following way. Instead of giving $X$, $Y$, and $Z$ errors probability 0 or $p$, we give them the following probabilities:
 	\begin{itemize}
 		\item If only one error is possible for a qubit (\eg if we only draw $X$ on a qubit), then that error occurs with probability $\frac{1}{2}$ and no error occurs with probability $\frac{1}{2}$. This excludes the topmost possible $X$ error which is special (we set that probability later).
 		\item If two different errors are possible (\eg if we draw $X,Y$ on a qubit), then each of those errors occurs with probability $\frac{1}{3}$, and no error occurs with probability $\frac{1}{3}$.
@@ -1072,7 +1095,7 @@
 		All errors corresponding to satisfying assignments of the circuit are equivalent up to stabilizers, and are thus in the same coset $C$. All errors corresponding to unsatisfying assignments of the circuit are in the coset $\lx C$, where $\lx$ is a logical $X$ operator.
 	\end{restatable}
 
-	Using this lemma, we can now prove Theorem \ref{mlHardTheorem}.
+	Using this lemma, we can now prove Theorem \ref{dqmldHardTheorem}.
 	\begin{proof}
 		Let the number of satisfying assignments of the boolean formula be $a$, and let the number of unsatisfying assignments of the formula be $b$. Note that $b=2^n-a$, where $n$ is the number of variables in the formula. Lemma \ref{mlLemma} tells us that the coset of errors with maximum likelihood is $C$ iff $qra> q(1-r)b$.\footnote{The maximum likelihood coset is undefined if $qra=q(1-r)b$, because both cosets have the same coset probability in this case. This minor technical issue can be avoided by setting the pivot points in the binary search not to $\frac{a}{2^n}$ for any integer $a$, but rather $\frac{a}{2^n}+\frac{1}{2^{n+1}}$ for any integer $a$.} This is equivalent to
 		\begin{align*}
@@ -1093,7 +1116,7 @@
 		This hardness of approximation result for \#SAT translates directly into a hardness of approximation result for ML decoding. Here, \textbf{approximate ML decoding} is the task of finding an error in a coset $C$ such that the coset probability of $C$ is at least $\frac{p'}{M}$, where $p'$ is the coset probability of the maximum likelihood coset and $M>1$ is the approximation factor. As in the previous section, here we consider $M$ to be a function of $\ell$, the number of qubits in the surface code instance, rather than $n$, to avoid confusion as we use $n$ to denote the number of variables in the boolean formula.
 		\mlApproxHardCorollary
 		\begin{proof}
-			For the sake of contradiction, assume we have a decoder that is guaranteed to output an error in a coset $C$ with coset probability at least $\frac{p'}{M(\ell)}$, where $p'$ is the coset probability of the maximum likelihood coset. Here $M(\ell)>1$ is the approximation factor as a function of $\ell$, the number of qubits in the surface code instance. If we use this decoder to perform binary search on the proportion of unsatisfying assignments as we did in the proof of Theorem \ref{mlHardTheorem}, then this binary search will settle on a value that is correct up to a factor $O\left(M(\ell)\right)$.
+			For the sake of contradiction, assume we have a decoder that is guaranteed to output an error in a coset $C$ with coset probability at least $\frac{p'}{M(\ell)}$, where $p'$ is the coset probability of the maximum likelihood coset. Here $M(\ell)>1$ is the approximation factor as a function of $\ell$, the number of qubits in the surface code instance. If we use this decoder to perform binary search on the proportion of unsatisfying assignments as we did in the proof of Theorem \ref{dqmldHardTheorem}, then this binary search will settle on a value that is correct up to a factor $O\left(M(\ell)\right)$.
 			
 			This means approximate ML decoding is NP-hard if $M(\ell)=O\left(2^{n^{1-\epsilon}}\right)$ for some $\epsilon>0$. Since $\ell$ is $n^{O(1)}$, or equivalently $n$ is $\ell^{{O(1)}}$ (since we can assume we are dealing with boolean formulas with total size upper bounded by some polynomial in the number of variables), this means there is some constant $c$ such that approximate ML decoding is NP-hard if the approximation ratio $M(\ell)$ is O$\left(2^{\ell^c}\right)$.
 		\end{proof}
