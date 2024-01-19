@@ -3,44 +3,44 @@ Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: reviewerResponse.aux
 The style file: quantum.bst
 Database file #1: ../bib/bib.bib
-You've used 6 entries,
+You've used 10 entries,
             2733 wiz_defined-function locations,
-            687 strings with 6480 characters,
-and the built_in function-call counts, 3536 in all, are:
-= -- 336
-> -- 47
-< -- 1
-+ -- 38
-- -- 12
-* -- 167
-:= -- 434
-add.period$ -- 25
-call.type$ -- 6
-change.case$ -- 21
+            721 strings with 7417 characters,
+and the built_in function-call counts, 5621 in all, are:
+= -- 541
+> -- 88
+< -- 2
++ -- 61
+- -- 23
+* -- 270
+:= -- 689
+add.period$ -- 42
+call.type$ -- 10
+change.case$ -- 36
 chr.to.int$ -- 0
-cite$ -- 6
-duplicate$ -- 133
-empty$ -- 460
-format.name$ -- 12
-if$ -- 911
+cite$ -- 10
+duplicate$ -- 209
+empty$ -- 709
+format.name$ -- 23
+if$ -- 1447
 int.to.chr$ -- 0
-int.to.str$ -- 6
-missing$ -- 52
-newline$ -- 40
-num.names$ -- 6
-pop$ -- 29
+int.to.str$ -- 10
+missing$ -- 86
+newline$ -- 65
+num.names$ -- 10
+pop$ -- 49
 preamble$ -- 1
 purify$ -- 0
 quote$ -- 0
-skip$ -- 206
+skip$ -- 323
 stack$ -- 0
-substring$ -- 448
-swap$ -- 31
-text.length$ -- 1
+substring$ -- 687
+swap$ -- 51
+text.length$ -- 2
 text.prefix$ -- 0
 top$ -- 0
 type$ -- 0
 warning$ -- 0
-while$ -- 25
-width$ -- 7
-write$ -- 75
+while$ -- 40
+width$ -- 12
+write$ -- 125

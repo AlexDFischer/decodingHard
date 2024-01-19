@@ -1,4 +1,10 @@
-\begin{thebibliography}{1}
+\begin{thebibliography}{10}
+
+\bibitem{surfaceCodeDecodersReview23}
+Antonio deMarti iOlius, Patricio Fuentes, Román Orús, Pedro~M. Crespo, and
+  Josu~Etxezarreta Martinez.
+\newblock ``Decoding algorithms for surface codes''~(2023).
+\newblock  \href{http://arxiv.org/abs/2307.14989}{arXiv:2307.14989}.
 
 \bibitem{multiPathSummationCriger2018}
 Ben Criger and Imran Ashraf.
@@ -46,5 +52,29 @@ Min-Hsiu Hsieh and Fran{\c{c}}ois Le~Gall.
 \newblock \href{https://dx.doi.org/10.1103/PhysRevA.83.052331}{Physical Review
   A {\bf 83}, 052331}~(2011).
 \newblock  \href{http://arxiv.org/abs/1009.1319}{arXiv:1009.1319}.
+
+\bibitem{hardnessStabilizerCodesIyerPoulin15}
+Pavithran Iyer and David Poulin.
+\newblock ``Hardness of decoding quantum stabilizer codes''.
+\newblock \href{https://dx.doi.org/10.1109/TIT.2015.2422294}{IEEE Transactions
+  on Information Theory {\bf 61}, 5209--5223}~(2015).
+\newblock  \href{http://arxiv.org/abs/1310.3235}{arXiv:1310.3235}.
+
+\bibitem{hardnessDecodingDepolarizingKuoLu12}
+Kao-Yueh Kuo and Chung-Chin Lu.
+\newblock ``On the hardness of decoding quantum stabilizer codes under the
+  depolarizing channel''.
+\newblock In 2012 International Symposium on Information Theory and its
+  Applications.
+\newblock Pages 208--211.
+\newblock IEEE~(2012).
+\newblock  \href{http://arxiv.org/abs/1306.5173}{arXiv:1306.5173}.
+
+\bibitem{hardnessDecodingDepolarizingKuoLu20}
+Kao-Yueh Kuo and Chung-Chin Lu.
+\newblock ``On the hardnesses of several quantum decoding problems''.
+\newblock \href{https://dx.doi.org/10.1007/s11128-020-02622-8}{Quantum
+  Information Processing {\bf 19}, 1--17}~(2020).
+\newblock  \href{http://arxiv.org/abs/1306.5173}{arXiv:1306.5173}.
 
 \end{thebibliography}

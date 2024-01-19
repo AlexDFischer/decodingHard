@@ -170,6 +170,15 @@ Christopher~T Chubb and Steven~T Flammia.
   Henri Poincar{\'e} D {\bf 8}, 269--321}~(2021).
 \newblock  \href{http://arxiv.org/abs/1809.10704}{arXiv:1809.10704}.
 
+\bibitem{bombin2007optimal}
+H{\'e}ctor Bomb{\'\i}n and Miguel~A Martin-Delgado.
+\newblock ``Optimal resources for topological two-dimensional stabilizer codes:
+  Comparative study''.
+\newblock \href{https://dx.doi.org/10.1103/PhysRevA.76.012305}{Physical Review
+  A {\bf 76}, 012305}~(2007).
+\newblock
+  \href{http://arxiv.org/abs/quant-ph/0703272}{arXiv:quant-ph/0703272}.
+
 \bibitem{unionFindDecoder}
 Nicolas Delfosse and Naomi~H Nickerson.
 \newblock ``Almost-linear time decoding algorithm for topological codes''.

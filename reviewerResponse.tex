@@ -78,34 +78,64 @@
 	University of New Mexico, Albuquerque, New Mexico 87106, USA}
 \maketitle
 
+\tableofcontents
+
 \section{Executive summary}
-\section{Replies to referee \#1's feedback}
+\section{Response to referee \#1's feedback}
+	First, we reply to referee \#1's main concern:
+	\vspace{\baselineskip}
+	
+	\begin{minipage}{0.8\linewidth}
+		``My main concern involves the proofs of the results is that they base their reduction of the decoding problem in constructing some gadgets that then are the ones they use in order to construct the associated SAT (\#SAT) problems that proof the hardness results the authors want to discuss. As said before, the authors want to discuss the hardness when the noise model is non-identically distributed, but when the gadgets are constructed, there’s no specific qubit noise discussed. The authors refer to their reduction with error models where each of the qubit suffers with probability p and X,Z,Y error depending on the gadget. Then they just state the theorems regarding non-identical noise. In this sense, I do not understand where the noise model the authors claim to be studying appears in their proposed gadgets, reductions, since they discuss everything as a function of just a probability of error p. I guess that the authors know where such relation exists, but I consider that this should be discussed since, at least for me, makes the article somehow confusing in the sense that some claims about the error model are made and then nothing regarding those is used in the specific constructions/proofs.''
+	\end{minipage}
+	
+	\vspace{\baselineskip}
+	\todo reply to this
+	
+	Now, we reply to the rest of referee \#1's feedback:
 	\begin{itemize}
 		\item In the introductions the authors discuss that: ''This involves encoding individual logical qubits with many physical qubits\dots''. In general, QECs encode $k$ logical qubits with $n$ physical qubits, implying a coding rate of $k/n$. For surface codes $k=1$, implying that just one is encoded, but the general framework does not restrict to such scenario.
 		\begin{itemize}
 			\item This is a good point---we have now removed the word ``individual'' from that sentence so as not to imply that all QEC's must encode one logical qubit with many physical qubits (as is generally the case with the surface code).
 		\end{itemize}
-		\item They discuss that surface codes will probably be the base for fault-tolerant quantum computers in solid state platforms with restricted connectivity and planar architectures. This tohught has been widely considered through the QEC community, but recently other proposals based on QLDPC codes with restricted connectivity and quasi-planarity are showing promise for such objective. See arXiv:2308.07915. I would add an small coment on this for completeness.
+		\item They discuss that surface codes will probably be the base for fault-tolerant quantum computers in solid state platforms with restricted connectivity and planar architectures. This thought has been widely considered through the QEC community, but recently other proposals based on QLDPC codes with restricted connectivity and quasi-planarity are showing promise for such objective. See arXiv:2308.07915. I would add an small comment on this for completeness.
 		\begin{itemize}
-			\item response \todo
+			\item We merely state that the surface code is ``one of the most promising candidates'' for fault-tolerant quantum computation. We do not imply that the surface code is the only promising candidate. There are other possibilities than the surface code, however these are beyond the scope of this article and probably not worth mentioning because there are so many.
+			
+			The codes introduced in arXiv:2308.07915, while interesting and promising, are not yet sufficient on their own for fault-tolerant quantum computation because it is not known how to implement a universal gate set fault-tolerantly on the logical qubits encoded by those codes.
 		\end{itemize}
-		\item The authors discuss that “decoding algorithms either make simplifying assumptions about the noise (such as independence of X and Z noise) or are heuristic algorithms without rigorous performance guarantees”. I think that considering X and Z errors indepently is in fact a simplification (Pauli channels are not usually distributed this way), but such also comes from the fact that most QECs are CSS codes, which in fact treat X and Z errors independently. Thus, it somehow makes sense to decode CSS codes such way as part of the code detects X errors and the other Z errors. I mean, it is not just something that the decoding algorithm designer decides arbitrarily. Some works on trying to exploit the correlation of X and Z errors in surface codes have been done. See arXiv:1310.0863, Phys. Rev. A 108, 022401. Also, when the authors refer to heuristic algorithms, what do they exactly refer to? Most of decoders aim to find the error with the lowest weight for an associated syndrome, which relates to what they call MPE. Even if those do not solve such task optimally, they target it.
+		\item The authors discuss that “decoding algorithms either make simplifying assumptions about the noise (such as independence of X and Z noise) or are heuristic algorithms without rigorous performance guarantees”. I think that considering X and Z errors independently is in fact a simplification (Pauli channels are not usually distributed this way), but such also comes from the fact that most QECs are CSS codes, which in fact treat X and Z errors independently. Thus, it somehow makes sense to decode CSS codes such way as part of the code detects X errors and the other Z errors. I mean, it is not just something that the decoding algorithm designer decides arbitrarily. Some works on trying to exploit the correlation of X and Z errors in surface codes have been done. See arXiv:1310.0863, Phys. Rev. A 108, 022401. Also, when the authors refer to heuristic algorithms, what do they exactly refer to? Most of decoders aim to find the error with the lowest weight for an associated syndrome, which relates to what they call MPE. Even if those do not solve such task optimally, they target it.
 		\begin{itemize}
-			\item response \todo
+			\item You are correct that the simplifying assumption of independent $X$ and $Z$ noise is not arbitrary, but in fact is done for a very specific reason: it simplifies the decoding problem for CSS codes because of the way that CSS codes handle $X$ and $Z$ parts of errors separately.
+			
+			By heuristic algorithms, we mean algorithms ``without rigorous performance guarantees'', as we state in the text. We give examples of heuristic algorithms (tensor network decoders, and belief-matching) in the text when we first mention heuristic algorithms.
 		\end{itemize}
 		\item The authors discuss what they call Maximum Probability Error (MPE) and Maximum Likelihood (ML) decoding. I think that the terminology in the literature is sometimes confusing since the optimal decoding rule is sometimes named Maximum Likelihood decoding rule. However, both problems refer to maximum likelihood, each of them aiming the maximization of different likelihoods. In this sense I think that the distinction of Quantum Maximum Likelihood Decoding (QMLD) for MPE here and Degenerate QMLD (DQMLD) is more understandable (as in refs [12],[17]), which the authors actually state in the article. Also I never saw MPE until reading this article.
 		\begin{itemize}
-			\item response \todo
+			\item You are correct that our original terminology is somewhat confusing and nonstandard. So, we have switched to the more standard terminology of quantum maximum likelihood decoding (QMLD) and degenerate quantum maximum likelihood decoding (DQMLD), at your suggestion. QMLD is what we previously called MPE decoding, and DQMLD is what we previously called ML decoding. We state in the new text that DQMLD is sometimes referred to simply as maximum likelihood decoding, especially in the context of the surface code.
 		\end{itemize}
 		\item In the introduction (page 3 paragraph 3) the authors say that MPE is to finding the error that occurred while ML is to find a merely good correction for the error. I did not like this definition, I find it not technical and somewhat incorrect. Both decoding rules are trying to find out the most suitable error correction operator. The difference relies on the fact that QMLD aims at the most probable error sequence matching the syndrome ignoring the degenerate nature of QECs while DQMLD does indeed consider such nature and, thus, aims for the error coset with higher probability. This is why DQMLD is the optimal rule, since even if an error fulfills QMLD, maybe there is a coset that also matches the syndrome that has a hugher probability than the coset of the error that maximizes QMLD. See IEEE Access, vol. 9, pp. 89093-89119 for a review on this topic, spcifically section VI for an explicit example.
 		\begin{itemize}
-			\item response \todo
+			\item The plain-English explanation of QMLD versus DQMLD (previously, MPE versus ML) was intended to be non-technical, at the level of an introduction. We even prefaced that explanation with ``informally,'', and stated the section where we would later give formal, rigorous definitions of QMLD versus DQMLD.
+			
+			We explained why DQMLD is the better decoding strategy in section 2.3. We have slightly revised this section to explicitly mentioned the term degeneracy---an important property of quantum codes that we previously did describe, but did not mention by name.
 		\end{itemize}
 		\item The authors state that ``much of the research on the decoders for the surface code and related topological codes has focused on algorithms that us information about the specific noise present in order to decode better''. They should provide references here.
-		\item They state that “biased noise” refers to noise that is not uniform for the qubits (non-uniformly distributed). In the QEC literature biased noise usually refers to noise biased towards Z, i.e.
-		. Typicially even if the noise is biased, the construct an i.i.d. model with the bias. Their definition refers to i.ni.d. noise.
-		\item In page 5 the authors state “in order to achieve fault tolerance it is only required that decoders be correct in the average case”. What does this mean? Usually decoders are constructed such that some required logical error probability is obtained such that fault-tolerant operation of some algorithm can be done. In this sense, it is very dependent on the actual physical error probabiltiy in which it is working. Whenever it is lower, then high weight errors are more and more rare, implying that if the decoder corrects low weight errors, then it will be an almost optimal method. This if the noise is uncorrelated. Thus, by average here what do we mean? The fact that decoders should be fast “in average” for practical applications is another important thing, since the worst case complexity is usually not the lmiitng factor when implementing a real-time decoder.
-		\item The authors introduce the surface code that they consider in the article. Note that the one they use is the “rotated planar surface code”. I think that this should be specified since other instances of surface codes such as the “planar code” or the “XZZX” codes are also valid planar codes. Even if sometimes the literature surface code refers to this code, I think that it is good to specify this.
+		\begin{itemize}
+			\item We added a citation to the recent review of surface code decoding algorithms\cite{surfaceCodeDecodersReview23} there. We had already cited that review earlier in the introduction. Many of the algorithms discussed in that review can take into account information about the specific noise present.
+		\end{itemize}
+		\item They state that ``biased noise'' refers to noise that is not uniform for the qubits (non-uniformly distributed). In the QEC literature biased noise usually refers to noise biased towards $Z$, \ie $p_z\neq p_x=p_y$. Typically even if the noise is biased, they construct an i.i.d.~model with the bias. Their definition refers to i.n.i.d.~noise.
+		\begin{itemize}
+			\item You are correct that we have somewhat misused the term ``biased noise'', which does not exactly refer to single-qubit, site-dependent Pauli noise as we have defined it. We have removed that slightly misleading use of the term ``biased noise''.
+		\end{itemize}
+		\item In page 5 the authors state ``in order to achieve fault tolerance it is only required that decoders be correct in the average case''. What does this mean? Usually decoders are constructed such that some required logical error probability is obtained such that fault-tolerant operation of some algorithm can be done. In this sense, it is very dependent on the actual physical error probabilty in which it is working. Whenever it is lower, then high weight errors are more and more rare, implying that if the decoder corrects low weight errors, then it will be an almost optimal method. This if the noise is uncorrelated. Thus, by average here what do we mean? The fact that decoders should be fast ``on average'' for practical applications is another important thing, since the worst case complexity is usually not the limitng factor when implementing a real-time decoder.
+		\begin{itemize}
+			\item We were being intentionally informal in our use of the term ``average case''. What we really meant is that it is \textbf{not} required that the decoding algorithm always return the correct answer to the QMLD or DQMLD problems. It is merely required that the probability that the correction operation returned by the decoder causes a logical error decreases as the code size is increased. \todo change some text in paper
+		\end{itemize}
+		\item The authors introduce the surface code that they consider in the article. Note that the one they use is the ``rotated planar surface code''. I think that this should be specified since other instances of surface codes such as the ``planar code'' or the ``XZZX'' codes are also valid planar codes. Even if sometimes the literature surface code refers to this code, I think that it is good to specify this.
+		\begin{itemize}
+			\item You are correct that we only considered the rotated planar surface code and that we should mention this. We now mention in our background section about the surface code (Section 2.1) that we work with the rotated surface code, and we added an appendix (Appendix C) that shows that the results also hold for the standard, unrotated surface code \todo actually add that appendix
+		\end{itemize}
 		\item ``the \textbf{joint} +1 eigenspace''. The usual terminology is \textbf{simultaneous}.
 		\begin{itemize}
 			\item We fixed this.
@@ -118,7 +148,7 @@
 		\begin{itemize}
 			\item There is not a standard name for this class of noise models. As far as we can tell, the i.n.i.d. name was only used as recently as 2022; however this class of noise models has been considered since long before the i.n.i.d. name has been used. For example, \cite{multiPathSummationCriger2018} (section 5) considers this class of noise models.
 			
-			We feel that independent, non-identically distributed Pauli noise is not a good name for the class of noise models that we consider, because the name does not make it clear exactly what is independent. Are $X$ and $Z$ errors independent? (which is a case commonly considered in decoding algorithms research, a case for which there exist efficient algorithms). Or are errors on different qubits independent? (which is what that name is supposed to refer to). We use the term single-qubit, site-dependent Pauli noise to emphasize that we are not considering correlated noise. I.e.~we are not considering multi-qubit Pauli channels where there can be any probability $p_{x_1,x_2}$ of error $X_1X_2$ on qubits 1 and 2, and likewise with other multi-qubit Paulis.
+			We feel that independent, non-identically distributed Pauli noise is not a good name for the class of noise models that we consider, because the name does not make it clear exactly what is independent. Are $X$ and $Z$ errors independent? (which is a case commonly considered in decoding algorithms research, a case for which there exist efficient algorithms). Or are errors on different qubits independent? (which is what that name is supposed to refer to). We use the term single-qubit, site-dependent Pauli noise to emphasize that we are not considering noise that is correlated between different qubits. I.e.~we are not considering multi-qubit Pauli channels where there can be any probability $p_{x_1,x_2}$ of error $X_1X_2$ on qubits 1 and 2, and likewise with other multi-qubit Paulis.
 		\end{itemize}
 		\item The first sentence of section 2.3. The authors say that in classical error correction the task is to find an error that is consistent with the received corrupted codeword. Note that this should be done maximizing the probability of such error.
 		\begin{itemize}
@@ -156,10 +186,19 @@
 			\item You raise a good point that it is not the varying error probabilities that make the noise models outputted by our reductions unrealistic. Rather, it is the fact that many qubits have 0 error probability in the noise model outputted by our reductions. Qubits with zero error probability are physically unrealistic. We have changed the text in section 5 to reflect this fact.
 		\end{itemize}
 		\item They come by to this in the conclusion saying that there are no hardness results for more realistic noise models. The i.n.i.d.~model seems to be sometimes more realistic than pure depolarizing as it takes into account the non-uniformities of the noise in quantum processors. Are the athors referring to ``more realistic'' to amplitude damping channels for example? Pauli channels are usually studied in QEC due to the fact that can be efficiently simulated in classical computers, but also because they arise from the Pauli twirl of general noise maps, implying that if codes correct Pauli channels, then they can correct the original map. I think that the problem here is that the word ``realistic'' is vague and should be specified.
+		\begin{itemize}
+			\item response \todo
+		\end{itemize}
 		\item The authors state that there is no hardness results for depolarizing channel and surface codes. What does this mean here? In the present article the authors are discussing hardness resutls for general Pauli channels in which each of the qubits have different probabilities. The depolarizing channel is an specific case of this with $p_x^{(j)}=p_y^{(j)}=p_z^{(j)}$, $\forall j$. I do not understand what the authors are referring to here, maybe correlated depolarizing channels?
-		\item As a suggestion I consider that studying the hardness of decoding for circuit-level noise could be relevant, specially when space-time like decoding using multiple measurement rounds is done.
+		\begin{itemize}
+			\item response \todo
+		\end{itemize}
+		\item As a suggestion I consider that studying the hardness of decoding for circuit-level noise could be relevant, especially when space-time like decoding using multiple measurement rounds is done.
+		\begin{itemize}
+			\item response \todo
+		\end{itemize}
 	\end{itemize}
-\section{Replies to referee \#2's feedback}
+\section{Response to referee \#2's feedback}
 	Referee \#2 makes a comment that leads us to believe they do not completely understand the difference between our results and the prior results on the hardness of decoding stabilizer codes. They state,
 	\vspace{\baselineskip}
 	
@@ -168,9 +207,160 @@
 	\end{minipage}
 	
 	\vspace{\baselineskip}
-	We have changed the introduction (specifically, the three paragraphs that start at ``Decoding general stabilizer codes is known to be\dots'') to emphasize that our results are neither a stronger nor weaker version of prior results; they are different. We further explain how so in this response, by stating the prior results in explicit mathematical detail and contrasting to the specific statements of our results.
+	We have changed the introduction (specifically, the three paragraphs that start at ``Decoding general stabilizer codes is known to be\dots'') to emphasize that our results are neither a stronger nor weaker version of prior results; they are different. We further explain how so in this response, by stating the prior results in explicit mathematical detail and contrasting to the specific statements of our results. We restate the prior results in the language in which we state our results, to make the comparison clear.
 	
-	Hsieh and Le Gall\cite{npHardnessDecodingQuantumHsiehLeGall11} show the following 2 problems to be NP-hard:
+	Hsieh and Le Gall\cite{npHardnessDecodingQuantumHsiehLeGall11} showed that the following 2 problems are NP-hard:
+	
+	\defbox{
+		\textbf{QMLD for stabilizer codes with independent $X$ and $Z$ noise.}
+		
+		Input:
+		\begin{itemize}
+			\item A list of $n-k$ stabilizer generators over $n$ qubits.
+			\item $\pm 1$ syndrome measurements for each of the $n-k$ stabilizer generators.
+		\end{itemize}
+		
+		The output is a Pauli error $E$ over all of the $n$ qubits such that:
+		\begin{itemize}
+			\item $E$ is consistent with the syndromes, meaning that $E$ commutes with all stabilizer generators that have a $+1$ measurement result and anticommutes with all stabilizer generators that have a $-1$ measurement result.
+			\item $E$ has maximum probability over all such Pauli errors consistent with the syndromes. This probability is calculated using an independent $X$ and $Z$ noise model: the probability of any error $E$ is:
+			\begin{align}
+				\label{independentXZprobability}
+				\begin{split}
+				\pr{E}=& \left((1-p)^2\right)^{\text{\# of qubits on which $E$ acts as $\mathbb{I}$}} \\
+				&\times \left(p(1-p)\right)^{\text{\# of qubits on which $E$ acts as $X$}} \\
+				&\times \left(p(1-p)\right)^{\text{\# of qubits on which $E$ acts as $Z$}} \\
+				&\times \left(p^2\right)^{\text{\# of qubits on which $E$ acts as $Y$}}
+				\end{split}
+			\end{align}
+			for any real $p\in(0,0.5)$. The set of $E$ that have maximum probability is the same for any such $p$.
+			
+			Equivalently, $E$ has minimum ``weight'' over all such Pauli errors consistent with the syndromes, where the ``weight'' of $E$ is counted by counting every $X$ in $E$ as contributing weight 1, every $Z$ in $E$ as contributing weight 1, and every $Y$ in $E$ as contributing weight 2 (and every $\mathbb I$ as contributing weight 0).
+		\end{itemize}
+	}
+
+	\defbox{
+		\textbf{DQMLD for stabilizer codes with independent $X$ and $Z$ noise.}
+		
+		Input:
+		\begin{itemize}
+			\item A list of $n-k$ stabilizer generators over $n$ qubits.
+			\item $\pm 1$ syndrome measurements for each of the $n-k$ stabilizer generators.
+		\end{itemize}
+		
+		The output is a Pauli error $E$ over all of the $n$ qubits such that:
+		\begin{itemize}
+			\item $E$ is consistent with the syndromes, meaning that $E$ commutes with all stabilizer generators that have a $+1$ measurement result and anticommutes with all stabilizer generators that have a $-1$ measurement result.
+			\item $E$ has maximum coset probability,
+			\begin{align*}
+					\sum_{E'\in E\mathcal S}\pr{E'},
+			\end{align*}
+			over all such Pauli errors consistent with the syndromes. Here $\mathcal S$ is the stabilizer group generated by the stabilizer generators from the input to the problem, and the probability of an error $\pr{E'}$ is calculated using \eqref{independentXZprobability}.
+		\end{itemize}
+	}
+
+	Iyer and Poulin\cite{hardnessStabilizerCodesIyerPoulin15} strengthened the above result by showing that the above DQMLD problem with independent $X$ and $Z$ noise is actually \#P-hard, not merely NP-hard. They actually proved a slightly stronger result that a related promise problem is \#P-hard, however their result essentially means that the above DQMLD problem with independent $X$ and $Z$ noise is \#P-hard.
+
+	Kuo and Lu\cite{hardnessDecodingDepolarizingKuoLu12,hardnessDecodingDepolarizingKuoLu20} proved the same results where the noise model is depolarizing noise, not independent $X$ and $Z$ noise. Specifically, they prove the following 2 problem are NP-hard:
+	
+	\defbox{
+		\textbf{QMLD for stabilizer codes with depolarizing noise.}
+		
+		Input:
+		\begin{itemize}
+			\item A list of $n-k$ stabilizer generators over $n$ qubits.
+			\item $\pm 1$ syndrome measurements for each of the $n-k$ stabilizer generators.
+		\end{itemize}
+		
+		The output is a Pauli error $E$ over all of the $n$ qubits such that:
+		\begin{itemize}
+			\item $E$ is consistent with the syndromes, meaning that $E$ commutes with all stabilizer generators that have a $+1$ measurement result and anticommutes with all stabilizer generators that have a $-1$ measurement result.
+			\item $E$ has maximum probability over all such Pauli errors consistent with the syndromes. This probability is calculated using a depolarizing noise model: the probability of any error $E$ is:
+			\begin{align}
+				\label{depolarizingProbability}
+				\begin{split}
+					\pr{E}=& \left(1-p\right)^{\text{\# of qubits on which $E$ acts as $\mathbb{I}$}} \\
+					&\times p^{\text{\# of qubits on which $E$ acts as $X$, $Y$, or $Z$}}
+				\end{split}
+			\end{align}
+			for any real $p\in(0,0.5)$. The set of $E$ that have maximum probability is the same for any such $p$.
+			
+			Equivalently, $E$ has minimum ``weight'' over all such Pauli errors consistent with the syndromes, where now the ``weight'' of $E$ is just the number of qubits on which $E$ acts nontrivially (as $X$, $Y$, or $Z$, not $\mathbb I$).
+		\end{itemize}
+	}
+	
+	\defbox{
+		\textbf{DQMLD for stabilizer codes with depolarizing noise.}
+		
+		Input:
+		\begin{itemize}
+			\item A list of $n-k$ stabilizer generators over $n$ qubits.
+			\item $\pm 1$ syndrome measurements for each of the $n-k$ stabilizer generators.
+			\item A real number $p\in(0,0.25]$.
+		\end{itemize}
+		
+		The output is a Pauli error $E$ over all of the $n$ qubits such that:
+		\begin{itemize}
+			\item $E$ is consistent with the syndromes, meaning that $E$ commutes with all stabilizer generators that have a $+1$ measurement result and anticommutes with all stabilizer generators that have a $-1$ measurement result.
+			\item $E$ has maximum coset probability,
+			\begin{align*}
+				\sum_{E'\in E\mathcal S}\pr{E'},
+			\end{align*}
+			over all such Pauli errors consistent with the syndromes. Here $\mathcal S$ is the stabilizer group generated by the stabilizer generators from the input to the problem, and the probability of an error $\pr(E')$ is calculated using \eqref{depolarizingProbability} and the real number $p$ that is part of the input to the problem.
+		\end{itemize}
+	}
+
+	Kuo and Lu refer to the above problem as Quantum Minimum-Error-Probability Decoding (QMEPD).
+	
+	Now recall our results. We prove the following problem is NP-hard:
+	
+	\defbox{
+		\begin{restatable}{definition}{qmld} \textbf{Quantum maximum likelihood decoding (QMLD) for the surface code.}
+			\label{qmld}
+			
+			The input to the computational problem is:
+			\begin{itemize}
+				\item A surface code instance, specified by the width $w$ and height $h$ of the grid of qubits over which the code is defined.
+				\item Syndromes ($+1$ or $-1$) for each of the $wh-1$ stabilizer generators.
+				\item A Pauli noise model, in the form of rational number Pauli error probabilities $p_x^{(j)}, p_y^{(j)}, p_z^{(j)}$ for each qubit $j$.
+			\end{itemize}
+			The output to the computational problem is a Pauli error $E$ over all of the $wh$ qubits such that:
+			\begin{itemize}
+				\item $E$ is consistent with the syndromes, meaning that $E$ commutes with all stabilizer generators that have a $+1$ measurement result and anticommutes with all stabilizer generators that have a $-1$ measurement result.
+				\item $E$ has maximum probability over all such Pauli errors consistent with the syndromes. The probability of a Pauli error is calculated using the error probabilities $p_x^{(j)}, p_y^{(j)}, p_z^{(j)}$.
+			\end{itemize}
+		\end{restatable}
+	}
+	
+	And we prove the following problem is \#P-hard:
+	
+	\defbox{
+		\begin{restatable}{definition}{dqmld} \textbf{Degenerate quantum maximum likelihood decoding (DQMLD) for the surface code.}
+			\label{dqmld}
+			
+			The input to the computational problem (identical to that of the non-degenerate problem) is:
+			\begin{itemize}
+				\item A surface code instance, specified by the width $w$ and height $h$ of the grid of qubits over which the code is defined.
+				\item Syndromes ($+1$ or $-1$) for each of the $wh-1$ stabilizer generators.
+				\item A Pauli noise model, in the form of rational number Pauli error probabilities $p_x^{(j)}, p_y^{(j)}, p_z^{(j)}$ for each qubit $j$.
+			\end{itemize}
+			The output to the computational problem is a Pauli error $E$ over all of the $wh$ qubits such that:
+			\begin{itemize}
+				\item $E$ is consistent with the syndromes, meaning that $E$ commutes with all stabilizer generators that have a $+1$ measurement result and anticommutes with all stabilizer generators that have a $-1$ measurement result.
+				\item $E$ has maximum coset probability,
+				\begin{align*}
+					\sum_{E'\in E\mathcal S}\pr{E'},
+				\end{align*}
+				over all such Pauli errors consistent with the syndromes. Here $\mathcal S$ is the stabilizer group for the surface code on the $w\times h$ grid of qubits.
+			\end{itemize}
+		\end{restatable}
+	}
+
+	The problems we prove to be hard differ from the problems considered in prior work not in what is required of the outputs to the problems, but in what the inputs to the problems are. The problems considered in prior work have as their inputs a description of the stabilizers of the code being considered. Our results show that QMLD and DQMLD are hard even if one does not need to decode any arbitrary stabilizer code given as input, but rather one only needs to decode the surface code. Showing that a problem $A$ remains hard even when you only have to solve a subset of problem instances from $A$, rather than all problem instances from $A$, is a stronger result than showing that problem $A$ is hard. However, we cannot claim that our results are stronger than prior results, merely different (neither stronger nor weaker), since our results differ in that the problems we show to be hard have as their input a fine-grained description of the noise model, rather than having the noise model be fixed as prior work does.
+	
+	Prior work shows that certain quantum decoding problems are hard by giving reductions that embed a hard computational problem into a set of stabilizer generators and measurement results for those stabilizer generators (and not the noise model, because the noise model is fixed). Our work shows that different quantum decoding problems are hard by giving reductions that embed hard computational problems into a set of stabilizer measurement results and a noise model (not the stabilizer generators, because the stabilizer generators are fixed to those of the surface code).
+	
+	We also prove strong hardness of approximation results. Our hardness of approximation results are totally novel, as none of the prior work on the hardness of decoding stabilizer codes considers the hardness of approximate decoding.
 	
 \bibliographystyle{quantum}
 \bibliography{../bib/bib}{}
