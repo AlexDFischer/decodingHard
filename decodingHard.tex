@@ -512,7 +512,7 @@
 		
 		Another special case where QMLD can be solved exactly is low weight errors with depolarizing noise. With depolarizing noise, the maximum probability Pauli error is the minimum weight Pauli error. The Union-Find decoder\cite{unionFindDecoder} finds the maximum probability error for depolarizing noise when the error is known to have weight $\leq\frac{d-1}{2}$, where $d$ is the distance of the surface code instance being considered.
 		
-		Our reduction outputs noise models with explicitly non-independent $X$ and $Z$ noise. This means that the matching decoder\cite{topologicalQuantumMemory} and the matchgate-circuit-simulation-based decoder (\cite{BSV14} section V) are not known to exactly solve the QMLD or DQMLD problems for the problem instances by our reduction. Also, our reduction outputs noise models that are not depolarizing noise and syndromes such that errors consistent with those syndromes have weight $>\frac{d-1}{2}$. This means the Union-Find decoder\cite{unionFindDecoder} is not known to exactly solve the QMLD problem for the problem instances outputted by our reduction.
+		Our reduction outputs noise models with explicitly non-independent $X$ and $Z$ noise. This means that the matching decoder\cite{topologicalQuantumMemory} and the matchgate-circuit-simulation-based decoder (\cite{BSV14} section V) are not known to exactly solve the QMLD or DQMLD problems for the problem instances outputted by our reduction. Also, our reduction outputs noise models that are not depolarizing noise and syndromes such that errors consistent with those syndromes have weight $>\frac{d-1}{2}$. This means the Union-Find decoder\cite{unionFindDecoder} is not known to exactly solve the QMLD problem for the problem instances outputted by our reduction.
 
 \pagebreak
 \section{Reduction from SAT to quantum maximum likelihood decoding (QMLD)} \label{qmldHardSection}
@@ -523,9 +523,18 @@
 	
 	\begin{figure}
 		\centering\begin{tikzpicture}
+			\node[align=left,font=\small] at (0, 0) {input: \\ boolean \\ formula};
+			\draw[->] (0.9, 0) -- (1.9, 0);
 			
+			\draw[draw=black,line width=1pt,font=\small] (2.1, -0.8) rectangle ++(2.6,1.6);
+			\node[font=\small,align=left] at (3.4, 0) {SAT to QMLD \\ reduction};
+			
+			\draw[->] (4.9, 0) -- (5.9, 0);
+			\node[align=left,font=\small] at (7.5, 0) {decoding problem: \\ $\cdot$ surface code size\\$\cdot\,\,p_x^{(j)},p_y^{(j)},p_z^{(j)}$\\ $\cdot$ syndromes};
+			
+			\draw [->] (9.0, 0) -- (10.0, 0);
 		\end{tikzpicture}
-		\caption{The idea behind our reduction. \todo real caption, and explain in the text}
+		\caption{The idea behind our reduction. \todo finish figure, real caption, and explain in the text}
 		\label{reductionSequence}
 	\end{figure}
 	
