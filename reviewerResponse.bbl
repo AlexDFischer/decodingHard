@@ -1,0 +1,50 @@
+\begin{thebibliography}{1}
+
+\bibitem{multiPathSummationCriger2018}
+Ben Criger and Imran Ashraf.
+\newblock ``Multi-path summation for decoding 2d topological codes''.
+\newblock \href{https://dx.doi.org/10.22331/q-2018-10-19-102}{Quantum {\bf 2},
+  102}~(2018).
+\newblock  \href{http://arxiv.org/abs/1709.02154}{arXiv:1709.02154}.
+
+\bibitem{BSV14}
+Sergey Bravyi, Martin Suchara, and Alexander Vargo.
+\newblock ``Efficient algorithms for maximum likelihood decoding in the surface
+  code''.
+\newblock \href{https://dx.doi.org/10.1103/PhysRevA.90.032326}{Physical Review
+  A {\bf 90}, 032326}~(2014).
+\newblock  \href{http://arxiv.org/abs/1405.4883}{arXiv:1405.4883}.
+
+\bibitem{matchgateCircuits}
+Leslie~G Valiant.
+\newblock ``Quantum computers that can be simulated classically in polynomial
+  time''.
+\newblock In Proceedings of the thirty-third annual ACM symposium on Theory of
+  computing.
+\newblock \href{https://dx.doi.org/10.1145/380752.380785}{Pages 114--123}.
+\newblock ~(2001).
+
+\bibitem{matchgatesFermions}
+Barbara~M Terhal and David~P DiVincenzo.
+\newblock ``Classical simulation of noninteracting-fermion quantum circuits''.
+\newblock \href{https://dx.doi.org/10.1103/PhysRevA.65.032325}{Physical Review
+  A {\bf 65}, 032325}~(2002).
+\newblock
+  \href{http://arxiv.org/abs/quant-ph/0108010}{arXiv:quant-ph/0108010}.
+
+\bibitem{matchgatesMiyake}
+Richard Jozsa and Akimasa Miyake.
+\newblock ``Matchgates and classical simulation of quantum circuits''.
+\newblock \href{https://dx.doi.org/10.1098/rspa.2008.0189}{Proceedings of the
+  Royal Society A: Mathematical, Physical and Engineering Sciences {\bf 464},
+  3089--3106}~(2008).
+\newblock  \href{http://arxiv.org/abs/0804.4050}{arXiv:0804.4050}.
+
+\bibitem{npHardnessDecodingQuantumHsiehLeGall11}
+Min-Hsiu Hsieh and Fran{\c{c}}ois Le~Gall.
+\newblock ``Np-hardness of decoding quantum error-correction codes''.
+\newblock \href{https://dx.doi.org/10.1103/PhysRevA.83.052331}{Physical Review
+  A {\bf 83}, 052331}~(2011).
+\newblock  \href{http://arxiv.org/abs/1009.1319}{arXiv:1009.1319}.
+
+\end{thebibliography}
