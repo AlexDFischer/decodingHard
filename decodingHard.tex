@@ -376,7 +376,7 @@
 		
 		All of these hardness results are about worst-case hardness, not any type of average-case hardness. Therefore they have nothing to say about the fact that many surface code decoding algorithms tend to work well in practice; in particular, well enough to achieve fault tolerance. In order to achieve fault tolerance it is only required that decoders be correct with high probability for the problem instances that are likely to occur in practice; specifically, it is required that the probability that the decoding algorithm returns a correction operation that creates a logical error approaches zero as the code size increases. It is not required that decoders always return the right answer to the QMLD or DQMLD problem. Therefore, like all hardness results for practical problems of interest, the consequence of these results is merely to inform our search for surface code decoding algorithms: we need to search for heuristic algorithms that are often but not always correct, or search for special cases that we can solve exactly.
 		
-		
+		In the main text we state and prove all of our theorems with respect to the rotated surface code. In Appendix \ref{unrotatedAppendix}, we show that all of our results also hold for the standard, unrotated surface code.
 \section{Background}
 	\subsection{The surface code}
 		Here we review the surface code concepts necessary to understand our reductions. We do not provide a comprehensive introduction to the surface code; see \cite{surfaceCodeReviewFowler} for an excellent overview. We work exclusively with the rotated surface code variant\cite{bombin2007optimal}, because it makes some parts of our proofs easier to visualize. In Appendix \ref{unrotatedAppendix} we show that the same results hold for the standard, unrotated surface code.
@@ -447,6 +447,8 @@
 		\label{QMLDvsDQMLD}
 		In classical error correction, the decoding task is to find an error (ie, a set of bits that were flipped) that is consistent with the received corrupted codeword, then reverse that error by flipping those same bits. Additionally, we want to find such an error that has maximum probability of occurring, over all possible errors consistent with the received corrupted codeword. The analogous decoding strategy with quantum error correction is, given a set of syndromes and a noise model (\ie an algorithm to compute probabilities of errors), find the highest probability error $E$ consistent with those syndromes, then reverse that error by applying $E$ (since every Pauli is its own inverse). This decoding strategy is known as quantum maximum likelihood decoding (QMLD).
 		
+		\vspace{11pt}
+		
 		\defbox{
 			\begin{restatable}{definition}{qmld} \textbf{Quantum maximum likelihood decoding (QMLD) for the surface code.}
 				\label{qmld}
@@ -477,7 +479,7 @@
 		\end{align}
 		where $\pr{E'}$ is the probability of the Pauli error $E'$ occurring. \eqref{cosetProbability} is called the \textbf{coset probability}. The task of degenerate quantum maximum likelihood decoding (DQMLD) is to find an error $E$ that maximizes that coset probability $\pr{E\mathcal S}$.
 		
-		\pagebreak
+		\vspace{11pt}
 		
 		\defbox{
 			\begin{restatable}{definition}{dqmld} \textbf{Degenerate quantum maximum likelihood decoding (DQMLD) for the surface code.}
