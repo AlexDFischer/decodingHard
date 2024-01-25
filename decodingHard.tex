@@ -15,9 +15,10 @@
 %\usepackage{tgadventor}
 \usepackage[T1]{fontenc}
 \usepackage[title]{appendix} % make appendices have titles like "Appendix A"
-\usepackage{thmtools,thm-restate} % allow you to restate theorems, lemmas etc without renumbering them, with restatable environment
+\usepackage{thmtools,thm-restate} % allow you to restate theorems, lemmas etc without renumbering them, with restatable envinment
 \usepackage{doi} % links to doi
 \usepackage{cuted} % adds the strip environment that forces equations to take up 2 columns
+\usepackage{gensymb} % lets me use degree command
 
 \usepackage{amsthm} % theorems, lemmas, definitions etc
 \usepackage{mdframed} % lets me put a box around definitions (or other theorem environments)
@@ -374,6 +375,8 @@
 		In Section \ref{regNoiseSection}, we show that we maintain the hardness results of Theorem \ref{qmldHardTheorem} and Corollary \ref{qmldApproxHardCorollary} if we restrict all the error probabilities to be either 0, or some constant $p$, which we can choose to be any constant in $(0, 0.25]$. We also show that we maintain the hardness result of Theorem \ref{dqmldHardTheorem} if we restrict the error probabilities to be either 0, $\frac{1}{2}$, $\frac{1}{3}$, or $\frac{1}{4}$, although we lose the hardness of approximation result Corollary \ref{dqmldApproxHardCorollary} in this case.
 		
 		All of these hardness results are about worst-case hardness, not any type of average-case hardness. Therefore they have nothing to say about the fact that many surface code decoding algorithms tend to work well in practice; in particular, well enough to achieve fault tolerance. In order to achieve fault tolerance it is only required that decoders be correct with high probability for the problem instances that are likely to occur in practice; specifically, it is required that the probability that the decoding algorithm returns a correction operation that creates a logical error approaches zero as the code size increases. It is not required that decoders always return the right answer to the QMLD or DQMLD problem. Therefore, like all hardness results for practical problems of interest, the consequence of these results is merely to inform our search for surface code decoding algorithms: we need to search for heuristic algorithms that are often but not always correct, or search for special cases that we can solve exactly.
+		
+		
 \section{Background}
 	\subsection{The surface code}
 		Here we review the surface code concepts necessary to understand our reductions. We do not provide a comprehensive introduction to the surface code; see \cite{surfaceCodeReviewFowler} for an excellent overview. We work exclusively with the rotated surface code variant\cite{bombin2007optimal}, because it makes some parts of our proofs easier to visualize. In Appendix \ref{unrotatedAppendix} we show that the same results hold for the standard, unrotated surface code.
@@ -680,7 +683,7 @@
 			\item The noise model is such that the maximum probability error consistent with the given syndromes is always an error corresponding to a satisfying assignment of the variables of the boolean formula, if such an assignment exists.\label{propertyRigged}
 		\end{enumerate}
 	
-		This reduction means one could use an oracle for QMLD for the surface code to solve SAT in polynomial time by transforming the SAT instance into a QMLD problem instance, finding a maximum probability error for that instance, and outputting satisfiable/unsatisfiable depending on whether the error returned by the decoder corresponds to a satisfying or unsatisfying assignment of the formula. Therefore QMLD for the surface code decoding is NP hard. \figref{reductionSequence} shows how one could use an oracle for QMLD to solve SAT.
+		This reduction means one could use an oracle for QMLD for the surface code to solve SAT in polynomial time by transforming the SAT instance into a QMLD problem instance, finding a maximum probability error for that instance, and outputting satisfiable/unsatisfiable depending on whether the error returned by the decoder corresponds to a satisfying or unsatisfying assignment of the formula. Therefore QMLD for the surface code decoding is NP-hard. \figref{reductionSequence} shows how one could use an oracle for QMLD to solve SAT.
 		
 		Here we only concern ourselves with Turing reductions (\ie using an oracle for QMLD for the surface code to solve SAT in polynomial time), rather than many-one/Karp reductions (\ie transforming a SAT instance into decoding problem instance with the same yes/no answer). This is because QMLD is most naturally thought of as a function problem (outputting a Pauli error), rather than a yes/no decision problem. While one could formulate QMLD for the surface code as a yes/no decision problem\footnote{For example, the yes/no decision problem ``given a surface code instance, a noise model, and set of syndromes, does there exist a Pauli error consistent with the syndromes with probability $\geq p'$?'' is an NP-complete decision problem that is polynomial-time equivalent to the function problem of actually finding the maximum probability error, provided that there are some reasonable technical restrictions on the error probabilities.}, we choose to only think about the more natural function problem version of QMLD, for clarity.
 	
@@ -821,9 +824,9 @@
 				> & p^{\ell}.\label{riggedProbabilities}
 			\end{split}
 		\end{align}
-		And the probability of any error corresponding to an unsatisfying assignment of the circuit is at most $p^{\ell}$, since the lack of presence of an $X$ error at the top of the output wire causes a $p^{\ell}$ term to appear in the probability of such an error. Therefore, any satisfying assignment of the circuit will correspond to an error with higher probability than any error corresponding to an unsatisfying assignment of the circuit. Therefore a QMLD algorithm for the surface code will always find an error corresponding to a satisfying assignment of the circuit, if one exists. Since it is easy to determine whether an error corresponds to a satisfying or unsatisfying assignment of the circuit (by looking at the output wire), this means an oracle for QMLD for the surface code can be used to solve SAT in polynomial time, which establishes QMLD for the surface code as NP hard.
+		And the probability of any error corresponding to an unsatisfying assignment of the circuit is at most $p^{\ell}$, since the lack of presence of an $X$ error at the top of the output wire causes a $p^{\ell}$ term to appear in the probability of such an error. Therefore, any satisfying assignment of the circuit will correspond to an error with higher probability than any error corresponding to an unsatisfying assignment of the circuit. Therefore a QMLD algorithm for the surface code will always find an error corresponding to a satisfying assignment of the circuit, if one exists. Since it is easy to determine whether an error corresponds to a satisfying or unsatisfying assignment of the circuit (by looking at the output wire), this means an oracle for QMLD for the surface code can be used to solve SAT in polynomial time, which establishes QMLD for the surface code as NP-hard.
 		
-		This establishes what ingredients we need to construct to complete the reduction. We need gadgets for AND, OR, NOT, and FAN-OUT gates, and for the wire crossings above the FAN-OUT gates. Recall that OR gates can be constructed from AND gates and NOT gates, because $\orr(x,y)=\nott(\andd(\nott(x),\nott(y)))$, so really all we need is AND, NOT, and FAN-OUT gates, and wire crossings. The remainder of this section is constructing these gadgets and arguing how they can be stitched together in order to complete the proof that QMLD for the surface code is NP hard.
+		This establishes what ingredients we need to construct to complete the reduction. We need gadgets for AND, OR, NOT, and FAN-OUT gates, and for the wire crossings above the FAN-OUT gates. Recall that OR gates can be constructed from AND gates and NOT gates, because $\orr(x,y)=\nott(\andd(\nott(x),\nott(y)))$, so really all we need is AND, NOT, and FAN-OUT gates, and wire crossings. The remainder of this section is constructing these gadgets and arguing how they can be stitched together in order to complete the proof that QMLD for the surface code is NP-hard.
 		
 		Before we construct those gadgets, we construct 2 gadgets used as ingredients in the other gadgets. These are the ``convert to $Z$ ($X$) string'' and ``$X/Z$ wire crossing'' gadgets.
 	\subsection{Convert between $X/Z$ string gadgets}
@@ -1658,7 +1661,106 @@
 		\end{itemize}
 		This proves Lemma \ref{dqmldLemma}.
 \section{Equivalent results for the standard, unrotated surface code}\label{unrotatedAppendix}
-	\todo
+	In this paper we have worked with, and stated all of our results about, the rotated variant of the surface code\cite{bombin2007optimal}. Here we show that the same results hold in the standard, unrotated surface code.
+	
+	\begin{figure}
+		\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+		
+			%% draw boundary stabilizers
+			\foreach \x in {0,...,3} {
+				\filldraw[draw=black,fill=zStabColor] (-4+\x,\x) -- (-3+\x,\x) -- (-3+\x,\x+1) -- cycle;
+				\filldraw[draw=black,fill=zStabColor] (\x,-4+\x) -- (\x,-3+\x) -- (1+\x,-3+\x) -- cycle;
+				
+				\filldraw[draw=black,fill=xStabColor] (-4+\x,-\x) -- (-3+\x,-\x) -- (-3+\x,-\x-1) -- cycle;
+				\filldraw[draw=black,fill=xStabColor] (\x,4-\x) -- (\x,3-\x) -- (1+\x,3-\x) -- cycle;
+			}
+			
+			%% draw square stabilizers, and most of the qubits
+			\foreach \x in {-3,...,2} {
+				\pgfmathsetmacro{\startLoop}{\x < 0 ? -3 + (-\x-1) : -3 + \x};
+				\pgfmathsetmacro{\endLoop}{\x < 0 ? 2 - (-\x-1) : 2 - \x};
+				\foreach \y in {\startLoop,...,\endLoop} {
+					\pgfmathsetmacro\stabColor{iseven(\x+\y) ? "zStabColor" : "xStabColor"}
+					\draw[fill=\stabColor, draw=black] (\x, \y) rectangle ++(1,1);
+					\node at (\x,\y) [qubitStyle] {};
+				}
+			}
+			
+			%% draw the rest of the qubits
+			\foreach \x in {0,...,4} {
+				\node at (-4+\x, \x) [qubitStyle] {};
+				\node at (\x, -4+\x) [qubitStyle] {};
+			}
+			
+			\foreach \x in {0,...,3} {
+				\node at (\x, 3-\x) [qubitStyle] {};
+			}
+			
+			\foreach \x in {1,...,3} {
+				\node at (\x, 4-\x) [qubitStyle] {};
+			}
+		
+			%% X stabilizer
+			\draw[fill=xStabColor, draw=black] (5.5, -1.5) rectangle ++(1,1);
+			\foreach \x in {5.5, 6.5} \foreach \y in {-1.5, -.5} {
+				\node at (\x,\y) [qubitStyle] {};
+			}
+			\node at (9, -1) [labelStyle] {$= X$ stabilizer};
+			
+			
+			%% Z stabilizer
+			\draw[fill=zStabColor, draw=black] (5.5, .5) rectangle ++(1,1);
+			\foreach \x in {5.5, 6.5} \foreach \y in {.5, 1.5} {
+				\node at (\x,\y) [qubitStyle] {};
+			}
+			\node at (9, 1) [labelStyle] {$= Z$ stabilizer};
+		\end{tikzpicture}
+		\caption{The $5\times 5$ unrotated surface code. The rotated and unrotated surface code have boundaries whose angles differ by $45\degree$. The boundaries of the unrotated surface code have 3-qubit $X$ and $Z$ stabilizers, instead of 2-qubit stabilizers. Compare with \figref{surfaceCodeDef}. This formulation of the unrotated surface code is equivalent to the standard formulation involving qubits at the edges of a square lattice, $Z$-stabilizers at faces of the lattice, $X$-stabilizers at points of the lattice, and smooth and rough boundaries\cite{surfaceCodeBoundaryBravyiKitaev}.}\label{unrotatedSurfaceCode}
+	\end{figure}
+
+	The unrotated surface code differs in the location and composition of its boundaries. The rotated and unrotated surface codes have boundaries whose angles differ by $45\degree$. Additionally, the unrotated surface code's boundaries consist of 3-qubit $Z$ and $X$ stabilizers (at what are often called the smooth and rough boundaries, respectively), instead of 2-qubit $Z$ and $X$ stabilizers. See \figref{unrotatedSurfaceCode} and compare with \figref{surfaceCodeDef}.
+	
+	The rotated surface code is generally preferred in practice because its rate $\frac{k}{n}$ is higher than that of the unrotated surface code, by a factor of 2.
+	
+	We can embed the same noise model defined by our gadgets into the unrotated surface code; the only subtlety is that we need to route all of the $X$ and $Z$ strings to an appropriate boundary where they can run to the boundary without causing a $-1$ syndrome measurement at the endpoint of the string. The unrotated surface code still has these boundaries; see \figref{unrotatedStringRouting} to see how we can embed our noise models into the unrotated surface code and still route the $X$ and $Z$ strings to appropriate boundaries. This only increases the size of the reduction by a constant factor.
+	
+	\begin{figure}
+		\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+			\draw (10, 0) -- (0, 10) -- (-10, 0) -- (0, -10) -- (10, 0);
+			
+			\node [rotate=-45] at (5.5, 5.5) {boundary with 3-qubit $X$ stabilizers};
+			\node [rotate=45] at (-5.5, 5.5) {boundary with 3-qubit $Z$ stabilizers};
+			\node [rotate=-45] at (-5.5, -5.5) {boundary with 3-qubit $X$ stabilizers};
+			\node [rotate=45] at (5.5, -5.5) {boundary with 3-qubit $Z$ stabilizers};
+			
+			% original reduction
+			\node [align=center] at (-3, 2) {original \\ reduction};
+			\draw (-5, 0) rectangle ++(4,4);
+			
+			% X strings
+			\foreach \x in {-4.8,-4.6,...,-1.2} {
+				\draw (\x, 0) -- (\x, -10-\x);
+			}
+			
+			% Z strings
+			\foreach \y in {0.2,0.4,...,3.8} {
+				\draw (-5, \y) -- (-10+\y, \y);
+			}
+		
+			% top X string
+			\draw (-3, 4) -- (-3, 6) -- (2, 6) -- (2, 8);
+			
+			\node at (0.2, -12) {$X$ strings ending at bottom of original reduction};
+			\draw[->] (0.4, -11) -- (0.4, -7) -- (-1, -7);
+			
+			\node[align=left] at (-15, -0.4) {$Z$ strings ending at \\ left of original reduction};
+			\draw[->] (-12, -0.4) -- (-7, -0.4) -- (-7, 0);
+			
+			\node at (0.4, 12) {output wire of original reduction};
+			\draw[->] (0.4, 11.5) -- (0.4, 6.2);
+		\end{tikzpicture}
+		\caption{All of the $X$ and $Z$ strings that are routed to a boundary in the original reduction can be routed to an appropriate boundary in the unrotated surface code. The $X$ strings that end at the bottom boundary of the rotated surface code will end at the bottom-left boundary of the unrotated surface code. The $Z$ strings that end at the left boundary of the rotated surface code will end at the top-left boundary of the unrotated surface code. The output wire of the original reduction, which ends at the top boundary of the rotated surface code, will end at the top-right boundary of the unrotated surface code.}\label{unrotatedStringRouting}
+	\end{figure}
 
 \end{appendices}
 
