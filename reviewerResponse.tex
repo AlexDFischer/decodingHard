@@ -90,7 +90,13 @@
 	\end{minipage}
 	
 	\vspace{\baselineskip}
-	\todo reply to this
+	It seems that this reviewer has not understood the first part of Section 3 (before Section 3.1) where we explicitly define how all of the gadgets define a specific noise model. Every gadget given in the paper defines a noise model (collection of single-qubit Pauli channels, one for each qubit) for a subset of the qubits in the surface code patch, and stitching together all the gadgets (as we show in Figure 12) defines a noise model for the entire surface code patch.
+	
+	We explain how the gadgets in the figures define a noise model in the 2 paragraphs in Section 3 starting with ``Now we describe our notation for writing down noise models and errors\dots''. Additionally, Figure 4 has an example of such a noise model and how one would use that noise model to compute the probability of an error. As we state in that text and in that figure's caption, $p$ can be any constant in $(0, 0.25]$.
+	
+	We have made some minor modifications to those 2 paragraphs that explain our notation for writing down noise models, in an effort to make it more clear that the gadgets define noise models. We believe that that explanation should make it clear how the gadgets define noise models. If any part of that explanation is unclear, we would appreciate feedback on what parts of those 2 paragraphs are unclear.
+	
+	\todo make sure figure numbers are correct before sending in
 	
 	Now, we reply to the rest of referee \#1's feedback:
 	\begin{itemize}
@@ -134,7 +140,7 @@
 		\end{itemize}
 		\item The authors introduce the surface code that they consider in the article. Note that the one they use is the ``rotated planar surface code''. I think that this should be specified since other instances of surface codes such as the ``planar code'' or the ``XZZX'' codes are also valid planar codes. Even if sometimes the literature surface code refers to this code, I think that it is good to specify this.
 		\begin{itemize}
-			\item You are correct that we only considered the rotated planar surface code and that we should mention this. We now mention in our background section about the surface code (Section 2.1) that we work with the rotated surface code, and we added an appendix (Appendix C) that shows that the results also hold for the standard, unrotated surface code \todo actually add that appendix
+			\item You are correct that we only considered the rotated planar surface code and that we should mention this. We now mention in our background section about the surface code (Section 2.1) that we work with the rotated surface code, and we added an appendix (Appendix C) that shows that all of our results also hold for the standard, unrotated surface code.
 		\end{itemize}
 		\item ``the \textbf{joint} +1 eigenspace''. The usual terminology is \textbf{simultaneous}.
 		\begin{itemize}
@@ -148,13 +154,16 @@
 		\begin{itemize}
 			\item There is not a standard name for this class of noise models. As far as we can tell, the i.n.i.d. name was only used as recently as 2022; however this class of noise models has been considered since long before the i.n.i.d. name has been used. For example, \cite{multiPathSummationCriger2018} (section 5) considers this class of noise models.
 			
-			We feel that independent, non-identically distributed Pauli noise is not a good name for the class of noise models that we consider, because the name does not make it clear exactly what is independent. Are $X$ and $Z$ errors independent? (which is a case commonly considered in decoding algorithms research, a case for which there exist efficient algorithms). Or are errors on different qubits independent? (which is what that name is supposed to refer to). We use the term single-qubit, site-dependent Pauli noise to emphasize that we are not considering noise that is correlated between different qubits. I.e.~we are not considering multi-qubit Pauli channels where there can be any probability $p_{x_1,x_2}$ of error $X_1X_2$ on qubits 1 and 2, and likewise with other multi-qubit Paulis.
+			We feel that independent, non-identically distributed Pauli noise is not a good name for the class of noise models that we consider, because the name does not make it clear exactly what is independent. Are $X$ and $Z$ errors independent? (which is a case commonly considered in decoding algorithms research, a case for which there exist efficient algorithms). Or are errors on different qubits independent? (which is what that name is supposed to refer to). We use the term single-qubit, site-dependent Pauli noise to emphasize that we are not considering noise that is correlated between different qubits. I.e.~we are not considering multi-qubit Pauli channels where there can be any probability $p_{X_1,X_2}$ of error $X_1X_2$ on qubits 1 and 2, and likewise with other multi-qubit Paulis.
 		\end{itemize}
 		\item The first sentence of section 2.3. The authors say that in classical error correction the task is to find an error that is consistent with the received corrupted codeword. Note that this should be done maximizing the probability of such error.
 		\begin{itemize}
 			\item We have added some text at the beginning of section 2.3 to mention this fact.
 		\end{itemize}
-		\item I think it is good that the authors discuss the coset structure of QECs, but I found the way they did misses some important parts. The partition cosets as $E\mathcal S$, where somehow the ``syndrome'' part is missed from my point of view. The usual partition is ``$TLS$'', where $T$ refers to the pure or detectable part (syndrome), $L$ is the logical part (error) and $S$ is the stabilizer part. I would stick to such as it is more complete and has been discussed in the literature, see [17] and IEEE Access, vol. 9, pp. 89093-89119. Also they state that finding this equivalent class with maximum probability is a better strategy, which it is, a reference to why should be good. QMLD and DQMLD can be described as $\max_E P(E|s)$ and $\max_L P(L|s)$.		.
+		\item I think it is good that the authors discuss the coset structure of QECs, but I found the way they did misses some important parts. The partition cosets as $E\mathcal S$, where somehow the ``syndrome'' part is missed from my point of view. The usual partition is ``$TLS$'', where $T$ refers to the pure or detectable part (syndrome), $L$ is the logical part (error) and $S$ is the stabilizer part. I would stick to such as it is more complete and has been discussed in the literature, see [17] and IEEE Access, vol. 9, pp. 89093-89119. Also they state that finding this equivalent class with maximum probability is a better strategy, which it is, a reference to why should be good. QMLD and DQMLD can be described as $\max_E P(E|s)$ and $\max_L P(L|s)$.
+		\begin{itemize}
+			\item The ``syndrome'' part is not missed because we require that $E$ be consistent with the syndromes---it must commute with all stabilizer generators that have a $+1$ measurement result and anticommute with all stabilizer generators that have a $-1$ measurement result. This alternate decomposition of the error into $TLS$ is more complicated and not necessary in order to understand our results. Partitioning the cosets into $E\mathcal S$, where $E$ is an error consistent with the syndromes, is simpler and is sufficient explanation to understand our results.
+		\end{itemize}
 		\item What’s matchgate quantum circuit simulation?
 		\begin{itemize}
 			\item This is explained in the reference we cited at the end of that sentence, \cite{BSV14}. Section V in that paper shows how maximum likelihood decoding (degenerate quantum maximum likelihood decoding) in the surface code can be exactly solved when the noise model is independent $X$ and $Z$ noise. A key ingredient in the algorithm that solves the decoding problem in that special case is classical simulation of a certain type of ``quantum circuit'' called matchgate circuits. The circuits they simulate are not actually quantum circuits because they contain non-unitary gates, but the matchgate circuit simulation framework still allows these ``circuits'' to be classically simulated.
@@ -187,7 +196,7 @@
 		\end{itemize}
 		\item They come by to this in the conclusion saying that there are no hardness results for more realistic noise models. The i.n.i.d.~model seems to be sometimes more realistic than pure depolarizing as it takes into account the non-uniformities of the noise in quantum processors. Are the authors referring to ``more realistic'' to amplitude damping channels for example? Pauli channels are usually studied in QEC due to the fact that can be efficiently simulated in classical computers, but also because they arise from the Pauli twirl of general noise maps, implying that if codes correct Pauli channels, then they can correct the original map. I think that the problem here is that the word ``realistic'' is vague and should be specified.
 		\begin{itemize}
-			\item response \todo
+			\item What makes the noise models outputted by our reductions unrealistic is that many qubits end up having zero error probability. This is unrealistic. We have changed the text you refer to in Section 5 to state this and have removed some of the ambiguities you point out.
 		\end{itemize}
 		\item The authors state that there is no hardness results for depolarizing channel and surface codes. What does this mean here? In the present article the authors are discussing hardness results for general Pauli channels in which each of the qubits have different probabilities. The depolarizing channel is an specific case of this with $p_x^{(j)}=p_y^{(j)}=p_z^{(j)}$, $\forall j$. I do not understand what the authors are referring to here, maybe correlated depolarizing channels?
 		\begin{itemize}
@@ -195,7 +204,7 @@
 		\end{itemize}
 		\item As a suggestion I consider that studying the hardness of decoding for circuit-level noise could be relevant, especially when space-time like decoding using multiple measurement rounds is done.
 		\begin{itemize}
-			\item response \todo
+			\item Technically, hardness of decoding with circuit noise is automatically included with our results, since decoding with perfect syndrome measurements is equivalent to decoding with circuit noise where the error rate for the operations that implement stabilizer measurements is zero. We realize this is essentially a trivial statement. One could consider the hardness of decoding where the error rates for all operations are restricted to some minimum value; these are the kinds of results we briefly touch upon in Section 5 but largely leave as open problems.
 		\end{itemize}
 	\end{itemize}
 \section{Response to referee \#2's feedback}
