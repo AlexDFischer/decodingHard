@@ -1,0 +1,225 @@
+\begin{thebibliography}{10}
+
+\bibitem{surfaceCodeBoundaryBravyiKitaev}
+Sergey~B Bravyi and A~Yu Kitaev.
+\newblock ``Quantum codes on a lattice with boundary''~(1998).
+\newblock
+  \href{http://arxiv.org/abs/quant-ph/9811052}{arXiv:quant-ph/9811052}.
+
+\bibitem{ogorman2014surfaceCodeSilicon}
+Joe O’Gorman, Naomi~H Nickerson, Philipp Ross, John~JL Morton, and Simon~C
+  Benjamin.
+\newblock ``A silicon-based surface code quantum computer''.
+\newblock \href{https://dx.doi.org/10.1038/npjqi.2015.19}{npj Quantum
+  Information {\bf 2}, 1--14}~(2016).
+\newblock  \href{http://arxiv.org/abs/1406.5149}{arXiv:1406.5149}.
+
+\bibitem{hill2015surfaceCodeSilicon}
+Charles~D Hill, Eldad Peretz, Samuel~J Hile, Matthew~G House, Martin Fuechsle,
+  Sven Rogge, Michelle~Y Simmons, and Lloyd~CL Hollenberg.
+\newblock ``A surface code quantum computer in silicon''.
+\newblock \href{https://dx.doi.org/10.1126/sciadv.1500707}{Science advances
+  {\bf 1}, e1500707}~(2015).
+
+\bibitem{gambetta2015surfaceCodeSuperconducting}
+Jay~M Gambetta, Jerry~M Chow, and Matthias Steffen.
+\newblock ``Building logical qubits in a superconducting quantum computing
+  system''.
+\newblock \href{https://dx.doi.org/10.1038/s41534-016-0004-0}{npj quantum
+  information {\bf 3}, 2}~(2017).
+\newblock  \href{http://arxiv.org/abs/1510.04375}{arXiv:1510.04375}.
+
+\bibitem{firstSurfaceCodeExperiment21}
+Sebastian Krinner, Nathan Lacroix, Ants Remm, Agustin Di~Paolo, Elie Genois,
+  Catherine Leroux, Christoph Hellings, Stefania Lazar, Francois Swiadek,
+  Johannes Herrmann, et~al.
+\newblock ``Realizing repeated quantum error correction in a distance-three
+  surface code''.
+\newblock \href{https://dx.doi.org/10.1038/s41586-022-04566-8}{Nature {\bf
+  605}, 669--674}~(2022).
+\newblock  \href{http://arxiv.org/abs/2112.03708}{arXiv:2112.03708}.
+
+\bibitem{ZuchongzhiSurfaceCodeExperiment21}
+Youwei Zhao, Yangsen Ye, He-Liang Huang, Yiming Zhang, Dachao Wu, Huijie Guan,
+  Qingling Zhu, Zuolin Wei, Tan He, Sirui Cao, et~al.
+\newblock ``Realization of an error-correcting surface code with
+  superconducting qubits''.
+\newblock \href{https://dx.doi.org/10.1103/PhysRevLett.129.030501}{Physical
+  Review Letters {\bf 129}, 030501}~(2022).
+\newblock  \href{http://arxiv.org/abs/2112.13505}{arXiv:2112.13505}.
+
+\bibitem{Google2022suppressing}
+{Google Quantum AI}.
+\newblock ``Suppressing quantum errors by scaling a surface code logical
+  qubit''.
+\newblock \href{https://dx.doi.org/10.1038/s41586-022-05434-1}{Nature {\bf
+  614}, 676--681}~(2023).
+\newblock  \href{http://arxiv.org/abs/2207.06431}{arXiv:2207.06431}.
+
+\bibitem{gidney2021factor}
+Craig Gidney and Martin Eker{\aa}.
+\newblock ``How to factor 2048 bit rsa integers in 8 hours using 20 million
+  noisy qubits''.
+\newblock \href{https://dx.doi.org/10.22331/q-2021-04-15-433}{Quantum {\bf 5},
+  433}~(2021).
+\newblock  \href{http://arxiv.org/abs/1905.09749}{arXiv:1905.09749}.
+
+\bibitem{surfaceCodeReviewFowler}
+Austin~G Fowler, Matteo Mariantoni, John~M Martinis, and Andrew~N Cleland.
+\newblock ``Surface codes: Towards practical large-scale quantum computation''.
+\newblock \href{https://dx.doi.org/10.1103/PhysRevA.86.032324}{Physical Review
+  A {\bf 86}, 032324}~(2012).
+\newblock  \href{http://arxiv.org/abs/1208.0928}{arXiv:1208.0928}.
+
+\bibitem{topologicalQuantumMemory}
+Eric Dennis, Alexei Kitaev, Andrew Landahl, and John Preskill.
+\newblock ``Topological quantum memory''.
+\newblock \href{https://dx.doi.org/10.1063/1.1499754}{Journal of Mathematical
+  Physics {\bf 43}, 4452--4505}~(2002).
+\newblock
+  \href{http://arxiv.org/abs/quant-ph/0110143}{arXiv:quant-ph/0110143}.
+
+\bibitem{BSV14}
+Sergey Bravyi, Martin Suchara, and Alexander Vargo.
+\newblock ``Efficient algorithms for maximum likelihood decoding in the surface
+  code''.
+\newblock \href{https://dx.doi.org/10.1103/PhysRevA.90.032326}{Physical Review
+  A {\bf 90}, 032326}~(2014).
+\newblock  \href{http://arxiv.org/abs/1405.4883}{arXiv:1405.4883}.
+
+\bibitem{surfaceCodeDecodersReview23}
+Antonio deMarti iOlius, Patricio Fuentes, Román Orús, Pedro~M. Crespo, and
+  Josu~Etxezarreta Martinez.
+\newblock ``Decoding algorithms for surface codes''~(2023).
+\newblock  \href{http://arxiv.org/abs/2307.14989}{arXiv:2307.14989}.
+
+\bibitem{npHardnessDecodingQuantumHsiehLeGall11}
+Min-Hsiu Hsieh and Fran{\c{c}}ois Le~Gall.
+\newblock ``Np-hardness of decoding quantum error-correction codes''.
+\newblock \href{https://dx.doi.org/10.1103/PhysRevA.83.052331}{Physical Review
+  A {\bf 83}, 052331}~(2011).
+\newblock  \href{http://arxiv.org/abs/1009.1319}{arXiv:1009.1319}.
+
+\bibitem{classicalDecodingHard78}
+Elwyn Berlekamp, Robert McEliece, and Henk Van~Tilborg.
+\newblock ``On the inherent intractability of certain coding problems
+  (corresp.)''.
+\newblock \href{https://dx.doi.org/10.1109/TIT.1978.1055873}{IEEE Transactions
+  on Information Theory {\bf 24}, 384--386}~(1978).
+
+\bibitem{hardnessDecodingDepolarizingKuoLu12}
+Kao-Yueh Kuo and Chung-Chin Lu.
+\newblock ``On the hardness of decoding quantum stabilizer codes under the
+  depolarizing channel''.
+\newblock In 2012 International Symposium on Information Theory and its
+  Applications.
+\newblock Pages 208--211.
+\newblock IEEE~(2012).
+\newblock  \href{http://arxiv.org/abs/1306.5173}{arXiv:1306.5173}.
+
+\bibitem{hardnessDecodingDepolarizingKuoLu20}
+Kao-Yueh Kuo and Chung-Chin Lu.
+\newblock ``On the hardnesses of several quantum decoding problems''.
+\newblock \href{https://dx.doi.org/10.1007/s11128-020-02622-8}{Quantum
+  Information Processing {\bf 19}, 1--17}~(2020).
+\newblock  \href{http://arxiv.org/abs/1306.5173}{arXiv:1306.5173}.
+
+\bibitem{hardnessStabilizerCodesIyerPoulin15}
+Pavithran Iyer and David Poulin.
+\newblock ``Hardness of decoding quantum stabilizer codes''.
+\newblock \href{https://dx.doi.org/10.1109/TIT.2015.2422294}{IEEE Transactions
+  on Information Theory {\bf 61}, 5209--5223}~(2015).
+\newblock  \href{http://arxiv.org/abs/1310.3235}{arXiv:1310.3235}.
+
+\bibitem{inidNoiseSurfaceCode}
+Antonio~deMarti iOlius, Josu~Etxezarreta Martinez, Patricio Fuentes, Pedro~M.
+  Crespo, and Javier Garcia-Frias.
+\newblock ``Performance of surface codes in realistic quantum hardware''.
+\newblock \href{https://dx.doi.org/10.1103/PhysRevA.106.062428}{Phys. Rev. A
+  {\bf 106}, 062428}~(2022).
+\newblock  \href{http://arxiv.org/abs/2203.15695}{arXiv:2203.15695}.
+
+\bibitem{ninidNoiseSurfaceCode}
+Konstantin Tiurev, Peter-Jan H.~S. Derks, Joschka Roffe, Jens Eisert, and
+  Jan-Michael Reiner.
+\newblock ``Correcting non-independent and non-identically distributed errors
+  with surface codes''.
+\newblock \href{https://dx.doi.org/10.22331/q-2023-09-26-1123}{{Quantum} {\bf
+  7}, 1123}~(2023).
+\newblock  \href{http://arxiv.org/abs/2208.02191}{arXiv:2208.02191}.
+
+\bibitem{JerrumSinclair93IsingApproximation}
+Mark Jerrum and Alistair Sinclair.
+\newblock ``Polynomial-time approximation algorithms for the ising model''.
+\newblock \href{https://dx.doi.org/10.1137/0222066}{SIAM Journal on computing
+  {\bf 22}, 1087--1116}~(1993).
+
+\bibitem{topologicalCodesDepolarizationResilience}
+H{\'e}ctor Bombin, Ruben~S Andrist, Masayuki Ohzeki, Helmut~G Katzgraber, and
+  Miguel~A Martin-Delgado.
+\newblock ``Strong resilience of topological codes to depolarization''.
+\newblock \href{https://dx.doi.org/10.1103/PhysRevX.2.021004}{Physical Review X
+  {\bf 2}, 021004}~(2012).
+\newblock  \href{http://arxiv.org/abs/1202.1852}{arXiv:1202.1852}.
+
+\bibitem{ChubbFlammiaStatMechSurfaceCode}
+Christopher~T Chubb and Steven~T Flammia.
+\newblock ``Statistical mechanical models for quantum codes with correlated
+  noise''.
+\newblock \href{https://dx.doi.org/10.4171/AIHPD/105}{Annales de l’Institut
+  Henri Poincar{\'e} D {\bf 8}, 269--321}~(2021).
+\newblock  \href{http://arxiv.org/abs/1809.10704}{arXiv:1809.10704}.
+
+\bibitem{bombin2007optimal}
+H{\'e}ctor Bomb{\'\i}n and Miguel~A Martin-Delgado.
+\newblock ``Optimal resources for topological two-dimensional stabilizer codes:
+  Comparative study''.
+\newblock \href{https://dx.doi.org/10.1103/PhysRevA.76.012305}{Physical Review
+  A {\bf 76}, 012305}~(2007).
+\newblock
+  \href{http://arxiv.org/abs/quant-ph/0703272}{arXiv:quant-ph/0703272}.
+
+\bibitem{unionFindDecoder}
+Nicolas Delfosse and Naomi~H Nickerson.
+\newblock ``Almost-linear time decoding algorithm for topological codes''.
+\newblock \href{https://dx.doi.org/10.22331/q-2021-12-02-595}{Quantum {\bf 5},
+  595}~(2021).
+\newblock  \href{http://arxiv.org/abs/1709.06218}{arXiv:1709.06218}.
+
+\bibitem{cook71complexityTheoremProvingProcedures}
+Stephen~A. Cook.
+\newblock ``The complexity of theorem-proving procedures''.
+\newblock In Proceedings of the Third Annual ACM Symposium on Theory of
+  Computing.
+\newblock \href{https://dx.doi.org/10.1145/800157.805047}{Page 151–158}.
+\newblock STOC '71New York, NY, USA~(1971). Association for Computing
+  Machinery.
+
+\bibitem{valiant1979permanent}
+Leslie~G Valiant.
+\newblock ``The complexity of computing the permanent''.
+\newblock \href{https://dx.doi.org/10.1016/0304-3975(79)90044-6}{Theoretical
+  computer science {\bf 8}, 189--201}~(1979).
+
+\bibitem{hardApproxCounting}
+Dan Roth.
+\newblock ``On the hardness of approximate reasoning''.
+\newblock \href{https://dx.doi.org/10.1016/0004-3702(94)00092-1}{Artificial
+  Intelligence {\bf 82}, 273--302}~(1996).
+
+\bibitem{AroraBarak}
+Sanjeev Arora and Boaz Barak.
+\newblock ``Computational complexity: a modern approach''.
+\newblock \href{https://dx.doi.org/10.1017/CBO9780511804090}{Cambridge
+  University Press}. ~(2009).
+
+\bibitem{fragileBoundariesSurfaceCodeBeliefMatching}
+Oscar Higgott, Thomas~C. Bohdanowicz, Aleksander Kubica, Steven~T. Flammia, and
+  Earl~T. Campbell.
+\newblock ``Improved decoding of circuit noise and fragile boundaries of
+  tailored surface codes''.
+\newblock \href{https://dx.doi.org/10.1103/PhysRevX.13.031007}{Phys. Rev. X
+  {\bf 13}, 031007}~(2023).
+\newblock  \href{http://arxiv.org/abs/2203.04948}{arXiv:2203.04948}.
+
+\end{thebibliography}
