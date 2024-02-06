@@ -81,19 +81,15 @@
 \tableofcontents
 
 \section{Executive summary}
-	The referees have provided valuable feedback that we have used to improve our paper. Most of the feedback is about minor terminology issues or making certain explanations clearer. Most of the changes in the revised version of our paper are addressing that feedback: changing to more standard terminology and making all explanations as clear as possible.
+	The referees have provided valuable feedback that we have used to improve our paper. Most of the feedback is about minor terminology issues or making certain explanations clearer. Most of the changes in the revised version of our paper are addressing that feedback: changing to more standard terminology and making all explanations as clear as possible. Additionally, we have included some minor new results in Appendices C and D, although the main results of our paper are unchanged.
 	
-	Additionally, we have also added some minor new results in response to referee feedback. Referee 1 correctly points out that we only considered the rotated surface code. In response to this feedback, we have added a short appendix (Appendix C) that shows that all of our results also hold for the standard, unrotated surface code. Referee 2 compares our work to prior results on the hardness of decoding stabilizer codes. In response to this comparison, we have emphasized the differences between our results and prior results, and also added some results that show that our decoding problems are \emph{complete} for NP and \#P, not just hard for those complexity classes. This is because prior work does show comparable completeness results, not just hardness results, so we felt it would be useful to add similar completeness result to our work as well. We also added these results because others have asked us whether our hardness results can also become completeness results. These results appear in Appendix D. We included these extra results in an appendix, rather than the main text, because they require reformulating the decoding problems as decision problems rather than function problems, which is somewhat unintuitive and would be distracting in the main text.
+	Referee 1's feedback was mainly about explanations that could be made clearer and some nonstandard terminology choices we made. We have made all of the explanations that they had issues with clearer, and we switched to more standard terminology at their suggestions. Referee 1, and other future readers, will appreciate these changes that make our paper easier to understand.
 	
-	Referee 1's main concern is not understanding where the specific qubit noise comes in and the role of the probability $p$. It appears that this concern comes from not understanding some key material in Section 3 that explains our notation for writing down specific noise models and the role of the probability $p$. We have explicitly stated the part of our paper that explains referee 1's main concern, and made some minor modifications to this part of the paper to make it clearer.
-	
-	Referee 1's other feedback items are valuable feedback, and we have taken them into account. The main changes we have made in response to referee 1's feedback are terminology changes to be consistent with existing terminology. In particular, we changed our terminology to say quantum maximum likelihood decoding (QMLD) instead of maximum probability error (MPE) decoding, and degenerate quantum maximum likelihood decoding (DQMLD) instead of maximum likelihood (ML) decoding, at referee 1's suggestion. We also say independent non-identically distributed (i.n.i.d.) Pauli noise, instead of single-qubit site-dependent Pauli noise, at referee 1's suggestion. Referee 1's other feedback items were mainly about other minor terminology issues or explanations that could be made clearer, and we have addressed all of those feedback items. This should make the paper easier to understand.
-
-	It appears that referee 2 did not fully understand the differences between our results and prior results on hardness of decoding stabilizer codes. In this response file, we have explained in explicit detail the differences between our results and those prior results, in order to make it clear that our results are neither stronger nor weaker versions of those prior results, but rather they are different. It is worth noting that our hardness of approximation results are totally novel and unrelated to any prior results on hardness of decoding stabilizer codes. We have further emphasized in the introduction of our paper these differences between our results and prior results, to make sure that readers will not have the same confusion.
+	Referee 2 seems to not fully appreciate the differences between our results and prior work on hardness of decoding stabilizer codes. Here we explicitly state the differences between our results and those of prior work. This shows that our results are neither a stronger nor weaker version of those prior results; they are different. We have added some of this explanation into the introduction so that other readers should not have this confusion.
 	
 	Below, we individually respond to every item of the referees' feedback and state the changes we have made in response to that feedback item. We have also included a \texttt{latexdiff} file that highlights all the differences between the previously submitted version and the revised version. This file is \texttt{diff.pdf}.
 	
-\section{Response to referee 1's feedback}
+\section{Responses to referee 1's feedback}
 	First, we reply to referee 1's main concern:
 	\vspace{\baselineskip}
 	
@@ -217,7 +213,7 @@
 			\item Technically, hardness of decoding with circuit noise is automatically included with our results, since decoding with perfect syndrome measurements is equivalent to decoding with circuit noise where the error rate for the operations that implement stabilizer measurements is zero. We realize this is essentially a trivial statement. One could consider the hardness of decoding where the error rates for all operations are restricted to some minimum value; these are the kinds of results we briefly touch upon in Section 5 but largely leave as open problems.
 		\end{itemize}
 	\end{itemize}
-\section{Response to referee 2's feedback}
+\section{Responses to referee 2's feedback}
 	Referee 2 makes a comment that leads us to believe they do not completely understand the difference between our results and the prior results on the hardness of decoding stabilizer codes. They state,
 	\vspace{\baselineskip}
 	
@@ -380,6 +376,24 @@
 	Prior work shows that certain quantum decoding problems are hard by giving reductions that embed a hard computational problem into a set of stabilizer generators and measurement results for those stabilizer generators (and not the noise model, because the noise model is fixed). Our work shows that different quantum decoding problems are hard by giving reductions that embed hard computational problems into a set of stabilizer measurement results and a noise model (not the stabilizer generators, because the stabilizer generators are fixed to those of the surface code).
 	
 	We also prove strong hardness of approximation results. Our hardness of approximation results are totally novel, as none of the prior work on the hardness of decoding stabilizer codes considers the hardness of approximate decoding.
+	
+\section{Summary of changes}
+	We have improved the explanations of some aspects of our paper, and switched to more standard terminology, in response to the referees' feedback. We have also added some minor new results (in Appendices C and D) in response to some points raised by the referees, although the main results of our paper are unchanged.
+	
+	In response to referee 1's point that we only considered the rotated surface code in our work, we added Appendix C, which shows that all of our results also hold for the standard, unrotated surface code. This short appendix increases the generality of our results.
+	
+	In response to referee 2's comparison of our work to prior work on the hardness of decoding stabilizer codes, we added Appendix D, which shows that QMLD and DQMLD become \emph{complete} for their respective complexity classes, not merely hard, when they are reformulated as decision problems. This is because prior work on the hardness of decoding stabilizer codes also shows analogous completeness results, not just hardness results. We put these new results in an appendix, rather than the main text, because they require reformulating the decoding problems as decision problems rather than function problems, which is somewhat unintuitive and would be distracting in the main text.
+	
+	Those two appendices are all of the new results in the new version of the paper; all other changes are improvements to explanations or terminology. The most significant improvement to an explanation in our paper is that we added a new figure, Figure 2, that overviews the steps in the Turing reduction from SAT to QMLD, and we referenced the steps shown in this figure when giving parts of the Turing reduction in the text.
+	
+	The most significant terminology changes are:
+	\begin{itemize}
+		\item We switched from saying maximum probability error (MPE) decoding and maximum likelihood (ML) decoding to quantum maximum likelihood decoding (QMLD) and degenerate quantum maximum likelihood decoding (DQMLD). This terminology is more standard and should be more widely understood.
+		\item We switched from calling our class of noise models ``single-qubit site-dependent Pauli noise'' to ``independent non-identically distributed (i.n.i.d.) Pauli noise''. What we previously called single-qubit site-dependent Pauli noise already had a name in the literature: i.n.i.d.~Pauli noise.
+	\end{itemize}
+	Both of these terminology changes are in response to referee 1's feedback that we were using nonstandard terminology to describe concepts that already had an established name.
+
+	The other changes we made are more minor improvements to explanations and terminology. These minor changes are mainly in response to specific feedback items from referee 1. These minor changes are listed in the responses to referee 1's feedback items above. Additionally, all of the changes are labeled in the \texttt{latexdiff} file we have included, \texttt{diff.pdf}.
 	
 \bibliographystyle{quantum}
 \bibliography{../bib/bib}{}
