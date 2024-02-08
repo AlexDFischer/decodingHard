@@ -530,52 +530,6 @@
 	
 	\defbox{\qmld*}
 	
-	\begin{figure}
-		\centering\begin{tikzpicture}
-			\node[align=left,font=\small] at (0.2, 0) {input: \\ boolean \\ formula};
-			
-			\draw[->] (1.1, 0) -- (1.9, 0);
-			
-			\draw[draw=black,line width=1pt,font=\small] (2.1, -0.8) rectangle ++(2.6,1.6);
-			\node[font=\small,align=left] at (3.4, 0) {SAT to QMLD \\ reduction};
-			\node[font=\small,align=left] at (3.4, 1.1) {(a)};
-			
-			\draw[->] (4.9, 0) -- (5.7, 0);
-			
-			\node[align=left,font=\small] at (7.3, 0) {decoding problem: \\ $\cdot$ surface code size\\$\cdot\,\,p_X^{(j)},p_Y^{(j)},p_Z^{(j)}$\\ $\cdot$ syndromes};
-			
-			
-			\draw [->] (8.8, 0) -- (9.6, 0);
-			
-			\draw[draw=black,line width=1pt,font=\small] (9.8, -0.8) rectangle ++(2.6,1.6);
-			\node[font=\small,align=left] at (11.1, 0) {hypothetical \\ QMLD \\ algorithm};
-			\node[font=\small,align=left] at (11.1, 1.1) {(b)};
-			
-			\draw (11.1, -1.0) -- (11.1, -1.5) -- (2.1, -1.5) -- (2.1, -3.0);
-			\draw [->] (2.1, -3.0) -- (3.1, -3.0);
-			
-			\node[align=left,font=\small] at (4.4, -3.0) {Pauli error $E$};
-			
-			\draw [->] (5.7, -3.0) -- (6.7, -3.0);
-			
-			\draw[draw=black,line width=1pt,font=\small] (6.9, -3.8) rectangle ++(2.6,1.6);
-			\node[font=\small,align=left] at (8.2, -3.0) {algorithm that \\ examines $E$};
-			\node[font=\small,align=left] at (9.8, -3.0) {(c)};
-			
-			\draw [->] (8.2, -4.0) -- (8.2, -5.0);
-			
-			\node[font=\small,align=center] at (8.2, -5.5) {output: \\ satisfiable/unsatisfiable};
-			
-			% box aroud the whole thing
-			\draw (8.3, -4.5) -- (13.0, -4.5) -- (13.0, 1.9) -- (1.5, 1.9) -- (1.5, 0.1);
-			\draw (1.5, -0.1) -- (1.5, -4.5) -- (8.1, -4.5);
-			\node[font=\small,align=left] at (11.1, -4.8) {(d)};
-			
-		\end{tikzpicture}
-		\caption{The idea behind our reduction from SAT to QMLD. In Section \ref{qmldHardSection} we give a polynomial-time algorithm that converts a boolean formula to a QMLD problem (surface code size, list of error probabilities, and syndromes); this is (a). A hypothetical algorithm that exactly solves QMLD would produce an error $E$ when given that QMLD problem as its input; this hypothetical algorithm is (b). Given that error $E$, one can determine in polynomial time whether the original boolean formula is satisfiable; the algorithm that does this is (c) and is also described in Section 3. This means that the existence of an algorithm that exactly solves QMLD in polynomial time implies the existence of an algorithm that solves SAT in polynomial time; this algorithm is (d). This establishes QMLD as NP-hard, via Turing reductions.}
-		\label{reductionSequence}
-	\end{figure}
-	
 	We reduce directly from SAT. Before we give the reduction from SAT to QMLD for the surface code, we review some facts about SAT and explain our graphical notation for writing down noise models.
 	
 	SAT (boolean formula satisfiability) is the problem of determining whether a boolean formula made of AND, OR, and NOT gates has an assignment of true/false values to the variables that makes the formula output true. For example, the boolean formula $(x_1\vee x_2)\wedge(\bar x_2\vee x_3)\wedge(\bar x_1\vee \bar x_3)$\footnote{Recall $\wedge=\andd$, $\vee=\orr$, $\bar x=\nott(x)$.} is satisfiable because one can assign the input variables the values $x_1=\true$, $x_2=\false$, $x_3=\false$. SAT is the canonical NP-complete problem\cite{cook71complexityTheoremProvingProcedures}. This means that all problems in the class NP can be efficiently transformed into a SAT problem, and thus an efficient algorithm for SAT implies efficient algorithms for every problem in NP.
@@ -678,18 +632,69 @@
 	
 	\subsection{Overview of the reduction}
 		\label{overviewReductionSection}
-		Our reduction is a polynomial time algorithm that takes as input a SAT instance with $n$ variables, and outputs a QMLD problem (surface code size, noise model, and set of syndromes) with the following properties:
+		
+		\begin{figure}
+			\centering\begin{tikzpicture}
+				\node[align=left,font=\small] at (0.2, 0) {input: \\ boolean \\ formula};
+				
+				\draw[->] (1.1, 0) -- (1.9, 0);
+				
+				\draw[draw=black,line width=1pt,font=\small] (2.1, -0.8) rectangle ++(2.6,1.6);
+				\node[font=\small,align=left] at (3.4, 0) {SAT to QMLD \\ conversion};
+				\node[font=\small,align=left] at (3.4, 1.1) {(a)};
+				
+				\draw[->] (4.9, 0) -- (5.7, 0);
+				
+				\node[align=left,font=\small] at (7.3, 0) {QMLD problem \\ instance: \\ $\cdot$ surface code size\\$\cdot\,\,p_X^{(j)},p_Y^{(j)},p_Z^{(j)}$\\ $\cdot$ syndromes};
+				
+				
+				\draw [->] (8.8, 0) -- (9.6, 0);
+				
+				\draw[draw=black,line width=1pt,font=\small] (9.8, -0.8) rectangle ++(2.6,1.6);
+				\node[font=\small,align=left] at (11.1, 0) {QMLD \\ oracle};
+				\node[font=\small,align=left] at (11.1, 1.1) {(b)};
+				
+				\draw (11.1, -1.0) -- (11.1, -1.5) -- (2.1, -1.5) -- (2.1, -3.0);
+				\draw [->] (2.1, -3.0) -- (3.1, -3.0);
+				
+				\node[align=left,font=\small] at (4.4, -3.0) {Pauli error $E$ \\ (requirements \\ in Def.~\ref{qmld})};
+				
+				\draw [->] (5.8, -3.0) -- (6.7, -3.0);
+				
+				\draw[draw=black,line width=1pt,font=\small] (6.9, -3.8) rectangle ++(2.6,1.6);
+				\node[font=\small,align=left] at (8.2, -3.0) {algorithm that \\ examines $E$};
+				\node[font=\small,align=left] at (9.8, -3.0) {(c)};
+				
+				\draw [->] (8.2, -4.0) -- (8.2, -5.0);
+				
+				\node[font=\small,align=center] at (8.2, -5.5) {output: \\ satisfiable/unsatisfiable};
+				
+				% box aroud the whole thing
+				\draw (8.3, -4.5) -- (13.0, -4.5) -- (13.0, 1.9) -- (1.5, 1.9) -- (1.5, 0.1);
+				\draw (1.5, -0.1) -- (1.5, -4.5) -- (8.1, -4.5);
+				\node[font=\small,align=left] at (11.1, -4.8) {(d)};
+				
+			\end{tikzpicture}
+			\caption{Diagram of our Turing reduction from SAT to QMLD. In Section \ref{qmldHardSection} we give a polynomial-time algorithm that converts a boolean formula to a QMLD problem instance (surface code size, list of error probabilities, and syndromes); this algorithm is (a). A hypothetical algorithm that exactly solves QMLD would produce a Pauli error $E$ when given that QMLD problem as its input; this hypothetical algorithm is (b), the QMLD oracle. Given that error $E$, one can determine in polynomial time whether the original boolean formula is satisfiable; the algorithm that does this is (c) and is also described in Section 3. This means that the existence of an algorithm that exactly solves QMLD in polynomial time implies the existence of an algorithm that solves SAT in polynomial time; this algorithm is (d). This establishes QMLD as NP-hard, via a Turing reduction.}
+			\label{reductionSequence}
+		\end{figure}
+		
+		Our reduction is a Turing reduction that uses a QMLD oracle to solve SAT in polynomial time. There are two parts to our Turing reduction. The first part is a polynomial-time algorithm that takes as input a SAT instance with $n$ variables, and outputs a QMLD problem instance (surface code size, noise model, and set of syndromes) with the following properties:
 		\begin{enumerate}
 			\item There are exactly $2^n$ Pauli errors with nonzero probability consistent with the given syndromes: one for each setting of the $n$ variables of the boolean formula.\label{propertyErrorsAssignments}
 			\item For any Pauli error with nonzero probability consistent with the given syndromes, it is easy (\ie can be done in polynomial time) to tell whether that error corresponds to a satisfying or unsatisfying assignment of the variables of the boolean formula.\label{propertyTellSatisfying}
 			\item The noise model is such that the maximum probability error consistent with the given syndromes is always an error corresponding to a satisfying assignment of the variables of the boolean formula, if such an assignment exists.\label{propertyRigged}
 		\end{enumerate}
 	
-		This reduction means one could use an oracle for QMLD for the surface code to solve SAT in polynomial time by transforming the SAT instance into a QMLD problem instance, finding a maximum probability error for that instance, and outputting satisfiable/unsatisfiable depending on whether the error returned by the decoder corresponds to a satisfying or unsatisfying assignment of the formula. Therefore QMLD for the surface code decoding is NP-hard. \figref{reductionSequence} shows how one could use an oracle for QMLD to solve SAT.
+		The second part of our Turing reduction is the algorithm referenced in property \ref{propertyTellSatisfying} above: it is the polynomial-time algorithm that takes as input the Pauli error $E$ that is the answer to the QMLD problem, and outputs satisfiable or unsatisfiable. \figref{reductionSequence} gives a diagrammatic overview of the steps in our Turing reduction; there box (a) is the first part of our reduction (conversion from boolean formula to QMLD problem instance) and box (c) is the second part of our reduction (algorithm that takes Pauli error $E$ as input and outputs satisfiable/unsatisfiable).
+	
+		Composing the first part of our reduction (conversion from boolean formula to QMLD problem instance, box (a) in \figref{reductionSequence}) with an oracle for QMLD (box (b) in \figref{reductionSequence}) then with the algorithm that examines the Pauli error $E$ (box (c) in \figref{reductionSequence}) gives a polynomial-time algorithm that solves SAT; this composition is our Turing reduction from SAT to QMLD. \figref{reductionSequence} shows box (d) as the composition between boxes (a), (b), and (c), that together form the polynomial-time algorithm that solves SAT. The second part of our reduction is quite simple, and the first part is the complicated part that most all of Section \ref{qmldHardSection} is devoted to describing.
+		
+%		This reduction means one could use an oracle for QMLD for the surface code to solve SAT in polynomial time by transforming the SAT instance into a QMLD problem instance, finding a maximum probability error for that instance, and outputting satisfiable/unsatisfiable depending on whether the error returned by the decoder corresponds to a satisfying or unsatisfying assignment of the formula. Therefore QMLD for the surface code decoding is NP-hard. \figref{reductionSequence} shows how one could use an oracle for QMLD to solve SAT.
 		
 		Here we only concern ourselves with Turing reductions (\ie using an oracle for QMLD for the surface code to solve SAT in polynomial time), rather than many-one/Karp reductions (\ie transforming a SAT instance into a decoding problem instance with the same yes/no answer). This is because QMLD is most naturally thought of as a function problem (outputting a Pauli error), rather than a yes/no decision problem. In appendix \ref{completenessAppendix}, we show that QMLD becomes NP-complete if we reformulate it as a decision problem, but in the main text we choose to only think about the more natural function problem version of QMLD, for clarity.
 	
-		With this high-level overview of the reduction in mind, we can now define the first gadget in our reduction, the variable gadget, which is in \figref{variableGadget}. In this gadget the noise model and lack of $-1$ syndromes mean there will either be one string of $X$ errors starting at the bottom boundary and continuing up to the rest of the construction, or no errors at all in this gadget. If the string of $X$ errors goes up to the rest of the circuit, then that variable is true, and if there is no such string of $X$ errors, then that variable is false. In general a ``wire'' in this reduction will be a string of possible $X$ errors---if there actually are $X$ errors present in that string in the error, then that wire is true, otherwise that wire is false.
+		With this high-level overview of the reduction in mind, we can now define the first gadget in our conversion from a boolean formula to a QMLD problem instance, the variable gadget, which is in \figref{variableGadget}. In this gadget the noise model and lack of $-1$ syndromes mean there will either be one string of $X$ errors starting at the bottom boundary and continuing up to the rest of the construction, or no errors at all in this gadget. If the string of $X$ errors goes up to the rest of the circuit, then that variable is true, and if there is no such string of $X$ errors, then that variable is false. In general a ``wire'' in this reduction will be a string of possible $X$ errors---if there actually are $X$ errors present in that string in the error, then that wire is true, otherwise that wire is false.
 		
 		\begin{figure*}
 			\centering\begin{tikzpicture}[x=0.5cm,y=0.5cm]
@@ -707,7 +712,7 @@
 			\caption{The variable gadget. The noise model and lack of $-1$ syndromes given means that either there is one string of $X$ errors starting at the bottom boundary and continuing up (which corresponds to the variable being true), or there are no errors (which corresponds to the variable being false).}\label{variableGadget}
 		\end{figure*}
 		
-		With this initial gadget defined, we can now give a more detailed overview of the reduction before diving in to the rest of the gadget constructions. See \figref{reductionOverview}---in that figure, the ``gadgets that simulate the circuit'' are AND, OR, NOT, and FAN-OUT gates that express the boolean formula as a circuit, as in \figref{booleanCircuit}. These gadgets ``simulate the circuit'' in the following sense:
+		With this initial gadget defined, we can now give a more detailed overview of the conversion from a boolean formula to a QMLD problem instance before diving in to the rest of the gadget constructions. See \figref{reductionOverview}---in that figure, the ``gadgets that simulate the circuit'' are AND, OR, NOT, and FAN-OUT gadgets that express the boolean formula as a circuit, as in \figref{booleanCircuit}. These gadgets ``simulate the circuit'' in the following sense:
 		\begin{itemize}
 			\item If the presence of $X$ errors in the variable gadgets is set corresponding to a satisfying assignment of the formula, then the only possible error consistent with the syndromes has $X$ errors in the output wire. \figref{reductionOverviewSatisfyingAssignment} is a hypothetical example of such an error.
 			\item If the presence of $X$ errors in the variable gadgets is set corresponding to an unsatisfying assignment of the formula, then the only possible error consistent with the syndromes has no $X$ errors present in the output wire. \figref{reductionOverviewUnsatisfyingAssignment} is a hypothetical example of such an error.
@@ -741,7 +746,7 @@
 					\node at (7.5, 7.5) [labelStyle] {$\leftarrow$ output wire};
 					\node at (5.5, 10) [labelStyle] {this $X$ error occurs with probability $1-p^{\ell}$, where $\ell=$ \# of qubits in the code \\ $\swarrow$};
 				\end{tikzpicture}
-				\caption{Overview of the noise model and syndromes outputted by the reduction. In general there will be larger spacing between the variable gadgets than the finite spacing shown here. The ``gadgets that simulate the circuit'' are AND, OR, NOT, and FAN-OUT gates that express any boolean formula as in \figref{booleanCircuit}.}\label{reductionOverview}
+				\caption{Overview of the noise model and syndromes outputted by the conversion from a boolean formula to a QMLD problem instance. In general there will be larger spacing between the variable gadgets than the finite spacing shown here. The ``gadgets that simulate the circuit'' are AND, OR, NOT, and FAN-OUT gadgets that express any boolean formula as in \figref{booleanCircuit}.}\label{reductionOverview}
 				\vspace{0.25cm}
 			\end{subfigure}
 		
@@ -811,7 +816,7 @@
 				\end{tikzpicture}
 				\caption{A hypothetical error corresponding to an unsatisfying assignment of the formula. If the presence of $X$ errors in the variable gadgets is chosen in a way that corresponds to choosing values of the variables so they don't satisfy the formula, then the output wire will not have $X$ errors present.}\label{reductionOverviewUnsatisfyingAssignment}
 			\end{subfigure}
-			\caption{Overview of the reduction, with examples of errors corresponding to a satisfying assignment and an unsatisfying assignment.}
+			\caption{Overview of the conversion from a boolean formula to a QMLD problem instance, with examples of errors corresponding to a satisfying assignment and an unsatisfying assignment. This conversion is box (a) in \figref{reductionSequence}. One can tell whether a Pauli error $E$ corresponds to a satisfying or unsatisfying assignment of the formula by looking for the presence of $X$ errors in $E$ in the output wire; this procedure is box (c) of \figref{reductionSequence}.}
 		\end{figure*}
 	
 		To make this notion precise, let $\ell$ denote the number of qubits in the surface code instance outputted by the reduction, and note that the probability of any error corresponding to a satisfying assignment of the circuit is lower bounded by
@@ -826,9 +831,11 @@
 				> & p^{\ell}.\label{riggedProbabilities}
 			\end{split}
 		\end{align}
-		And the probability of any error corresponding to an unsatisfying assignment of the circuit is at most $p^{\ell}$, since the lack of presence of an $X$ error at the top of the output wire causes a $p^{\ell}$ term to appear in the probability of such an error. Therefore, any satisfying assignment of the circuit will correspond to an error with higher probability than any error corresponding to an unsatisfying assignment of the circuit. Therefore a QMLD algorithm for the surface code will always find an error corresponding to a satisfying assignment of the circuit, if one exists. Since it is easy to determine whether an error corresponds to a satisfying or unsatisfying assignment of the circuit (by looking at the output wire), this means an oracle for QMLD for the surface code can be used to solve SAT in polynomial time, which establishes QMLD for the surface code as NP-hard.
+		And the probability of any error corresponding to an unsatisfying assignment of the circuit is at most $p^{\ell}$, since the lack of presence of an $X$ error at the top of the output wire causes a $p^{\ell}$ term to appear in the probability of such an error. Therefore, any satisfying assignment of the circuit will correspond to an error with higher probability than any error corresponding to an unsatisfying assignment of the circuit. Therefore a QMLD oracle, when run on this QMLD problem instance, will always find an error corresponding to a satisfying assignment of the circuit, if one exists.
 		
-		This establishes what ingredients we need to construct to complete the reduction. We need gadgets for AND, OR, NOT, and FAN-OUT gates, and for the wire crossings above the FAN-OUT gates. Recall that OR gates can be constructed from AND gates and NOT gates, because $\orr(x,y)=\nott(\andd(\nott(x),\nott(y)))$, so really all we need is AND, NOT, and FAN-OUT gates, and wire crossings. The remainder of this section is constructing these gadgets and arguing how they can be stitched together in order to complete the proof that QMLD for the surface code is NP-hard.
+		It is easy to determine whether an error corresponds to a satisfying or unsatisfying assignment of the circuit by looking at the presence of $X$ errors in the output wire. This simple procedure gives us box (c) in \figref{reductionSequence} and satisfies property \ref{propertyTellSatisfying} listed above. Therefore, an oracle for QMLD for the surface code can be used to solve SAT in polynomial time via the procedure outlined in \figref{reductionSequence}, which establishes QMLD for the surface code as NP-hard.
+		
+		This establishes what ingredients we need to construct to complete the reduction. We need gadgets for AND, OR, NOT, and FAN-OUT gates, and for the wire crossings above the FAN-OUT gates. Recall that OR gates can be constructed from AND gates and NOT gates, because $\orr(x,y)=\nott(\andd(\nott(x),\nott(y)))$, so really all we need is AND, NOT, and FAN-OUT gates, and wire crossings. The remainder of this section is constructing these gadgets and arguing how they can be stitched together, in order to complete the conversion between a boolean formula and a QMLD problem instance, and thus complete the proof that QMLD for the surface code is NP-hard.
 		
 		Before we construct those gadgets, we construct 2 gadgets used as ingredients in the other gadgets. These are the ``convert to $Z$ ($X$) string'' and ``$X/Z$ wire crossing'' gadgets.
 	\subsection{Convert between $X/Z$ string gadgets}
@@ -1101,7 +1108,7 @@
 			\caption{Our reduction stretches out the circuit horizontally and vertically in order to leave space for the $X$ and $Z$ strings to be routed to the appropriate boundaries. \subref{circuitUnstretched} is the original circuit, and \subref{circuitStretched} is the stretched version of the circuit embedded in the surface code outputted by the reduction, including the extra $X$ and $Z$ strings going to the boundaries. In the stretched version of the circuit \subref{circuitStretched}, solid lines are the $X$ wires between gadgets, and dashed lines are the extra $X$ and $Z$ strings routed to the boundaries. $X$ strings are those that go to the bottom boundary, and $Z$ strings are those that go to the left boundary. Recall that $X$ strings can cross the FAN-OUT gadgets, because the FAN-OUT gadgets (\figref{fanoutGadget}) consist of large horizontal stretches of $Z$ strings that can be crossed by $X$ strings via the $X/Z$ wire crossing gadget (\figref{xzCrossGadget}). This stretching increases the size of the output of the reduction by at most $O(m)$ in both the horizontal and vertical directions (where $m$ is the number of gates in the circuit), so at most the polynomial factor $O(m^2)$ in total.}\label{stretchReduction}
 		\end{figure}
 		
-		Once we stitch all the gadgets together, we have constructed a noise model and set of syndromes that satisfies properties \ref{propertyErrorsAssignments}, \ref{propertyTellSatisfying}, and \ref{propertyRigged} from Section \ref{overviewReductionSection}. Property \ref{propertyErrorsAssignments} is satisfied because the $n$ variable gadgets (each with their own binary choice of error present or not present) give $2^n$ possible errors, and all of the other gadgets in the circuit above the variable gadgets have their error present uniquely determined by their input, so those $2^n$ errors are the only possible errors. Property \ref{propertyTellSatisfying} is satisfied because we can tell whether an error corresponds to a satisfying or unsatisfying assignment by looking at whether $X$ errors are present in the output wire. Property \ref{propertyRigged} is satisfied because of the argument in Section \ref{overviewReductionSection} starting at \eqref{riggedProbabilities}. This completes the reduction.
+		Once we stitch all the gadgets together, we have constructed a noise model and set of syndromes that satisfies properties \ref{propertyErrorsAssignments}, \ref{propertyTellSatisfying}, and \ref{propertyRigged} from Section \ref{overviewReductionSection}. Property \ref{propertyErrorsAssignments} is satisfied because the $n$ variable gadgets (each with their own binary choice of error present or not present) give $2^n$ possible errors, and all of the other gadgets in the circuit above the variable gadgets have their error present uniquely determined by their input, so those $2^n$ errors are the only possible errors. Property \ref{propertyTellSatisfying} is satisfied because we can tell whether an error corresponds to a satisfying or unsatisfying assignment by looking at whether $X$ errors are present in the output wire. Property \ref{propertyRigged} is satisfied because of the argument in Section \ref{overviewReductionSection} starting at \eqref{riggedProbabilities}. This completes the conversion from a boolean formula to a QMLD problem instance (box (a) in \figref{reductionSequence}).
 	\subsection{Hardness of approximate QMLD}
 		Our proof admits a straightforward generalization that establishes the hardness of approximate decoding. Here, \textbf{approximate QMLD} is the task of finding an error with probability at least $\frac{p'}{M}$, where $p'$ is the probability of the maximum probability error, and $M>1$ is the approximation factor. Here we consider $M$ to be a function of $\ell$, the number of qubits in the surface code instance, rather than $n$, to avoid confusion as we use $n$ to denote the number of variables in the boolean formula.
 		\qmldApproxHardCorollary
