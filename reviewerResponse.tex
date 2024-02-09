@@ -84,7 +84,9 @@
 
 \todo make sure figure numbers are correct in final version \todo
 
-	The referees have provided valuable feedback that we have used to improve our paper. Most of the feedback is about minor terminology issues or making certain explanations clearer. Most of the changes in the revised version of our paper are addressing that feedback: changing to more standard terminology and making all explanations as clear as possible. Additionally, we have included some minor new results in Appendices C and D, although the main results of our paper are unchanged.
+	The referees have provided valuable feedback that we have used to improve our paper.
+	Most of the feedback is about terminology issues or making certain explanations clearer.
+	Most of the changes in the revised version of our paper are addressing that feedback: changing to more standard terminology and making all explanations as clear as possible. Additionally, we have included some minor new results in Appendices C and D, although the main results of our paper are unchanged.
 	
 	Referee 1's feedback was mainly about explanations that could be made clearer and some nonstandard terminology choices we made. We have made all of the explanations that they had issues with clearer, and we switched to more standard terminology at their suggestions. Referee 1, and other future readers, will appreciate these changes that make our paper easier to understand.
 	
@@ -103,7 +105,7 @@
 	\vspace{\baselineskip}
 	It seems that this referee has not understood the first part of Section 3 (before Section 3.1) where we explicitly define how all of the gadgets define a specific noise model. Every gadget given in the paper defines a noise model (collection of single-qubit Pauli channels, one for each qubit) for a subset of the qubits in the surface code patch, and stitching together all the gadgets (as we show in Figure 12) defines a noise model for the entire surface code patch.
 	
-	We explain how the gadgets in the figures define a noise model in the 2 paragraphs in Section 3 starting with ``Now we describe our notation for writing down noise models and errors\dots''. Additionally, Figure 4 has an example of such a noise model and how one would use that noise model to compute the probability of an error. As we state in that text and in that figure's caption, $p$ can be any constant in $(0, 0.25]$.
+	We explain how the gadgets in the figures define a noise model in the 2 paragraphs in Section 3 starting with ``Now we describe our notation for writing down noise models and errors\dots''. Additionally, Figure 3 has an example of such a noise model and how one would use that noise model to compute the probability of an error. As we state in that text and in that figure's caption, $p$ can be any constant in $(0, 0.25]$.
 	
 	We have made some minor modifications to those 2 paragraphs that explain our notation for writing down noise models, in an effort to make it more clear that the gadgets define noise models. We believe that that explanation should make it clear how the gadgets define noise models. If any part of that explanation is unclear, we would appreciate feedback on what parts of those 2 paragraphs are unclear.
 	
@@ -155,7 +157,7 @@
 		\begin{itemize}
 			\item We fixed this.
 		\end{itemize}
-		\item The authors do not discuss the parameters of the surface code. The number of qubits, encoded logical qubits and distance. Also, they discuss that the toric code just differs in periodic boundaries, but note that toric codes encode two logical qubits.
+		\item The authors do not discuss the parameters of the surface code. The number of qubits, encoded logical qubits and distance. Also, they discuss that the toric code just differs in periodic boundaries, but note that toric codes encode 2 logical qubits.
 		\begin{itemize}
 			\item We changed the surface code background section 2.1 so that it mentions that we are working with $k=1$ rotated surface codes, and that this contrasts to the toric code which has $k=2$. The other parameters of the codes ($n$, $d$) are not relevant to our results, beyond the requirement our reduction outputs codes such that $n$ is a polynomial in the size of the input boolean formula. We already mentioned this fact in section 3.7.
 		\end{itemize}
@@ -387,7 +389,7 @@
 	
 	In response to referee 2's comparison of our work to prior work on the hardness of decoding stabilizer codes, we added Appendix D, which shows that QMLD and DQMLD become \emph{complete} for their respective complexity classes, not merely hard, when they are reformulated as decision problems. This is because prior work on the hardness of decoding stabilizer codes also shows analogous completeness results, not just hardness results. We put these new results in an appendix, rather than the main text, because they require reformulating the decoding problems as decision problems rather than function problems, which is somewhat unintuitive and would be distracting in the main text.
 	
-	Those two appendices are all of the new results in the new version of the paper; all other changes are improvements to explanations or terminology. The most significant improvement to an explanation in our paper is that we added a new figure, Figure 2, that overviews the steps in the Turing reduction from SAT to QMLD, and we referenced the steps shown in this figure when giving parts of the Turing reduction in the text.
+	Those 2 appendices are all of the new results in the new version of the paper; all other changes are improvements to explanations or terminology. The most significant improvement to an explanation in our paper is that we added a new figure, Figure 4, that overviews the steps in the Turing reduction from SAT to QMLD, and we referenced the steps shown in this figure when giving parts of the Turing reduction in the text.
 	
 	The most significant terminology changes are:
 	\begin{itemize}
