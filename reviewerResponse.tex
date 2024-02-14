@@ -82,15 +82,15 @@
 
 \section{Executive summary}
 
-\todo make sure figure numbers are correct in final version \todo
+\todo make sure figure numbers are correct in final version before submitting\todo
 
 	The referees have provided valuable feedback that we have used to improve our paper.
 	Most of the feedback is about terminology issues or making certain explanations clearer.
 	Most of the changes in the revised version of our paper are addressing that feedback: changing to more standard terminology and making all explanations as clear as possible. Additionally, we have included some minor new results in Appendices C and D, although the main results of our paper are unchanged.
 	
-	Referee 1's feedback was mainly about explanations that could be made clearer and some nonstandard terminology choices we made. We have made all of the explanations that they had issues with clearer, and we switched to more standard terminology at their suggestions. Referee 1, and other future readers, will appreciate these changes that make our paper easier to understand.
+	In response to referee 1's main concern about not understanding how specific noise models come about in the reduction, we have improved our explanation of how the reduction we have described defines a specific noise model for every boolean formula. Part of this improved explanation is a new figure we have added, Figure 4, that gives a high-level overview of our reduction. We have also changed some of our terminology to more standard, widely-used names for things, at referee 1's suggestion. Referee 1, and other future readers, will appreciate these changes that make our paper easier to understand.
 	
-	Referee 2 seems to not fully appreciate the differences between our results and prior work on hardness of decoding stabilizer codes. Here we explicitly state the differences between our results and those of prior work. This shows that our results are neither a stronger nor weaker version of those prior results; they are different. We have added some of this explanation into the introduction so that other readers should not have this confusion.
+	Referee 2 seems to not fully appreciate the differences between our results and prior results on hardness of decoding stabilizer codes. Prior work shows some hardness results for decoding when the input to the problem is a description of the stabilizers of the code, and the noise model is fixed. Our work shows hardness results for decoding when the input to the problem is a description of the noise model, and the stabilizers are fixed to the surface code stabilizers. These are different problems, so our results are not a weaker version of prior results. Additionally, our strong hardness of approximation results set our results apart from prior results. We have further emphasized this difference between our results and prior results in the introduction, so that other readers should not have this confusion.
 	
 	Below, we individually respond to every item of the referees' feedback and state the changes we have made in response to that feedback item. We have also included a \texttt{latexdiff} file that highlights all the differences between the previously submitted version and the revised version. This file is \texttt{diff.pdf}.
 	
@@ -103,11 +103,9 @@
 	\end{minipage}
 	
 	\vspace{\baselineskip}
-	It seems that this referee has not understood the first part of Section 3 (before Section 3.1) where we explicitly define how all of the gadgets define a specific noise model. Every gadget given in the paper defines a noise model (collection of single-qubit Pauli channels, one for each qubit) for a subset of the qubits in the surface code patch, and stitching together all the gadgets (as we show in Figure 12) defines a noise model for the entire surface code patch.
+	It seems that this referee has not understood the first part of Section 3 (before Section 3.1) where we explicitly define how all of the gadgets define a specific noise model. We have improved this part of Section 3 to make it clearer how all of the gadgets define a specific noise model, and we have added a new figure (Figure 4) that explicitly shows where in the reduction the specific noise models appear. This new figure shows the major parts of our reduction, which should help readers have a clear picture in their mind of the major parts of our reduction as they read Section 3. This improved explanation, along with the figure that shows how the specific noise models fit into our reduction, should resolve referee 1's main concern.
 	
-	We explain how the gadgets in the figures define a noise model in the 2 paragraphs in Section 3 starting with ``Now we describe our notation for writing down noise models and errors\dots''. Additionally, Figure 3 has an example of such a noise model and how one would use that noise model to compute the probability of an error. As we state in that text and in that figure's caption, $p$ can be any constant in $(0, 0.25]$.
-	
-	We have made some minor modifications to those 2 paragraphs that explain our notation for writing down noise models, in an effort to make it more clear that the gadgets define noise models. We believe that that explanation should make it clear how the gadgets define noise models. If any part of that explanation is unclear, we would appreciate feedback on what parts of those 2 paragraphs are unclear.
+	Every gadget given in the paper defines a noise model (collection of single-qubit Pauli channels, one for each qubit) for a subset of the qubits in the surface code patch, and stitching together all the gadgets (as we show in Figure 12) defines a noise model for the entire surface code patch. We explain how the gadgets in the figures define a noise model in the 2 paragraphs in Section 3 (now improved) starting with ``Now we describe our notation for writing down noise models and errors\dots''. Additionally, Figure 3 has an example of such a noise model and how one would use that noise model to compute the probability of an error. As we state in that text and in that figure's caption, $p$ can be any constant in $(0, 0.25]$.
 	
 	Now, we reply to the rest of referee 1's feedback:
 	\begin{itemize}
