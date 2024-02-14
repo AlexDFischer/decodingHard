@@ -363,11 +363,11 @@
 		We also prove 2 hardness of approximation results, which follow from straightforward modifications of the proofs of Theorems \ref{qmldHardTheorem} and \ref{dqmldHardTheorem}. Here the approximation measures are the probability of the error found (for Corollary \ref{qmldApproxHardCorollary}) and the coset probability of the coset found (for Corollary \ref{dqmldApproxHardCorollary}).
 		\begin{restatable*}{corollary}{qmldApproxHardCorollary}
 			\label{qmldApproxHardCorollary}
-			Approximate QMLD of the surface code with independent non-identically distributed Pauli noise, up to any exponential approximation factor (\ie  with approximation factor $2^{\ell^c}$ for any constant $c$, where $\ell$ is the number of qubits in the surface code instance), is NP-hard.
+			Approximate QMLD of the surface code with independent non-identically distributed Pauli noise, up to any exponential approximation factor (\ie  with approximation factor $2^{\ell^c}$ for any constant $c$, where $\ell=wh$ is the number of qubits in the surface code instance), is NP-hard.
 		\end{restatable*}
 		\begin{restatable*}{corollary}{dqmldApproxHardCorollary}
 			\label{dqmldApproxHardCorollary}
-			There exists a constant $c$ such that approximate DQMLD decoding of the surface code with independent non-identically distributed Pauli noise, with approximation factor $M(\ell)=2^{\ell^c}$, is NP-hard, where $\ell$ is the number of qubits in the surface code instance.
+			There exists a constant $c$ such that approximate DQMLD decoding of the surface code with independent non-identically distributed Pauli noise, with approximation factor $M(\ell)=2^{\ell^c}$, is NP-hard, where $\ell=wh$ is the number of qubits in the surface code instance.
 		\end{restatable*}
 	
 		This means that although many decoders typically approximate the problem they are trying to solve very well, they cannot hope to approximate the problem in all scenarios (\ie for all noise models and for all sets of syndromes). If the approximation measures are $\log$ probabilities (which is a common metric that decoders work with), instead of just probabilities, then these results translate into hardness of approximation results for polynomial additive approximation factors, not exponential multiplicative approximation factors.
@@ -744,7 +744,7 @@
 					%% output wire
 					\foreach \y in {6,...,9} \node at (5, \y) [noiseStyle] {X};
 					\node at (7.5, 7.5) [labelStyle] {$\leftarrow$ output wire};
-					\node at (5.5, 10) [labelStyle] {this $X$ error occurs with probability $1-p^{\ell}$, where $\ell=$ \# of qubits in the code \\ $\swarrow$};
+					\node at (5.5, 10) [labelStyle] {this $X$ error occurs with probability $1-p^{\ell}$, where $\ell=wh=$ \# of qubits in the code \\ $\swarrow$};
 				\end{tikzpicture}
 				\caption{Overview of the noise model and syndromes outputted by the conversion from a boolean formula to a QMLD problem instance. In general there will be larger spacing between the variable gadgets than the finite spacing shown here. The ``gadgets that simulate the circuit'' are AND, OR, NOT, and FAN-OUT gadgets that express any boolean formula as in \figref{booleanCircuit}.}\label{reductionOverview}
 				\vspace{0.25cm}
@@ -819,7 +819,7 @@
 			\caption{Overview of the conversion from a boolean formula to a QMLD problem instance, with examples of errors corresponding to a satisfying assignment and an unsatisfying assignment. This conversion is box (a) in \figref{reductionSequence}. One can tell whether a Pauli error $E$ corresponds to a satisfying or unsatisfying assignment of the formula by looking for the presence of $X$ errors in $E$ in the output wire; this procedure is box (c) of \figref{reductionSequence}.}
 		\end{figure*}
 	
-		To make this notion precise, let $\ell$ denote the number of qubits in the surface code instance outputted by the reduction, and note that the probability of any error corresponding to a satisfying assignment of the circuit is lower bounded by
+		To make this notion precise, let $\ell=wh$ be the number of qubits in the surface code instance outputted by the reduction, and note that the probability of any error corresponding to a satisfying assignment of the circuit is lower bounded by
 		\begin{align}
 			\begin{split}
 				& p^{\text{\# of qubits with an error, except topmost qubit of output wire}} \\
@@ -1798,7 +1798,7 @@
 			
 			Let the error probabilities in the noise model be rational numbers $a_i/b_i$, where $a_i$ and $b_i$ are integers and $i$ is an index for a qubit and a Pauli $X$, $Y$, $Z$. The probability of any Pauli error is some integer divided by $\prod_i b_i$. This integer $\prod_i b_i$, which we call $b$, can be calculated in time that is polynomial in the size of the noise model. Let the probability of a maximum probability error be $a/b$. We can determine $a$, bit-by-bit, using binary search, with $O(\log b)$ calls to the oracle. This is step \ref{findProbStep} of the algorithm.
 			
-			Once we know the probability of a maximum probability error, we can find an error with that probability qubit-by-qubit in the following way. Let the probability of a maximum probability error be $P$. We start with qubit 0: for each Pauli $k\in\{\mathbb{I},X,Y,Z\}$ with nonzero error probability on qubit 0, we can query the decision problem oracle with a modified noise model that sets $p^{(0)}_k=1$ (\ie makes it so the Pauli error $k$ occurs on qubit 0 with probability 1) and with a new $p'$ equal to $P/p^{(0)}_k$ (here $p^{(0)}_k$ is the original $p^{(0)}_k$ before we set it to 1). Whichever of those oracle calls returns yes tells us whether there is an error with probability $P$ with the Pauli error $k$ occurring on qubit 0. Once we have found such a Pauli error $k$ that occurs on qubit 0 in a maximum probability error, we modify our noise model to set $p^{(0)}_k=1$ and note that the probability of a maximum probability error in this new noise model is $P/p^{(0)}_k$ (again, here $P$ and $P^{(0)}_k$ are the originals before modification). We then use this new noise model and new probability of a maximum probability error to determine the Pauli error for qubits 1, 2, etc., until we have determined the entire error. This completes step \ref{functionDecisionEquivalent}.
+			Once we know the probability of a maximum probability error, we can find an error with that probability qubit-by-qubit in the following way. Let the probability of a maximum probability error be $P$. We start with qubit 0: for each Pauli $k\in\{\mathbb{I},X,Y,Z\}$ with nonzero error probability on qubit 0, we can query the decision problem oracle with a modified noise model that sets $p^{(0)}_k=1$ (\ie makes it so the Pauli error $k$ occurs on qubit 0 with probability 1) and with a new $p'$ equal to $P/p^{(0)}_k$ (here $p^{(0)}_k$ is the original $p^{(0)}_k$ before we set it to 1). Whichever of those oracle calls returns yes tells us whether there is an error with probability $P$ with the Pauli error $k$ occurring on qubit 0. Once we have found such a Pauli error $k$ that occurs on qubit 0 in a maximum probability error, we modify our noise model to set $p^{(0)}_k=1$ and note that the probability of a maximum probability error in this new noise model is $P/p^{(0)}_k$ (again, here $P$ and $p^{(0)}_k$ are the originals before modification). We then use this new noise model and new probability of a maximum probability error to determine the Pauli error for qubits 1, 2, etc., until we have determined the entire error. This completes step \ref{functionDecisionEquivalent}.
 		
 	\subsection{Completeness result for DQMLD}
 		The decision problem variant of DQMLD is: given a surface code instance with stabilizer group $\mathcal S$, a noise model, a set of syndromes, and an error $E$ consistent with the syndromes, is a maximum likelihood coset $E\mathcal S$\footnote{Again, we say ``a maximum likelihood coset'', rather than ``the maximum likelihood coset'', because there may be multiple cosets tied for the highest coset probability.}? This reformulation as a decision problem is step \ref{reformulateStep}.

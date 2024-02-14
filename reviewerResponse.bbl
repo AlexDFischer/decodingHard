@@ -1,17 +1,10 @@
-\begin{thebibliography}{10}
+\begin{thebibliography}{1}
 
 \bibitem{surfaceCodeDecodersReview23}
 Antonio deMarti iOlius, Patricio Fuentes, Román Orús, Pedro~M. Crespo, and
   Josu~Etxezarreta Martinez.
 \newblock ``Decoding algorithms for surface codes''~(2023).
 \newblock  \href{http://arxiv.org/abs/2307.14989}{arXiv:2307.14989}.
-
-\bibitem{multiPathSummationCriger2018}
-Ben Criger and Imran Ashraf.
-\newblock ``Multi-path summation for decoding 2d topological codes''.
-\newblock \href{https://dx.doi.org/10.22331/q-2018-10-19-102}{Quantum {\bf 2},
-  102}~(2018).
-\newblock  \href{http://arxiv.org/abs/1709.02154}{arXiv:1709.02154}.
 
 \bibitem{BSV14}
 Sergey Bravyi, Martin Suchara, and Alexander Vargo.

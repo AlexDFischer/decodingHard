@@ -2,10 +2,10 @@ This is BibTeX, Version 0.99d (TeX Live 2022)
 Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: decodingHard.aux
 The style file: quantum.bst
-Database file #1: ../bib/bib.bib
+Database file #1: ./bib/bib.bib
 You've used 29 entries,
             2733 wiz_defined-function locations,
-            895 strings with 12794 characters,
+            895 strings with 12793 characters,
 and the built_in function-call counts, 15042 in all, are:
 = -- 1388
 > -- 363
