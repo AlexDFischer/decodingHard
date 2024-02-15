@@ -17,6 +17,7 @@
 \usepackage[title]{appendix} % make appendices have titles like "Appendix A"
 \usepackage{thmtools,thm-restate} % allow you to restate theorems, lemmas etc without renumbering them, with restatable environment
 \usepackage{doi} % links to doi
+\newcommand{\figref}[1]{Fig.~\ref{#1}}
 
 \usepackage{cuted} % adds the strip environment that forces equations to take up 2 columns
 
@@ -88,11 +89,57 @@
 	Most of the feedback is about terminology issues or making certain explanations clearer.
 	Most of the changes in the revised version of our paper are addressing that feedback: changing to more standard terminology and making all explanations as clear as possible. Additionally, we have included some minor new results in Appendices C and D, although the main results of our paper are unchanged.
 	
-	In response to referee 1's main concern about not understanding how specific noise models come about in the reduction, we have improved our explanation of how the reduction we have described defines a specific noise model for every boolean formula. Part of this improved explanation is a new figure we have added, Figure 4, that gives a high-level overview of our reduction. We have also changed some of our terminology to more standard, widely-used names for things, at referee 1's suggestion. Referee 1, and other future readers, will appreciate these changes that make our paper easier to understand.
+	In response to referee 1's main concern about not understanding how specific noise models come about in the reduction, we have improved our explanation of how the reduction we have described defines a specific noise model for every boolean formula. Part of this improved explanation is a new figure we have added, Figure 4, that gives a high-level overview of our reduction. We have included this new Figure 4 from the paper here; it is \figref{reductionSequence} below. We have also changed some of our terminology to more standard, widely-used names for things, at referee 1's suggestion. Referee 1, and other future readers, will appreciate these changes that make our paper easier to understand. 
 	
 	Referee 2 seems to not fully appreciate the differences between our results and prior results on hardness of decoding stabilizer codes. Prior work shows some hardness results for decoding when the input to the problem is a description of the stabilizers of the code, and the noise model is fixed. Our work shows hardness results for decoding when the input to the problem is a description of the noise model, and the stabilizers are fixed to the surface code stabilizers. These are different problems, so our results are not a weaker version of prior results. Additionally, our strong hardness of approximation results set our results apart from prior results. We have further emphasized this difference between our results and prior results in the introduction, so that other readers should not have this confusion.
 	
 	Below, we individually respond to every item of the referees' feedback and state the changes we have made in response to that feedback item. We have also included a \texttt{latexdiff} file that highlights all the differences between the previously submitted version and the revised version. This file is \texttt{diff.pdf}.
+	
+	\begin{figure}
+		\centering\begin{tikzpicture}
+			\node[align=left,font=\small] at (0.2, 0) {input: \\ boolean \\ formula};
+			
+			\draw[->] (1.1, 0) -- (1.9, 0);
+			
+			\draw[draw=black,line width=1pt,font=\small] (2.1, -0.8) rectangle ++(2.6,1.6);
+			\node[font=\small,align=left] at (3.4, 0) {SAT to QMLD \\ conversion};
+			\node[font=\small,align=left] at (3.4, 1.1) {(a)};
+			
+			\draw[->] (4.9, 0) -- (5.7, 0);
+			
+			\node[align=left,font=\small] at (7.3, 0) {QMLD problem \\ instance: \\ $\cdot$ surface code size\\$\cdot\,\,p_X^{(j)},p_Y^{(j)},p_Z^{(j)}$\\ $\cdot$ syndromes};
+			
+			
+			\draw [->] (8.8, 0) -- (9.6, 0);
+			
+			\draw[draw=black,line width=1pt,font=\small] (9.8, -0.8) rectangle ++(2.6,1.6);
+			\node[font=\small,align=left] at (11.1, 0) {QMLD \\ oracle};
+			\node[font=\small,align=left] at (11.1, 1.1) {(b)};
+			
+			\draw (11.1, -1.0) -- (11.1, -1.5) -- (2.1, -1.5) -- (2.1, -3.0);
+			\draw [->] (2.1, -3.0) -- (3.1, -3.0);
+			
+			\node[align=left,font=\small] at (4.4, -3.0) {Pauli error $E$ \\ (requirements \\ in Def.~\ref{qmld})};
+			
+			\draw [->] (5.8, -3.0) -- (6.7, -3.0);
+			
+			\draw[draw=black,line width=1pt,font=\small] (6.9, -3.8) rectangle ++(2.6,1.6);
+			\node[font=\small,align=left] at (8.2, -3.0) {algorithm that \\ examines $E$};
+			\node[font=\small,align=left] at (9.8, -3.0) {(c)};
+			
+			\draw [->] (8.2, -4.0) -- (8.2, -5.0);
+			
+			\node[font=\small,align=center] at (8.2, -5.5) {output: \\ satisfiable/unsatisfiable};
+			
+			% box aroud the whole thing
+			\draw (8.3, -4.5) -- (13.0, -4.5) -- (13.0, 1.9) -- (1.5, 1.9) -- (1.5, 0.1);
+			\draw (1.5, -0.1) -- (1.5, -4.5) -- (8.1, -4.5);
+			\node[font=\small,align=left] at (11.1, -4.8) {(d)};
+			
+		\end{tikzpicture}
+		\caption{ (Figure 4 in new version of paper) Diagram of our Turing reduction from SAT to QMLD. In Section 3 we give a polynomial-time algorithm that converts a boolean formula to a QMLD problem instance (surface code size, list of error probabilities, and syndromes); this algorithm is (a). A hypothetical algorithm that exactly solves QMLD would produce a Pauli error $E$ when given that QMLD problem as its input; this hypothetical algorithm is (b), the QMLD oracle. Given that error $E$, one can determine in polynomial time whether the original boolean formula is satisfiable; the algorithm that does this is (c) and is also described in Section 3. This means that the existence of an algorithm that exactly solves QMLD in polynomial time implies the existence of an algorithm that solves SAT in polynomial time; this algorithm is (d). This establishes QMLD as NP-hard, via a Turing reduction.}
+		\label{reductionSequence}
+	\end{figure}
 	
 \section{Responses to referee 1's feedback}
 	First, we reply to referee 1's main concern:
