@@ -5,14 +5,14 @@
 \contentsline {subsection}{\numberline {2.2}Noise models}{7}{subsection.2.2}%
 \contentsline {subsection}{\numberline {2.3}\DIFdelbegin {\color {red}\sout {Maximum Probability Error (MPE) decoding }}\DIFdelend \DIFaddbegin {\color {blue}\uwave {Non-degenerate }}\DIFaddend versus \DIFdelbegin {\color {red}\sout {Maximum Likelihood }}\DIFdelend \DIFaddbegin {\color {blue}\uwave {degenerate quantum maximum likelihood decoding }}\DIFaddend (\DIFdelbegin {\color {red}\sout {ML}}\DIFdelend \DIFaddbegin {\color {blue}\uwave {QMLD versus DQMLD}}\DIFaddend )\DIFdelbegin {\color {red}\sout {decoding}}\DIFdelend }{8}{subsection.2.3}%
 \contentsline {section}{\numberline {3}Reduction from SAT to \DIFdelbegin {\color {red}\sout {Maximum Probability Error }}\DIFdelend \DIFaddbegin {\color {blue}\uwave {quantum maximum likelihood decoding }}\DIFaddend (\DIFdelbegin {\color {red}\sout {MPE}}\DIFdelend \DIFaddbegin {\color {blue}\uwave {QMLD}}\DIFaddend )\DIFdelbegin {\color {red}\sout {decoding}}\DIFdelend }{12}{section.3}%
-\contentsline {subsection}{\numberline {3.1}Overview of the reduction}{15}{subsection.3.1}%
-\contentsline {subsection}{\numberline {3.2}Convert between $X/Z$ string gadgets}{18}{subsection.3.2}%
-\contentsline {subsection}{\numberline {3.3}$X/Z$ wire crossing gadget}{18}{subsection.3.3}%
-\contentsline {subsection}{\numberline {3.4}FAN-OUT gadget}{20}{subsection.3.4}%
+\contentsline {subsection}{\numberline {3.1}Overview of the reduction}{14}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Convert between $X/Z$ string gadgets}{17}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}$X/Z$ wire crossing gadget}{19}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}FAN-OUT gadget}{19}{subsection.3.4}%
 \contentsline {subsection}{\numberline {3.5}NOT gadget}{20}{subsection.3.5}%
-\contentsline {subsection}{\numberline {3.6}AND gadget}{21}{subsection.3.6}%
-\contentsline {subsection}{\numberline {3.7}Putting it all together: spacing between the gadgets}{21}{subsection.3.7}%
-\contentsline {subsection}{\numberline {3.8}Hardness of approximate \DIFdelbegin {\color {red}\sout {MPE decoding}}\DIFdelend \DIFaddbegin {\color {blue}\uwave {QMLD}}\DIFaddend }{22}{subsection.3.8}%
+\contentsline {subsection}{\numberline {3.6}AND gadget}{22}{subsection.3.6}%
+\contentsline {subsection}{\numberline {3.7}Putting it all together: spacing between the gadgets}{22}{subsection.3.7}%
+\contentsline {subsection}{\numberline {3.8}Hardness of approximate \DIFdelbegin {\color {red}\sout {MPE decoding}}\DIFdelend \DIFaddbegin {\color {blue}\uwave {QMLD}}\DIFaddend }{23}{subsection.3.8}%
 \contentsline {section}{\numberline {4}Reduction from \#SAT to \DIFdelbegin {\color {red}\sout {Maximum Likelihood }}\DIFdelend \DIFaddbegin {\color {blue}\uwave {degenerate quantum maximum likelihood decoding }}\DIFaddend (\DIFdelbegin {\color {red}\sout {ML}}\DIFdelend \DIFaddbegin {\color {blue}\uwave {DQMLD}}\DIFaddend )\DIFdelbegin {\color {red}\sout {decoding}}\DIFdelend }{24}{section.4}%
 \contentsline {subsection}{\numberline {4.1}Hardness of approximate \DIFdelbegin {\color {red}\sout {ML decoding}}\DIFdelend \DIFaddbegin {\color {blue}\uwave {DQMLD}}\DIFaddend }{26}{subsection.4.1}%
 \contentsline {section}{\numberline {5}Hardness of decoding with more regular noise models}{27}{section.5}%
