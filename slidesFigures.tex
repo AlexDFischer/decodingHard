@@ -56,9 +56,9 @@
 
 \newcommand{\todo}{{\Large\textcolor{red}{\textbf{TODO}}}}
 
-\definecolor{zStabColor}{rgb}{0.7, 0.7, 0.9} % blue
+\definecolor{zStabColor}{rgb}{0.8, 0.8, 1.0} % blue
 \definecolor{xStabColor}{rgb}{0.8, 1.0, 0.8} % light green
-\definecolor{noiseColor}{rgb}{0.8, 0, 0.8} % purple
+\definecolor{noiseColor}{rgb}{0.7, 0, 0.7} % purple
 \definecolor{errorColor}{rgb}{1.0, 0, 0} % red
 \definecolor{locationLabelColor}{rgb}{1.0, 0.3, 0} % orange
 \definecolor{labelColor}{rgb}{0, 0, 0} % black
@@ -315,6 +315,7 @@
 \begin{document}
 \maketitle
 
+%% full checkerboard
 \begin{tikzpicture}[x=1cm,y=1cm]
 	\surfaceCodeCheckerboard{5}{5}{true}{true}{true};
 	
@@ -344,7 +345,151 @@
 	
 	\node[labelStyle] at (-3.5, -0.25) {Pauli channel specified \\ for every qubit};
 \end{tikzpicture}
-\vspace{1cm}
+
+\pagebreak
+%% variable gadget
+\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+	\surfaceCodeCheckerboard{5}{5}{false}{false}{false}
+	
+	%% bottom 2 boundary stabilizers
+	\foreach \x in {0,2} {
+		\filldraw[draw=xStabColor,fill=xStabColor]
+		(\x, 0) arc (-180:0:0.5) -- cycle;
+	}
+	
+	\foreach \y in {0,...,4} \node at (2, \y) [noiseStyle] {X};
+	
+\end{tikzpicture}
+
+\pagebreak
+%% not gadget
+\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+	\surfaceCodeCheckerboard{3}{6}{false}{false}{false}
+	\foreach \y in {0,...,5}  \node at (1, \y) [noiseStyle] {X};
+	\node at (0.5, 2.5) [syndromeStyle] {$-1$};
+	\node at (1, -0.5) [labelStyle] {input wire};
+	\node at (1, 5.5) [labelStyle] {output wire};
+\end{tikzpicture}
+
+\pagebreak
+
+\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+	\surfaceCodeCheckerboard{3}{6}{false}{false}{false}
+	\foreach \y in {0,...,5}  \node at (1, \y) [noiseStyle] {X};
+	\node at (0.5, 2.5) [syndromeStyle] {$-1$};
+	\node at (1, -0.5) [labelStyle] {input wire};
+	\node at (1, 5.5) [labelStyle] {output wire};
+	
+	\foreach \y in {0,...,2}  \node at (1, \y) [errorStyle] {X};
+\end{tikzpicture}
+
+\pagebreak
+
+\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+	\surfaceCodeCheckerboard{3}{6}{false}{false}{false}
+	\foreach \y in {0,...,5}  \node at (1, \y) [noiseStyle] {X};
+	\node at (0.5, 2.5) [syndromeStyle] {$-1$};
+	\node at (1, -0.5) [labelStyle] {input wire};
+	\node at (1, 5.5) [labelStyle] {output wire};
+	
+	\foreach \y in {3,...,5}  \node at (1, \y) [errorStyle] {X};
+\end{tikzpicture}
+
+\pagebreak
+%% circuit overview
+\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+	\surfaceCodeCheckerboard{13}{10}{false}{false}{true}
+	
+	% variables
+	\foreach \x in {2, 4, 6, 10} {
+		\foreach \y in {0,...,3} {
+			\node at (\x, \y) [noiseStyle] {X};
+		}
+	}
+	\foreach \x in {1,2,3} {
+		\node at (2*\x, -0.75) [labelStyle] {$x_\x$};
+	}
+	
+	\node at (8, -0.75) [labelStyle] {$\cdots$};
+	\node at (10, -0.75) [labelStyle] {$x_n$};
+	
+	%% gadets that simulate the circuit
+	\draw[draw=black,line width=1pt] (1.5,3.5) rectangle ++(9,2);
+	\node at (6, 4.5) [labelStyle] {Gadgets that simulate \\ the circuit};
+	
+	%% output wire
+	\foreach \y in {6,...,9} \node at (5, \y) [noiseStyle] {X};
+	\node at (7.5, 7.5) [labelStyle] {$\leftarrow$ output wire};
+\end{tikzpicture}
+
+\pagebreak
+
+
+
+\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+	\surfaceCodeCheckerboard{13}{10}{false}{false}{true}
+	
+	% variables
+	\foreach \x in {2, 4, 6, 10} {
+		\foreach \y in {0,...,3} {
+			\node at (\x, \y) [noiseStyle] {X};
+		}
+	}
+	\foreach \x in {1,2,3} {
+		\node at (2*\x, -0.75) [labelStyle] {$x_\x$};
+	}
+	
+	\node at (8, -0.75) [labelStyle] {$\cdots$};
+	\node at (10, -0.75) [labelStyle] {$x_n$};
+	
+	%% gadets that simulate the circuit
+	\draw[draw=black,line width=1pt] (1.5,3.5) rectangle ++(9,2);
+	\node at (6, 4.5) [labelStyle] {Gadgets that simulate \\ the circuit};
+	
+	%% output wire
+	\foreach \y in {6,...,9} \node at (5, \y) [noiseStyle] {X};
+	\node at (7.5, 7.5) [labelStyle] {$\leftarrow$ output wire};
+	
+	%% actual errors
+	\foreach \x in {2,6}
+	\foreach \y in {0,...,3} \node at (\x, \y) [errorStyle] {X};
+	
+	\foreach \y in {6,...,9} \node at (5, \y) [errorStyle] {X};
+	
+\end{tikzpicture}
+
+\pagebreak
+
+\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+	\surfaceCodeCheckerboard{13}{10}{false}{false}{true}
+	
+	% variables
+	\foreach \x in {2, 4, 6, 10} {
+		\foreach \y in {0,...,3} {
+			\node at (\x, \y) [noiseStyle] {X};
+		}
+	}
+	\foreach \x in {1,2,3} {
+		\node at (2*\x, -0.75) [labelStyle] {$x_\x$};
+	}
+	
+	\node at (8, -0.75) [labelStyle] {$\cdots$};
+	\node at (10, -0.75) [labelStyle] {$x_n$};
+	
+	%% gadets that simulate the circuit
+	\draw[draw=black,line width=1pt] (1.5,3.5) rectangle ++(9,2);
+	\node at (6, 4.5) [labelStyle] {Gadgets that simulate \\ the circuit};
+	
+	%% output wire
+	\foreach \y in {6,...,9} \node at (5, \y) [noiseStyle] {X};
+	\node at (7.5, 7.5) [labelStyle] {$\leftarrow$ output wire};
+	
+	%% actual errors
+	\foreach \x in {4,10}
+	\foreach \y in {0,...,3} \node at (\x, \y) [errorStyle] {X};
+\end{tikzpicture}
+
+\pagebreak
 
 	\scalebox{5}{$M=2^{n^c}$}
 \bibliographystyle{quantum}
