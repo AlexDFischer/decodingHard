@@ -91,6 +91,8 @@
 	We have also included a \texttt{latexdiff} file that highlights all the differences between the previously submitted revision and this second revision. This file is \texttt{diff.pdf}.
 	
 \section{Responses to referee 1's feedback}
+	\response{Below, referee 1's feedback is in black, and our responses are in blue}.
+	
 	Thank you for addressing most of the issues I raised in my last review. I have the following comments regarding the discussions:
 	\begin{itemize}
 		\item ``You are correct that the simplifying assumption of independent X and Z noise is not arbitrary, but in fact is done for a very specific reason: it simplifies the decoding problem for CSS codes because of the way that CSS codes handle X and Z parts of errors separately.
@@ -126,6 +128,8 @@
 	
 	While I understand the terminology, I do not see the benefit of treating it such way. Specially when most of the literature in QEC deals with the TLS decomposition of errors. The pure, the logical and the stabilizer components. In this sense I would stick with the standard decomposition of used in the QEC literature.
 	
+	\response{Not all of the QEC literature discusses the TLS decomposition of errors if that decomposition is not necessary to understand the results. For example, \cite{ChubbFlammiaStatMechSurfaceCode} and \cite{BSV14} do not refer to the TLS decomposition of errors because, like our work, their work does not benefit from such explanation. We choose not to include this as background material because it is not necessary nor useful in understanding our results.}
+	
 	\begin{itemize}
 		\item We discuss UF because it is known to exactly solve the (non-degenerate) QMLD problem in a different special case than MWPM. UF exactly solves QMLD when the noise model is depolarizing noise, and the maximum likelihood error has weight $\leq\frac{d-1}{2}$. MWPM does not in general exactly solve QMLD when the noise model is depolarizing noise---it is only known to exactly solve QMLD when the noise model is independent $X$ and $Z$ noise.
 	\end{itemize}
@@ -140,25 +144,25 @@
 	
 	I guess that the authors refer here to the fact that surface codes are degenerate codes. Therefore, there will be error instances that can be solved by degeneracy. This should be specified since it seems that the code is able to discern those errors by means of the syndrome, which is not the case. Also, they state that many high weight errors can be corrected, but no information of their structure is commented. Finally, how much is many? That’s a vague statement.
 	
-	\todo
-	
-	\response{Yes, the surface code is highly degenerate, which means that it can correct some errors without uniquely identifying them from the syndromes.}
-	
-	\response{The structure and quantity of errors with weight $>\frac{d-1}{2}$ that are correctable by the surface code are not relevant to our results, so we choose not to discuss them in the paper.}
-
-	\response{As for the }
+	\response{We do mention the degeneracy property of quantum codes in the introduction and background. The structure and quantity of high-weight errors that can be corrected by the surface code are not relevant to our results. In fact we have removed this mention of weight $>\frac{d-1}{2}$ errors, since we removed the discussion of the Union-Find decoder that mentioned weight $>\frac{d-1}{2}$ errors.}
 	
 	\begin{itemize}
 		\item ``We are not referring to correlated depolarizing channels, but just the standard depolarizing channel that you stated: $p_x^{(j)}=p_y^{(j)}=p_z^{(j)}$, $\forall j$. We are discussing an open problem of showing hardness results (or better yet, efficient algorithms) for decoding where the noise model is fixed to depolarizing noise, so the input to the problem contains just the strength of the depolarizing noise rather than a more fine-grained description of the noise channel.''
 	\end{itemize}
 	
-	I understand that you are solving the hardness problem for the depolarizing case. However, by knowing that the channel is depolarizing, you dont just know the strength, but also the channel strucutre, i.e. everything occurs at the same probability. Furthermore, I still feel that his case is a particluar case of the analysis done for the inid model since depolariizng noise is a particular case for such model.
+	I understand that you are solving the hardness problem for the depolarizing case. However, by knowing that the channel is depolarizing, you don't just know the strength, but also the channel structure, i.e. everything occurs at the same probability. Furthermore, I still feel that his case is a particular case of the analysis done for the i.n.i.d.~model since depolarizing noise is a particular case for such model.
+	
+	\response{Yes, in the case of depolarizing noise, the description of the noise model includes the noise strength as well as the information about the channel structure that $p_x^{(j)}=p_y^{(j)}=p_z^{(j)}$, $\forall j$. As we state in Section 6 Conclusion and discussion, our results do not imply any hardness in the restricted case of standard depolarizing noise with $p_x^{(j)}=p_y^{(j)}=p_z^{(j)}$, $\forall j$.}
 	
 	\begin{itemize}
 		\item ``Technically, hardness of decoding with circuit noise is automatically included with our results, since decoding with perfect syndrome measurements is equivalent to decoding with circuit noise where the error rate for the operations that implement stabilizer measurements is zero. We realize this is essentially a trivial statement. One could consider the hardness of decoding where the error rates for all operations are restricted to some minimum value; these are the kinds of results we briefly touch upon in Section 5 but largely leave as open problems.''
 	\end{itemize}
 	
 	Decoding surface codes with circuit level noise is not equivalent to decoding surface codes for perfect extraction circuits. Many syndrome extraction rounds are required for that and the complexity for decoding increases. If those were equivalent, then methods such as belief-matching would actually be unnecessary. In terms of hardness they may belong to the same complexity class, but they are not the same thing.
+	
+	\response{If the noise model is such that errors only occur at the very start of the first syndrome extraction circuit, and such that the operations in the extraction circuits have no error, then decoding with circuit level noise becomes equivalent to decoding with perfect extraction circuits. We realize that this statement is essentially vacuous; it shows hardness results only for the trivial case of circuit noise decoding where the noise model makes it equivalent to decoding with perfect syndrome extraction circuits.}
+	
+	\response{This does not say anything about the hardness of decoding with circuit-level noise with physically realistic noise models such that all operations at all times have nonzero error rates. As we state in section 5, we do not prove hardness results for the case where all qubits and all operations have nonzero error rates. Doing so would seem to require new techniques.}
 \bibliographystyle{quantum}
 \bibliography{../bib/bib}{}
 \end{document}
