@@ -16,4 +16,11 @@ Sergey Bravyi, Martin Suchara, and Alexander Vargo.
   A {\bf 90}, 032326}~(2014).
 \newblock  \href{http://arxiv.org/abs/1405.4883}{arXiv:1405.4883}.
 
+\bibitem{gottesmanSurviving}
+Daniel Gottesman.
+\newblock ``Surviving as a quantum computer in a classical world''.
+\newblock Unpublished. ~(2024).
+\newblock
+  url:~\href{https://www.cs.umd.edu/class/spring2024/cmsc858G/QECCbook-2024-ch1-8.pdf}{www.cs.umd.edu/class/spring2024/cmsc858G/QECCbook-2024-ch1-8.pdf}.
+
 \end{thebibliography}

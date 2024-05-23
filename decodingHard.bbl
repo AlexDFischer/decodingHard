@@ -179,13 +179,6 @@ H{\'e}ctor Bomb{\'\i}n and Miguel~A Martin-Delgado.
 \newblock
   \href{http://arxiv.org/abs/quant-ph/0703272}{arXiv:quant-ph/0703272}.
 
-\bibitem{unionFindDecoder}
-Nicolas Delfosse and Naomi~H Nickerson.
-\newblock ``Almost-linear time decoding algorithm for topological codes''.
-\newblock \href{https://dx.doi.org/10.22331/q-2021-12-02-595}{Quantum {\bf 5},
-  595}~(2021).
-\newblock  \href{http://arxiv.org/abs/1709.06218}{arXiv:1709.06218}.
-
 \bibitem{cook71complexityTheoremProvingProcedures}
 Stephen~A. Cook.
 \newblock ``The complexity of theorem-proving procedures''.
