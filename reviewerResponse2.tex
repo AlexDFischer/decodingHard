@@ -84,8 +84,6 @@
 \tableofcontents
 
 \section{Executive summary}
-	\todo
-	
 	We thank referee 1 for additional comments on our revised manuscript, which we have addressed in a way that further improved its clarity. All of our changes in this version are minor improvements to the introduction and background based on referee 1's comments. These changes, and our replies to additional discussions below, should resolve any remaining issues referee 1 has with the paper.
 	
 	Below, referee 1's feedback is in black and our response is in \response{blue}.	We have also included a \texttt{latexdiff} file that highlights all the differences between the previously submitted revision and this second revision. This file is \texttt{diff.pdf}.
@@ -162,7 +160,11 @@
 	
 	\response{If the noise model is such that errors only occur at the very start of the first syndrome extraction circuit, and such that the operations in the extraction circuits have no error, then decoding with circuit level noise becomes equivalent to decoding with perfect extraction circuits. We realize that this statement is essentially vacuous; it shows hardness results only for the trivial case of circuit noise decoding where the noise model makes it equivalent to decoding with perfect syndrome extraction circuits.}
 	
-	\response{This does not say anything about the hardness of decoding with circuit-level noise with physically realistic noise models such that all operations at all times have nonzero error rates. As we state in section 5, we do not prove hardness results for the case where all qubits and all operations have nonzero error rates. Doing so would seem to require new techniques.}
+	\response{We would like to take this opportunity to point out the perhaps unintuitive fact that in the context of proving hardness results, restricting the problem instances considered to a subset of all problem instances and then proving the same hardness results actually results in stronger hardness results. We now state this fact in Section 6 Conclusion and discussion, and there we briefly discuss the possibility of extending our results to nontrivial circuit noise models where all operations in the syndrome extraction circuits have nonzero error rates.}
+	
+	\response{It is also the case that extending the problem instances considered to a larger set of problem instances results in weaker hardness results. In that sense, our results already imply hardness results for decoding with circuit noise. This is because the set of circuit noise models includes those trivial circuit noise models where the syndrome extraction circuit components have zero error rates and errors can only occur at the start of the syndrome extraction circuits, a case where our work shows that decoding is hard.}
+	
+	\response{This does not say anything about the hardness of decoding with circuit noise with physically realistic circuit noise models such that all operations at all times have nonzero error rates. As we state in section 5, we do not prove hardness results for the case where all qubits and all operations have nonzero error rates. Doing so would seem to require new techniques.}
 \bibliographystyle{quantum}
 \bibliography{../bib/bib}{}
 \end{document}

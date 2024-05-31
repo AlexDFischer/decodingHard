@@ -1,7 +1,7 @@
 \documentclass[a4paper,onecolumn,11pt]{quantumarticle}
 %DIF LATEXDIFF DIFFERENCE FILE
 %DIF DEL decodingHard_firstResubmission.tex   Thu May 23 16:42:34 2024
-%DIF ADD decodingHard.tex                     Thu May 23 16:35:42 2024
+%DIF ADD decodingHard.tex                     Fri May 31 09:22:09 2024
 
 \pdfoutput=1 % quantumarticle document class wants this, and the arxiv recommends it
 
@@ -558,7 +558,12 @@
 
 		Quantum maximum likelihood decoding is also sometimes referred to as non-degenerate quantum maximum likelihood decoding, in contrast to degenerate quantum maximum likelihood decoding (defined below).
 
-		Maximizing the probability of that single error $E$ ignores the fact that there are many errors other than $E$ that are logically equivalent to $E$ and thus are also corrected by $E$, a property of quantum codes called \emph{degeneracy}. Specifically, given a quantum code with stabilizer group $\mathcal S$, for any error $E$, the coset of the stabilizer group $E\mathcal{S}$ is the set of all errors that are logically equivalent to $E$, \ie are the same up to a stabilizer and thus can be corrected by the same correction operation. Thus, instead of finding a single error $E$ with maximum probability, a better strategy is to find an error $E$ such that the coset of logically equivalent errors $E\mathcal{S}$ has maximum sum of probabilities. That is, we want to maximize
+		Maximizing the probability of that single error $E$ ignores the fact that there are many errors other than $E$ that \DIFdelbegin \DIFdel{are logically equivalent to }\DIFdelend \DIFaddbegin \DIFadd{differ from }\DIFaddend $E$ \DIFaddbegin \DIFadd{only by a stabilizer, }\DIFaddend and thus are also corrected by $E$, a property of quantum codes called \emph{degeneracy}. Specifically, given a quantum code with stabilizer group $\mathcal S$, for any error $E$, the coset of the stabilizer group $E\mathcal{S}$ is the set of all errors that \DIFdelbegin \DIFdel{are logically equivalent to }\DIFdelend \DIFaddbegin \DIFadd{differ from }\DIFaddend $E$ \DIFdelbegin \DIFdel{, }%DIFDELCMD < \ie %%%
+\DIFdel{are the same up to }\DIFdelend \DIFaddbegin \DIFadd{only by }\DIFaddend a stabilizer and thus can be corrected by \DIFdelbegin \DIFdel{the same correction operation. Thus, instead }\DIFdelend \DIFaddbegin \DIFadd{$E$:
+		}\begin{align*}
+			\DIFadd{E\mathcal S=\{ES \,\,\, | \,\,\, S\in\mathcal S\}.
+		}\end{align*}
+		\DIFadd{We say that all errors in a coset $E\mathcal S$ are }\emph{\DIFadd{logically equivalent}}\DIFadd{, because all such errors differ by only a stabilizer, }\ie \DIFadd{a logical identity operator. Instead }\DIFaddend of finding a single error $E$ with maximum probability, a better strategy is to find an error $E$ such that the coset of logically equivalent errors $E\mathcal{S}$ has maximum sum of probabilities. That is, we want to maximize
 		\begin{align}
 			\pr{E\mathcal S}=\sum_{E'\in E\mathcal S}\pr{E'}\label{cosetProbability}
 		\end{align}
@@ -596,38 +601,36 @@
 
 		The terminology about these two decoding problems is somewhat inconsistent. DQMLD is sometimes referred to simply as maximum likelihood (ML) decoding (\eg in \cite{BSV14}). QMLD is sometimes referred to as maximum probability (MP) decoding (\eg in \cite{ChubbFlammiaStatMechSurfaceCode}). Here we use the terminology of \cite{surfaceCodeDecodersReview23}.
 
-		\DIFaddbegin \todo \DIFadd{begin alternate version of part of introduction
-		}
+\DIFdelbegin \DIFdel{Finding an error that maximizes $\pr{E\mathcal S}$ is equivalent to finding an error that maximizes the probability that we end up doing a correct correction, because $E\mathcal S$ is the set of all errors that have logically equivalent corrections to $E$. This is the sense in which DQMLD is optimal---it }\DIFdelend %DIF > 		\todo begin alternate version of part of introduction
+		\DIFaddbegin 
 
-		\DIFadd{To further understand the difference between QMLD and DQMLD, we can consider the $TLS$ decomposition of Paulis. Given a quantum code on $n$ qubits, one can associate to any possible set of syndromes $s$ a Pauli operator $T(s)$ consistent with the syndromes $s$. This function $T$ partitions the Paulis into sets of errors which all cause the same syndromes $s$, as we can write any $n$-qubit Pauli that causes the syndromes $s$ as $T(s)E$, where $E$ commutes with all stabilizers. QMLD seeks to find $E$ that maximizes the probability of the error $T(s)E$, given the syndromes $s$.
-		}
+		\DIFadd{To further understand the difference between QMLD and DQMLD, we can consider the $TLS$ decomposition of Paulis. Given a quantum code on $n$ qubits, one can associate to any possible set of syndromes $s$ a Pauli operator $T(s)$ consistent with the syndromes $s$. This function $T$ partitions the Paulis into sets of errors which all cause the same syndromes $s$, as we can write any $n$-qubit Pauli that causes the syndromes $s$ as $T(s)E$, where $E$ commutes with all stabilizers. QMLD seeks to find $E$ that }\DIFaddend maximizes the probability \DIFdelbegin \DIFdel{that we do a correct correction}\DIFdelend \DIFaddbegin \DIFadd{of the error $T(s)E$, given the syndromes $s$}\DIFaddend .
 
-		\DIFadd{However, we can decompose $E$ further. Any such $E$ that commutes with all stabilizers is a member of $N(\mathcal S)$, the normalizer of the stabilizer group $\mathcal S$. Because $N(\mathcal S)$ is generated by $\mathcal S$ and the logical operators of the code, we can write any such $E\in N(\mathcal S)$ as $LS$, where $L$ is a logical operator and $S$ is a stabilizer. Thus any Pauli that causes syndromes $s$ can be written as $T(s)LS$. Because changing $S$ to a different stabilizer does not affect the state, we don't care about recovering $S$, but rather we must pick $L$ correctly, in a way that maximizes the coset probability $\sum_{S\in\mathcal S}\pr{T(s)LS}$.
-		}
+		\DIFdelbegin \DIFdel{Recall that }\DIFdelend \DIFaddbegin \DIFadd{However, we can decompose $E$ further. Any such $E$ that commutes with all stabilizers is a member of }\DIFaddend $N(\mathcal S)$, the normalizer of \DIFaddbegin \DIFadd{the stabilizer group }\DIFaddend $\mathcal S$\DIFdelbegin \DIFdel{, }\DIFdelend \DIFaddbegin \DIFadd{. Because $N(\mathcal S)$ }\DIFaddend is generated by $\mathcal S$ and the logical operators of the code\DIFdelbegin \DIFdel{$\lx_i$ and $\lz_i$. For surface codes with one logical qubit, which are what we work with in this paper, this normalizer is $N(\mathcal S)=\gen{S, \lx, \lz}$. For any error $E$ that is consistent the syndromes , the coset $EN(\mathcal S)$ is the set of all errors consistent with the syndromes. Since $N(\mathcal S)=\gen{S, \lx, \lz}=\mathcal S\cup\lx\mathcal S\cup\lz\mathcal S\cup\lx\lz\mathcal S$ (up to some global phases), the coset $EN(\mathcal S)$ is $E\mathcal S\cup E\bar X\mathcal S\cup E\bar Z\mathcal S\cup E\bar X\bar Z\mathcal S$}\DIFdelend \DIFaddbegin \DIFadd{, we can write any such $E\in N(\mathcal S)$ as $LS$, where $L$ is a logical operator and $S$ is a stabilizer. Thus any Pauli that causes syndromes $s$ can be written as $T(s)LS$. Because changing $S$ to a different stabilizer does not affect the state, we don't care about recovering $S$, but rather we must pick $L$ correctly, in a way that maximizes the coset probability $\sum_{S\in\mathcal S}\pr{T(s)LS}$}\DIFaddend .
 
-%DIF > 		Another way to think about DQMLD is that the syndromes $s$ tell us which coset $P_n/N(\mathcal S)$ of the $n$-qubit Paulis we are in, but we really care about which coset $P_n/\mathcal S$ we are in, and the task of DQMLD is to find a coset $P_n/\mathcal S$ such that maximizes its coset probability.
+\DIFdelbegin \DIFdel{So, given }\DIFdelend %DIF > 		Another way to think about DQMLD is that the syndromes $s$ tell us which coset $P_n/N(\mathcal S)$ of the $n$-qubit Paulis we are in, but we really care about which coset $P_n/\mathcal S$ we are in, and the task of DQMLD is to find a coset $P_n/\mathcal S$ such that maximizes its coset probability.
+		\DIFaddbegin 
 
-		\DIFadd{To summarize, we can write any Pauli error $P$ that causes syndromes $s$ as
+		\DIFadd{To summarize, we can write }\DIFaddend any Pauli error \DIFaddbegin \DIFadd{$P$ that causes syndromes $s$ as
 		}\begin{align*}
 			\DIFadd{P=T(s)E=T(s)LS
 		}\end{align*}
-		\DIFadd{where $E=LS$ is a Pauli that commutes with all stabilizers, $L$ is a logical operator, and $S$ is a stabilizer. The syndrome measurements $s$ fix $T(s)$ for us. QMLD seeks to find $E$ that maximizes the probability of the resulting Pauli error. DQMLD seeks to find $L$ that maximizes the sum of error probabilities for all $S\in\mathcal S$.
+		\DIFadd{where $E=LS$ is a Pauli that commutes with all stabilizers, $L$ is a logical operator, and $S$ is a stabilizer. The syndrome measurements $s$ fix $T(s)$ for us. QMLD seeks to find }\DIFaddend $E$ \DIFdelbegin \DIFdel{consistent with the syndromes , the set of all errors consistent with those syndromes is the union of the following 4 cosets of $\mathcal S$: $E\mathcal S$, $E\lx\mathcal S$, $E\lz\mathcal S$, $E\lx\lz\mathcal S$. Each one of those cosets consists of errors that are all logically equivalent and thus have equivalent corrections. If we can find which one of those 4 cosets has maximum coset probability , then our correction procedure is just to pick some error$E'$ from that coset and apply $E'$ as our correction. Therefore the task of DQMLD is equivalent to decoding which of those 4 cosets has the highest coset probability }\DIFdelend \DIFaddbegin \DIFadd{that maximizes the probability of the resulting Pauli error}\DIFaddend . \DIFaddbegin \DIFadd{DQMLD seeks to find $L$ that maximizes the sum of error probabilities for all $S\in\mathcal S$.
 		}
 
 		\DIFadd{DQMLD is the better decoding strategy because it maximizes the probability that no logical error occurs after we perform the correction, which is what we really care about. However, DQMLD can be less computationally feasible because exactly solving it can involve summing over exponentially many error probabilities (for exponentially many elements of $\mathcal S$).
-		}
+		}\DIFaddend 
 
-		\todo \DIFadd{end alternate version of part of introduction, begin previous version of part of introduction
-		}
-
-		\DIFaddend Finding an error that maximizes $\pr{E\mathcal S}$ is equivalent to finding an error that maximizes the probability that we end up doing a correct correction, because $E\mathcal S$ is the set of all errors that have logically equivalent corrections to $E$. This is the sense in which DQMLD is optimal---it maximizes the probability that we do a correct correction.
-
-		Recall that $N(\mathcal S)$, the normalizer of $\mathcal S$, is generated by $\mathcal S$ and the logical operators of the code $\lx_i$ and $\lz_i$. For surface codes with one logical qubit, which are what we work with in this paper, this normalizer is $N(\mathcal S)=\gen{S, \lx, \lz}$. For any error $E$ that is consistent the syndromes, the coset $EN(\mathcal S)$ is the set of all errors consistent with the syndromes. Since $N(\mathcal S)=\gen{S, \lx, \lz}=\mathcal S\cup\lx\mathcal S\cup\lz\mathcal S\cup\lx\lz\mathcal S$ (up to some global phases), the coset $EN(\mathcal S)$ is $E\mathcal S\cup E\bar X\mathcal S\cup E\bar Z\mathcal S\cup E\bar X\bar Z\mathcal S$.
-
-		So, given any Pauli error $E$ consistent with the syndromes, the set of all errors consistent with those syndromes is the union of the following 4 cosets of $\mathcal S$: $E\mathcal S$, $E\lx\mathcal S$, $E\lz\mathcal S$, $E\lx\lz\mathcal S$. Each one of those cosets consists of errors that are all logically equivalent and thus have equivalent corrections. If we can find which one of those 4 cosets has maximum coset probability, then our correction procedure is just to pick some error $E'$ from that coset and apply $E'$ as our correction. Therefore the task of DQMLD is equivalent to \DIFdelbegin \DIFdel{decoding }\DIFdelend \DIFaddbegin \DIFadd{determining }\DIFaddend which of those 4 cosets has the highest coset probability.
-
-		\DIFaddbegin \todo \DIFadd{end previous version of part of introduction
-		}
+%DIF > 		\todo end alternate version of part of introduction, begin previous version of part of introduction
+%DIF > 		
+%DIF > 		Finding an error that maximizes $\pr{E\mathcal S}$ is equivalent to finding an error that maximizes the probability that we end up doing a correct correction, because $E\mathcal S$ is the set of all errors that have logically equivalent corrections to $E$. This is the sense in which DQMLD is optimal---it maximizes the probability that we do a correct correction.
+%DIF > 		
+%DIF > 		Recall that $N(\mathcal S)$, the normalizer of $\mathcal S$, is generated by $\mathcal S$ and the logical operators of the code $\lx_i$ and $\lz_i$. For surface codes with one logical qubit, which are what we work with in this paper, this normalizer is $N(\mathcal S)=\gen{S, \lx, \lz}$. For any error $E$ that is consistent the syndromes, the coset $EN(\mathcal S)$ is the set of all errors consistent with the syndromes. Since $N(\mathcal S)=\gen{S, \lx, \lz}=\mathcal S\cup\lx\mathcal S\cup\lz\mathcal S\cup\lx\lz\mathcal S$ (up to some global phases), the coset $EN(\mathcal S)$ is $E\mathcal S\cup E\bar X\mathcal S\cup E\bar Z\mathcal S\cup E\bar X\bar Z\mathcal S$.
+%DIF > 		
+%DIF > 		So, given any Pauli error $E$ consistent with the syndromes, the set of all errors consistent with those syndromes is the union of the following 4 cosets of $\mathcal S$: $E\mathcal S$, $E\lx\mathcal S$, $E\lz\mathcal S$, $E\lx\lz\mathcal S$. Each one of those cosets consists of errors that are all logically equivalent and thus have equivalent corrections. If we can find which one of those 4 cosets has maximum coset probability, then our correction procedure is just to pick some error $E'$ from that coset and apply $E'$ as our correction. Therefore the task of DQMLD is equivalent to determining which of those 4 cosets has the highest coset probability.
+%DIF > 		
+%DIF > 		\todo end previous version of part of introduction
+		\DIFaddbegin 
 
 		\DIFaddend Both QMLD and DQMLD for the surface code are known to be exactly solvable in the case of independent $X$ and $Z$ noise. In the case of \DIFdelbegin \DIFdel{DQMLD}\DIFdelend \DIFaddbegin \DIFadd{QMLD}\DIFaddend , the standard matching decoder\cite{topologicalQuantumMemory} finds the maximum probability error by finding separately the minimum weight matching for the $X$ syndromes and for the $Z$ syndromes and combining those matchings into one error. DQMLD can be reduced to matchgate quantum circuit simulation in the case of independent $X$ and $Z$ noise \DIFdelbegin \DIFdel{\mbox{%DIFAUXCMD
 \cite{BSV14}}\hskip0pt%DIFAUXCMD
@@ -645,9 +648,11 @@ finds the maximum probability error for depolarizing noise when the error is kno
 \cite{BSV14} }\hskip0pt%DIFAUXCMD
 section V) }\DIFdelend \DIFaddbegin \DIFadd{\mbox{%DIFAUXCMD
 \cite{BSV14} }\hskip0pt%DIFAUXCMD
-}\DIFaddend are not known to exactly solve the QMLD or DQMLD problems \DIFdelbegin \DIFdel{for the problem instances outputted by our reduction. Also, our reduction outputs noise models that are not depolarizing noise and syndromes such that errors consistent with those syndromes have weight $>\frac{d-1}{2}$. This means the Union-Find decoder\mbox{%DIFAUXCMD
+}\DIFaddend are not known to exactly solve the QMLD or DQMLD problems for the problem instances outputted by our reduction.
+\DIFdelbegin \DIFdel{Also, our reduction outputs noise models that are not depolarizing noise and syndromes such that errors consistent with those syndromes have weight $>\frac{d-1}{2}$. This means the Union-Find decoder\mbox{%DIFAUXCMD
 \cite{unionFindDecoder} }\hskip0pt%DIFAUXCMD
-is not known to exactly solve the QMLD problem }\DIFdelend for the problem instances outputted by our reduction.
+is not known to exactly solve the QMLD problem for the problem instances outputted by our reduction.
+}\DIFdelend 
 
 \pagebreak
 \section{Reduction from SAT to quantum maximum likelihood decoding (QMLD)} \label{qmldHardSection}
@@ -1380,7 +1385,7 @@ is not known to exactly solve the QMLD problem }\DIFdelend for the problem insta
 
 	These no-go results are highly relevant for quantum computing, because the surface code is one of the most promising candidates for an error correcting code with which to do fault-tolerant quantum computation, and we need fast and accurate decoders in order to use the surface code. However, these results are not really bad news for quantum computing, because we can still achieve fault tolerance with the imperfect decoders we have now. This is because the current decoders get the right answer almost all of the time---\ie for almost all sets of syndromes with physically reasonable noise models. Instead the practical consequence of these results, like all hardness results for practical problems of interest, is to inform research into surface code decoding algorithms. We now know that one cannot hope for an algorithm that always solves the DQMLD or DQMLD problem (or even always approximates it) for all possible Pauli noise models and all possible syndromes. Rather, one should look for algorithms that take advantage of special properties of the noise or syndromes (independence of $X$ and $Z$ errors is one such special property that some decoders take advantage of), or look for heuristic algorithms without rigorous performance guarantees (tensor network decoders\cite{BSV14} and belief-matching\cite{fragileBoundariesSurfaceCodeBeliefMatching} are two examples).
 
-	A clear open problem suggested by our work is to establish hardness results for surface code decoding with more physically realistic noise models. Even for simple depolarizing noise there are no known optimal decoders. Can we get any hardness results for noise models as simple as depolarizing noise? Or can we further characterize the special cases where we can get provably optimal (or provably approximately optimal) decoders for the surface code?
+	A clear open problem suggested by our work is to establish hardness results for surface code decoding with more physically realistic noise models\DIFaddbegin \DIFadd{. In the context of proving hardness results, restricting the problem instances considered to a subset of all problem instances makes the hardness results stronger. So one could strengthen our results by proving similar hardness results for a restricted class of more physically realistic noise models, such as depolarizing noise, Pauli noise where all error probabilities are sufficiently far from 0, or circuit noise where all components of the syndrome extraction circuits have nonzero error rates}\DIFaddend . Even for simple depolarizing noise there are no known optimal decoders. Can we get any hardness results for noise models as simple as depolarizing noise? Or can we further characterize the special cases where we can get provably optimal (or provably approximately optimal) decoders for the surface code?
 
 \section{Acknowledgments}
 	This work is supported by a collaboration between the U.S. DOE and the National Science Foundation. The material is based upon work supported by the U.S. Department of Energy, Office of Science, National Quantum Information Science Research Centers, Quantum Systems Accelerator. It is also supported by the NSF STAQ Project (PHY-1818914).
