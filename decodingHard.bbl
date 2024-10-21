@@ -154,6 +154,12 @@ Mark Jerrum and Alistair Sinclair.
 \newblock \href{https://dx.doi.org/10.1137/0222066}{SIAM Journal on computing
   {\bf 22}, 1087--1116}~(1993).
 
+\bibitem{barahonaIsingComplexity}
+Francisco Barahona.
+\newblock ``On the computational complexity of ising spin glass models''.
+\newblock \href{https://dx.doi.org/10.1088/0305-4470/15/10/028}{Journal of
+  Physics A: Mathematical and General {\bf 15}, 3241}~(1982).
+
 \bibitem{topologicalCodesDepolarizationResilience}
 H{\'e}ctor Bombin, Ruben~S Andrist, Masayuki Ohzeki, Helmut~G Katzgraber, and
   Miguel~A Martin-Delgado.

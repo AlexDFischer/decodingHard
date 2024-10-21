@@ -3,44 +3,44 @@ Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: decodingHard.aux
 The style file: quantum.bst
 Database file #1: ./bib/bib.bib
-You've used 28 entries,
+You've used 29 entries,
             2733 wiz_defined-function locations,
-            888 strings with 12624 characters,
-and the built_in function-call counts, 14666 in all, are:
-= -- 1354
-> -- 355
+            898 strings with 12844 characters,
+and the built_in function-call counts, 15389 in all, are:
+= -- 1422
+> -- 359
 < -- 2
-+ -- 225
-- -- 101
-* -- 808
-:= -- 1893
-add.period$ -- 109
-call.type$ -- 28
-change.case$ -- 95
++ -- 231
+- -- 102
+* -- 826
+:= -- 1978
+add.period$ -- 112
+call.type$ -- 29
+change.case$ -- 97
 chr.to.int$ -- 0
-cite$ -- 28
-duplicate$ -- 592
-empty$ -- 1711
-format.name$ -- 101
-if$ -- 3662
+cite$ -- 29
+duplicate$ -- 612
+empty$ -- 1826
+format.name$ -- 102
+if$ -- 3860
 int.to.chr$ -- 0
-int.to.str$ -- 28
-missing$ -- 245
-newline$ -- 166
-num.names$ -- 28
-pop$ -- 117
+int.to.str$ -- 29
+missing$ -- 254
+newline$ -- 171
+num.names$ -- 29
+pop$ -- 120
 preamble$ -- 1
 purify$ -- 0
 quote$ -- 0
-skip$ -- 757
+skip$ -- 811
 stack$ -- 0
-substring$ -- 1663
-swap$ -- 121
+substring$ -- 1772
+swap$ -- 124
 text.length$ -- 2
 text.prefix$ -- 0
 top$ -- 0
 type$ -- 0
 warning$ -- 0
-while$ -- 114
-width$ -- 30
-write$ -- 330
+while$ -- 118
+width$ -- 31
+write$ -- 340
